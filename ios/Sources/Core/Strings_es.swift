@@ -115,6 +115,7 @@ let ES: [String: String] = [
     "Ma photo": "Mi foto",
     "Ma playlist": "Mi playlist",
     "Mes playlists": "Mis playlists",
+    "Panneau sur l'écran verrouillé": "Panel en la pantalla de bloqueo",
     "Minuteur de sommeil : lecture mise en pause.": "Temporizador: reproducción en pausa.",
     "Modifier": "Editar",
     "Morceaux": "Canciones",

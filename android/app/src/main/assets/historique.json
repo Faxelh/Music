@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-09T05:25:10Z",
+  "titre": "Reprise au bon endroit",
+  "items": [
+   {
+    "texte": "Toucher le morceau en pause dans une liste le reprend là où il s'était arrêté, au lieu de le recommencer depuis le début"
+   }
+  ]
+ },
+ {
   "date": "2026-10-15T17:30:00Z",
   "titre": "Sélection multiple",
   "items": [

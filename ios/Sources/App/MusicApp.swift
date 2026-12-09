@@ -38,6 +38,7 @@ struct MusicApp: App {
                 .id(language)
                 .onAppear {
                     player.onMessage = { text in AppState.shared.show(text, .warn) }
+                    MusicLiveActivity.shared.start()
                     if library.loaded { player.restore(from: library) }
                     if MPMediaLibrary.authorizationStatus() == .notDetermined {
                         library.enableMediaLibrary(true)
@@ -50,6 +51,7 @@ struct MusicApp: App {
                     switch phase {
                     case .active:
                         library.scan()
+                        MusicLiveActivity.shared.refresh()
                     case .background:
                         player.saveForBackground()
                     default:
@@ -57,7 +59,12 @@ struct MusicApp: App {
                     }
                 }
                 .onOpenURL { url in
-                    if url.isFileURL { library.importFiles([url]) }
+                    if url.isFileURL {
+                        library.importFiles([url])
+                    } else if url.host == "player", player.current != nil {
+                        // Toucher le panneau de l'écran verrouillé : ouvre le lecteur.
+                        withAnimation(.spring(response: 0.48, dampingFraction: 0.86)) { app.playerOpen = true }
+                    }
                 }
                 .updatePrompt()
         }

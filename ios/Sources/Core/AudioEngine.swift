@@ -163,6 +163,18 @@ final class AudioEngine: NSObject, ObservableObject {
     func play(_ songs: [Song], start: Int = 0, shuffled: Bool = false) {
         guard !songs.isEmpty else { return }
         let first = songs.indices.contains(start) ? songs[start] : songs[0]
+        // Le morceau touché est déjà celui en cours (souvent en pause) : on reprend là où il
+        // en était au lieu de le recommencer depuis le début.
+        if !shuffled, let now = current, now.id == first.id {
+            original = songs
+            shuffle = false
+            queue = songs
+            index = queue.firstIndex(where: { $0.id == first.id }) ?? 0
+            AudioLog.add("Morceau en cours touché : reprise à t=\(Int(isPlaying ? position() : pausedTime))s")
+            saveState()
+            if !isPlaying || !engine.isRunning { resume() }
+            return
+        }
         original = songs
         shuffle = shuffled
         if shuffled {
@@ -1028,9 +1040,54 @@ final class AudioEngine: NSObject, ObservableObject {
             self?.seek(to: event.positionTime)
             return .success
         }
-        center.likeCommand.isEnabled = false
+        // Favori : iOS l'affiche dans le menu « … » du lecteur de l'écran verrouillé
+        // (et sur la montre, CarPlay…).
+        center.likeCommand.isEnabled = true
+        center.likeCommand.localizedTitle = L("Favori")
+        center.likeCommand.localizedShortTitle = L("Favori")
+        center.likeCommand.addTarget { [weak self] _ in
+            guard let song = self?.current else { return .noActionableNowPlayingItem }
+            LibraryStore.shared.toggleFavorite(song)
+            self?.updateRemoteState()
+            return .success
+        }
+        // Aléatoire et répétition (Siri, montre, CarPlay, Centre de contrôle quand iOS les montre).
+        center.changeShuffleModeCommand.isEnabled = true
+        center.changeShuffleModeCommand.addTarget { [weak self] event in
+            guard let self = self, let event = event as? MPChangeShuffleModeCommandEvent else { return .commandFailed }
+            let wanted = event.shuffleType != .off
+            if wanted != self.shuffle { self.toggleShuffle() }
+            self.updateRemoteState()
+            return .success
+        }
+        center.changeRepeatModeCommand.isEnabled = true
+        center.changeRepeatModeCommand.addTarget { [weak self] event in
+            guard let self = self, let event = event as? MPChangeRepeatModeCommandEvent else { return .commandFailed }
+            switch event.repeatType {
+            case .one: self.repeatMode = .one
+            case .all: self.repeatMode = .all
+            default: self.repeatMode = .off
+            }
+            UserDefaults.standard.set(self.repeatMode.rawValue, forKey: "repeatMode")
+            self.updateRemoteState()
+            return .success
+        }
         center.skipForwardCommand.isEnabled = false
         center.skipBackwardCommand.isEnabled = false
+    }
+
+    /// État affiché par iOS pour Favori, Aléatoire et Répéter.
+    func updateRemoteState() {
+        let center = MPRemoteCommandCenter.shared()
+        let favorite = current.map { LibraryStore.shared.isFavorite($0) } ?? false
+        center.likeCommand.isActive = favorite
+        center.likeCommand.localizedTitle = favorite ? L("Retirer des favoris") : L("Favori")
+        center.changeShuffleModeCommand.currentShuffleType = shuffle ? .items : .off
+        switch repeatMode {
+        case .off: center.changeRepeatModeCommand.currentRepeatType = .off
+        case .all: center.changeRepeatModeCommand.currentRepeatType = .all
+        case .one: center.changeRepeatModeCommand.currentRepeatType = .one
+        }
     }
 
     private func updateNowPlaying() {
@@ -1048,6 +1105,7 @@ final class AudioEngine: NSObject, ObservableObject {
         if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
         if let artwork = artwork, artworkKey == song.id { info[MPMediaItemPropertyArtwork] = artwork }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        updateRemoteState()
     }
 
     func refreshArtwork() {

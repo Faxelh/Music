@@ -198,6 +198,21 @@ object PlayerConnection {
         val c = controller ?: return
         if (songs.isEmpty()) return
         cancelFade()
+        val target = songs[start.coerceIn(songs.indices)]
+        // Le morceau touché est déjà celui en cours (souvent en pause) : on reprend où il en était.
+        if (!shuffled && currentId == target.id && c.mediaItemCount > 0) {
+            if (queueIds != songs.map { it.id }) {
+                c.shuffleModeEnabled = false
+                c.setMediaItems(songs.map { item(it) }, start.coerceIn(songs.indices), c.currentPosition)
+                c.prepare()
+            }
+            if (!c.isPlaying) {
+                if (c.playbackState == Player.STATE_IDLE) c.prepare()
+                c.volume = 1f
+                c.play()
+            }
+            return
+        }
         c.shuffleModeEnabled = shuffled
         c.setMediaItems(songs.map { item(it) }, if (shuffled) (songs.indices).random() else start.coerceIn(songs.indices), 0L)
         c.prepare()

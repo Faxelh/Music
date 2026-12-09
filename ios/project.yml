@@ -17,7 +17,11 @@ targets:
     scheme: {}
     sources:
       - path: Sources
+      - path: Shared
       - path: Resources
+    dependencies:
+      - target: MusicWidget
+        embed: true
     info:
       path: Generated/Info.plist
       properties:
@@ -32,6 +36,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
         ITSAppUsesNonExemptEncryption: false
         UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
         CFBundleURLTypes:
           - CFBundleURLName: "com.faxel.music"
             CFBundleURLSchemes: [faxelmusic]
@@ -54,3 +59,26 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_BITCODE: NO
         DEAD_CODE_STRIPPING: YES
+  # Panneau de l'écran verrouillé (Activité en direct) : Favori, Aléatoire, Répéter…
+  MusicWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: MusicWidget
+      - path: Shared
+    info:
+      path: Generated/MusicWidget-Info.plist
+      properties:
+        CFBundleDisplayName: "Music"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faxel.music.widget
+        PRODUCT_NAME: MusicWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES

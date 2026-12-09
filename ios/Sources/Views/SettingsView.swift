@@ -179,6 +179,9 @@ struct SettingsView: View {
                     Text(appearance.background.name).foregroundColor(.secondary)
                 }
             }
+            Toggle(isOn: Binding(get: { MusicLiveActivity.enabled }, set: { MusicLiveActivity.enabled = $0; MusicLiveActivity.shared.refresh() })) {
+                SettingsLabel(title: L("Panneau sur l'écran verrouillé"), icon: "lock.iphone", color: .indigo)
+            }
             Picker(selection: $appearance.coverStyle) {
                 ForEach(Appearance.CoverStyle.allCases) { style in
                     Text(style.name).tag(style)

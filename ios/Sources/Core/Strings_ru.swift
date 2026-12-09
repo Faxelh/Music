@@ -115,6 +115,7 @@ let RU: [String: String] = [
     "Ma photo": "Моё фото",
     "Ma playlist": "Мой плейлист",
     "Mes playlists": "Мои плейлисты",
+    "Panneau sur l'écran verrouillé": "Панель на экране блокировки",
     "Minuteur de sommeil : lecture mise en pause.": "Таймер сна: воспроизведение на паузе.",
     "Modifier": "Изменить",
     "Morceaux": "Треки",
