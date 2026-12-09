@@ -310,6 +310,11 @@ struct SongMenu: View {
                 Label(L("Informations"), systemImage: "info.circle")
             }
         }
+        Button {
+            sheets.editFor = song
+        } label: {
+            Label(L("Couper l'audio…"), systemImage: "scissors")
+        }
         if !song.isIpod {
             ShareLink(item: song.url) {
                 Label(L("Partager"), systemImage: "square.and.arrow.up")
@@ -332,6 +337,7 @@ final class SheetCenter: ObservableObject {
     @Published var lyricsFor: Song?
     @Published var deleting: Song?
     @Published var infoFor: Song?
+    @Published var editFor: Song?
 }
 
 // MARK: - Tuiles
@@ -589,6 +595,11 @@ struct SharedSheets: ViewModifier {
                     .environmentObject(library)
                     .environmentObject(player)
                     .presentationDetents([.medium, .large])
+            }
+            .sheet(item: $sheets.editFor) { song in
+                AudioEditorView(song: song)
+                    .environmentObject(library)
+                    .environmentObject(player)
             }
             .sheet(item: $sheets.lyricsFor) { song in
                 LyricsEditorView(song: song)
