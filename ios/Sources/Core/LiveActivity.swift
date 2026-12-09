@@ -10,6 +10,10 @@ final class MusicLiveActivity {
     private var bag = Set<AnyCancellable>()
     private var started = false
     private var lastState: Data?
+    /// Dernier état à afficher et tâche unique qui l'envoie : les mises à jour partent une par une,
+    /// dans l'ordre, et seul le plus récent état compte (plus de panneau en retard sur la lecture).
+    private var pending: Any?
+    private var worker: Task<Void, Never>?
 
     static var enabled: Bool {
         get { UserDefaults.standard.object(forKey: "liveActivity") as? Bool ?? true }
@@ -31,7 +35,7 @@ final class MusicLiveActivity {
         Publishers.CombineLatest4(engine.$index, engine.$isPlaying, engine.$shuffle, engine.$repeatMode)
             .map { _ in () }
             .merge(with: library.$favorites.map { _ in () }, engine.$queue.map { _ in () })
-            .debounce(for: .milliseconds(250), scheduler: RunLoop.main)
+            .debounce(for: .milliseconds(120), scheduler: RunLoop.main)
             .sink { [weak self] in
                 AudioEngine.shared.updateRemoteState()
                 self?.refresh()
@@ -65,12 +69,30 @@ final class MusicLiveActivity {
         update()
     }
 
+    /// Envoie l'état le plus récent ; si un envoi est en cours, il sera suivi de celui-ci.
+    @available(iOS 17.0, *)
+    private func push(_ state: MusicActivityAttributes.ContentState) {
+        pending = state
+        guard worker == nil else { return }
+        worker = Task { @MainActor [weak self] in
+            while let self = self, let next = self.pending as? MusicActivityAttributes.ContentState {
+                self.pending = nil
+                let content = ActivityContent(state: next, staleDate: nil)
+                for activity in Activity<MusicActivityAttributes>.activities where activity.activityState == .active {
+                    await activity.update(content)
+                }
+            }
+            self?.worker = nil
+        }
+    }
+
     @available(iOS 17.0, *)
     private func update() {
         let engine = AudioEngine.shared
         let activities = Activity<MusicActivityAttributes>.activities
         guard MusicLiveActivity.enabled, let song = engine.current else {
             lastState = nil
+            pending = nil
             for activity in activities {
                 Task { await activity.end(nil, dismissalPolicy: .immediate) }
             }
@@ -86,10 +108,10 @@ final class MusicLiveActivity {
         )
         let encoded = try? JSONEncoder().encode(state)
         let content = ActivityContent(state: state, staleDate: nil)
-        if let activity = activities.first(where: { $0.activityState == .active }) {
+        if activities.contains(where: { $0.activityState == .active }) {
             guard encoded != lastState else { return }
             lastState = encoded
-            Task { await activity.update(content) }
+            push(state)
         } else if engine.isPlaying, ActivityAuthorizationInfo().areActivitiesEnabled {
             // iOS n'autorise la création que lorsque l'app est à l'écran : sinon, au prochain retour.
             do {
