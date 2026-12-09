@@ -416,4 +416,5 @@ let EN: [String: String] = [
     "Couper l'audio": "Trim audio",
     "Audio créé : {name}": "Audio created: {name}",
     "Couper l'audio…": "Trim audio…",
+    "Pause": "Pause",
 ]

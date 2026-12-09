@@ -1080,6 +1080,7 @@ final class AudioEngine: NSObject, ObservableObject {
     func updateRemoteState() {
         let center = MPRemoteCommandCenter.shared()
         let favorite = current.map { LibraryStore.shared.isFavorite($0) } ?? false
+        let changed = center.likeCommand.isActive != favorite
         center.likeCommand.isActive = favorite
         center.likeCommand.localizedTitle = favorite ? L("Retirer des favoris") : L("Favori")
         center.changeShuffleModeCommand.currentShuffleType = shuffle ? .items : .off
@@ -1087,6 +1088,10 @@ final class AudioEngine: NSObject, ObservableObject {
         case .off: center.changeRepeatModeCommand.currentRepeatType = .off
         case .all: center.changeRepeatModeCommand.currentRepeatType = .all
         case .one: center.changeRepeatModeCommand.currentRepeatType = .one
+        }
+        // L'étoile de l'écran verrouillé ne se redessine que si les informations de lecture sont renvoyées.
+        if changed, let info = MPNowPlayingInfoCenter.default().nowPlayingInfo {
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         }
     }
 

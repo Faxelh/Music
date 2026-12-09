@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-09T14:40:13Z",
+    "titre": "Bulle flottante comme dans Faxel",
+    "items": [
+      {
+        "texte": "Bulle flottante reprise de Faxel : pochette ronde (un toucher ouvre le lecteur), pastille lecture/pause, appui long pour rouvrir la barre, et on la glisse où on veut",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Écran verrouillé : l'étoile Favori du lecteur iOS se met à jour avec le cœur du panneau Music",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-09T10:35:00Z",
     "titre": "Panneau de l'écran verrouillé plus fluide",
     "items": [

@@ -25,33 +25,45 @@ struct MiniPlayer: View {
 
     /// Bulle flottante (mini-lecteur rangé) : on la déplace où on veut, un toucher la rouvre.
     private func bubble(_ song: Song) -> some View {
-        ZStack {
-            SongArtwork(song: song, size: 54, radius: 27)
-                .matchedGeometryEffect(id: "artwork", in: namespace)
-            BubbleRing(clock: player.clock)
-                .frame(width: 60, height: 60)
-            if !player.isPlaying {
-                Image(systemName: "play.fill")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundColor(.white)
-                    .shadow(radius: 3)
+        // Même modèle que Faxel : pochette ronde (un toucher ouvre le lecteur), pastille lecture/pause,
+        // appui long pour rouvrir la barre, et on la glisse où on veut.
+        ZStack(alignment: .bottomTrailing) {
+            ZStack {
+                SongArtwork(song: song, size: 54, radius: 27)
+                    .matchedGeometryEffect(id: "artwork", in: namespace)
+                BubbleRing(clock: player.clock)
+                    .frame(width: 60, height: 60)
             }
+            .frame(width: 62, height: 62)
+            .overlay(Circle().stroke(.white.opacity(0.22), lineWidth: 1).padding(4))
+            .contentShape(Circle())
+            .onTapGesture {
+                withAnimation(.spring(response: 0.48, dampingFraction: 0.86)) { app.playerOpen = true }
+            }
+            .onLongPressGesture {
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { collapsed = false }
+            }
+            Button {
+                player.toggle()
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            } label: {
+                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundColor(.white)
+                    .frame(width: 26, height: 26)
+                    .background(Color.accentColor, in: Circle())
+                    .overlay(Circle().stroke(Color.black.opacity(0.25), lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .offset(x: 4, y: 4)
+            .accessibilityLabel(player.isPlaying ? L("Pause") : L("Lecture"))
         }
-        .frame(width: 62, height: 62)
+        .frame(width: 66, height: 66)
         .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.trailing, 16)
         .offset(x: bubbleX + bubbleDrag.width, y: bubbleY + bubbleDrag.height)
-        .onTapGesture(count: 2) {
-            withAnimation(.spring(response: 0.48, dampingFraction: 0.86)) { app.playerOpen = true }
-        }
-        .onTapGesture {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { collapsed = false }
-        }
-        .onLongPressGesture {
-            player.toggle()
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        }
         .gesture(
             DragGesture()
                 .onChanged { value in bubbleDrag = value.translation }

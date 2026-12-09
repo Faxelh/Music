@@ -415,4 +415,5 @@ let RU: [String: String] = [
     "Couper l'audio": "Обрезка аудио",
     "Audio créé : {name}": "Аудио создано: {name}",
     "Couper l'audio…": "Обрезать аудио…",
+    "Pause": "Пауза",
 ]
