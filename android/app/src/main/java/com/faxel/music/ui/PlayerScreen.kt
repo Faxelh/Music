@@ -806,7 +806,7 @@ private fun SpeedSheet(onDismiss: () -> Unit) {
                 color = Color.Gray, fontSize = 13.sp)
             Slider(
                 value = AudioFx.karaoke,
-                onValueChange = { AudioFx.setKaraoke(it) },
+                onValueChange = { AudioFx.setKaraokeDepth(it) },
                 colors = SliderDefaults.colors(thumbColor = primary, activeTrackColor = primary),
             )
             Text(stringResource(R.string.karaoke_hint), color = Color.Gray, fontSize = 12.sp)

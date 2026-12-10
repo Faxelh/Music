@@ -115,7 +115,7 @@ object AudioFx {
     var karaoke by mutableStateOf(0f)
         private set
 
-    fun setKaraoke(depth: Float) {
+    fun setKaraokeDepth(depth: Float) {
         karaoke = depth.coerceIn(0f, 1f)
         applyEqualizer()
     }
