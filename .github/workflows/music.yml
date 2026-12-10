@@ -15,6 +15,11 @@ on:
       - ".github/**"
       - "README.md"
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Machine macOS (laisser vide = macos-14, moins chargée)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +31,9 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-15
+    # macOS 15 est très demandé : GitHub refuse parfois la machine (« job was not acquired »).
+    # macos-14 est aussi en Apple Silicon et beaucoup moins chargé.
+    runs-on: ${{ inputs.runner || 'macos-14' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
