@@ -93,6 +93,9 @@ struct RootView: View {
                     .tabItem { Label(L("Réglages"), systemImage: "gearshape.fill") }
                     .tag(AppTab.settings)
             }
+            .onChange(of: app.tab) { _ in
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            }
 
             if !app.playerOpen {
                 MiniPlayer(namespace: namespace)

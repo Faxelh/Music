@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-10T07:03:03Z",
+    "titre": "Clavier fermé au changement d'onglet",
+    "items": [
+      {
+        "texte": "Le clavier se ferme quand on change d'onglet : un champ resté actif ne reçoit plus le texte",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T05:40:39Z",
     "titre": "Bulle flottante et nettoyage sur Android, lecture/pause synchronisée sur iPhone",
     "items": [
