@@ -1,6 +1,7 @@
 import Accelerate
 import AVFoundation
 import MediaPlayer
+import SwiftUI
 import UIKit
 
 /// Position de lecture (observée par la barre de progression seulement).
@@ -529,7 +530,7 @@ final class AudioEngine: NSObject, ObservableObject {
 
     // MARK: - Moteur
 
-    private func load(play: Bool, at time requested: Double = 0) {
+    private func load(play: Bool, at requested: Double = 0) {
         var time = requested
         // Le fondu enchaîné a déjà commencé ce morceau : on reprend exactement où il en est.
         if crossActive, play, requested == 0, let upcoming = crossSong, upcoming.id == current?.id {
@@ -1269,11 +1270,45 @@ final class AudioEngine: NSObject, ObservableObject {
         if let song = current { loadArtwork(for: song) }
     }
 
+    /// Pochette dessinée pour les morceaux qui n'en ont pas (écran verrouillé, CarPlay).
+    private static func placeholderArtwork(for seed: String) -> UIImage? {
+        let side: CGFloat = 600
+        let colors = artworkColors(seed).map { UIColor($0).cgColor }
+        let format = UIGraphicsImageRendererFormat.default()
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format)
+        return renderer.image { context in
+            let space = CGColorSpaceCreateDeviceRGB()
+            if colors.count >= 2,
+               let gradient = CGGradient(colorsSpace: space, colors: colors as CFArray, locations: [0, 1]) {
+                context.cgContext.drawLinearGradient(gradient, start: .zero,
+                                                     end: CGPoint(x: side, y: side), options: [])
+            } else {
+                UIColor.darkGray.setFill()
+                context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+            }
+            let note = UIImage(systemName: "music.note")?
+                .withConfiguration(UIImage.SymbolConfiguration(pointSize: side * 0.34, weight: .semibold))
+                .withTintColor(UIColor.white.withAlphaComponent(0.9), renderingMode: .alwaysOriginal)
+            if let note = note {
+                let box = CGRect(x: (side - note.size.width) / 2, y: (side - note.size.height) / 2,
+                                 width: note.size.width, height: note.size.height)
+                note.draw(in: box)
+            }
+        }
+    }
+
     private func loadArtwork(for song: Song) {
         guard artworkKey != song.id else { return }
         artwork = nil
         guard let url = LibraryStore.shared.artworkURL(song) else {
+            // Morceau sans pochette : on en dessine une (dégradé et note), sinon l'écran
+            // verrouillé reste vide. Même dégradé que dans l'app, pour s'y retrouver.
             artworkKey = song.id
+            if let drawn = AudioEngine.placeholderArtwork(for: song.id) {
+                artwork = MPMediaItemArtwork(boundsSize: drawn.size) { _ in drawn }
+                updateNowPlaying()
+            }
             return
         }
         ImageCache.shared.load(url) { [weak self] image in

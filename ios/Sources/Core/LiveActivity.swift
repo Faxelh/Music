@@ -9,7 +9,8 @@ final class MusicLiveActivity {
     static let shared = MusicLiveActivity()
     private var bag = Set<AnyCancellable>()
     private var started = false
-    private var lastState: Data?
+    /// Dernier état réellement envoyé au panneau (et non simplement préparé).
+    private var sentState: Data?
     /// Dernier état à afficher et tâche unique qui l'envoie : les mises à jour partent une par une,
     /// dans l'ordre, et seul le plus récent état compte (plus de panneau en retard sur la lecture).
     private var pending: Any?
@@ -75,14 +76,22 @@ final class MusicLiveActivity {
         pending = state
         guard worker == nil else { return }
         worker = Task { @MainActor [weak self] in
-            while let self = self, let next = self.pending as? MusicActivityAttributes.ContentState {
+            guard let self = self else { return }
+            while let next = self.pending as? MusicActivityAttributes.ContentState {
                 self.pending = nil
                 let content = ActivityContent(state: next, staleDate: nil)
                 for activity in Activity<MusicActivityAttributes>.activities where activity.activityState == .active {
                     await activity.update(content)
                 }
+                // L'état est noté comme envoyé seulement une fois qu'il est vraiment parti.
+                self.sentState = try? JSONEncoder().encode(next)
             }
-            self?.worker = nil
+            self.worker = nil
+            // Un nouvel état est arrivé pendant le dernier envoi : on repart aussitôt,
+            // sinon le panneau resterait sur « lecture » alors que la musique est en pause.
+            if let late = self.pending as? MusicActivityAttributes.ContentState {
+                self.push(late)
+            }
         }
     }
 
@@ -91,7 +100,7 @@ final class MusicLiveActivity {
         let engine = AudioEngine.shared
         let activities = Activity<MusicActivityAttributes>.activities
         guard MusicLiveActivity.enabled, let song = engine.current else {
-            lastState = nil
+            sentState = nil
             pending = nil
             for activity in activities {
                 Task { await activity.end(nil, dismissalPolicy: .immediate) }
@@ -109,14 +118,14 @@ final class MusicLiveActivity {
         let encoded = try? JSONEncoder().encode(state)
         let content = ActivityContent(state: state, staleDate: nil)
         if activities.contains(where: { $0.activityState == .active }) {
-            guard encoded != lastState else { return }
-            lastState = encoded
+            // Même état que celui déjà affiché et rien en attente : inutile de renvoyer.
+            if encoded == sentState, pending == nil { return }
             push(state)
         } else if engine.isPlaying, ActivityAuthorizationInfo().areActivitiesEnabled {
             // iOS n'autorise la création que lorsque l'app est à l'écran : sinon, au prochain retour.
             do {
                 _ = try Activity.request(attributes: MusicActivityAttributes(), content: content, pushType: nil)
-                lastState = encoded
+                sentState = encoded
             } catch {
                 AudioLog.add("Panneau de l'écran verrouillé impossible : \(error.localizedDescription)")
             }

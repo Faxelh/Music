@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-10T15:45:23Z",
+    "titre": "Écran verrouillé : panneau synchronisé et pochette de secours",
+    "items": [
+      {
+        "texte": "Correction du panneau de l'écran verrouillé qui pouvait rester bloqué sur « lecture » alors que la musique était en pause : la dernière mise à jour pouvait être perdue, elle est maintenant toujours envoyée.",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Un morceau sans pochette affiche désormais une image dessinée (dégradé et note) sur l'écran verrouillé et dans le Centre de contrôle, au lieu d'un carré vide.",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T15:26:29Z",
     "titre": "Sauvegarde et restauration de vos données",
     "items": [
