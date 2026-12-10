@@ -111,12 +111,24 @@ jobs:
         shell: bash
         run: |
           set -e
+          # GitHub coupe parfois la connexion une seconde : on réessaie au lieu d'échouer.
+          reessayer() {
+            for essai in 1 2 3 4; do
+              "$@" && return 0
+              echo "Échec (essai $essai) : $* — nouvelle tentative dans 15 s"
+              sleep 15
+            done
+            return 1
+          }
+          # Notes de version = la dernière entrée de l'historique affiché dans l'app.
+          NOTES=$(python3 -c 'import json;e=json.load(open("android/app/src/main/assets/historique.json",encoding="utf-8"))[0];print("\n".join([e.get("titre","")]+["- "+(("["+i["plateforme"]+"] ") if i.get("plateforme") else "")+i["texte"] for i in e.get("items",[])]))' 2>/dev/null || true)
+          [ -n "$NOTES" ] || NOTES=$(git log -1 --pretty=%s)
           if gh release view "android-$APP_BUILD" --repo "$DEPOT" > /dev/null 2>&1; then
             echo "La version android-$APP_BUILD est déjà publiée."; exit 0
           fi
-          gh release create "android-$APP_BUILD" Music.apk \
+          reessayer gh release create "android-$APP_BUILD" Music.apk \
             --repo "$DEPOT" --title "Music Android $APP_VERSION" \
-            --notes "$(git log -1 --pretty=%s)" --target "${{ github.sha }}"
+            --notes "$NOTES" --target "${{ github.sha }}"
           gh release list --repo "$DEPOT" --limit 100 --json tagName -q '.[].tagName' \
             | grep -E '^android-[0-9]+$' | sort -t- -k2 -n -r | tail -n +6 \
             | xargs -r -I{} gh release delete {} --repo "$DEPOT" --yes --cleanup-tag || true

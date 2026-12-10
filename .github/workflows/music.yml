@@ -128,13 +128,25 @@ jobs:
         shell: bash
         run: |
           set -e
+          # GitHub coupe parfois la connexion une seconde : on réessaie au lieu d'échouer.
+          reessayer() {
+            for essai in 1 2 3 4; do
+              "$@" && return 0
+              echo "Échec (essai $essai) : $* — nouvelle tentative dans 15 s"
+              sleep 15
+            done
+            return 1
+          }
+          # Notes de version = la dernière entrée de l'historique affiché dans l'app.
+          NOTES=$(python3 -c 'import json;e=json.load(open("android/app/src/main/assets/historique.json",encoding="utf-8"))[0];print("\n".join([e.get("titre","")]+["- "+(("["+i["plateforme"]+"] ") if i.get("plateforme") else "")+i["texte"] for i in e.get("items",[])]))' 2>/dev/null || true)
+          [ -n "$NOTES" ] || NOTES=$(git log -1 --pretty=%s)
           NUMERO=$APP_BUILD
           if gh release view "ios-$NUMERO" --repo "$DEPOT" > /dev/null 2>&1; then
             echo "La version ios-$NUMERO est déjà publiée."; exit 0
           fi
-          gh release create "ios-$NUMERO" Music.ipa \
+          reessayer gh release create "ios-$NUMERO" Music.ipa \
             --repo "$DEPOT" --title "Music iPhone $APP_VERSION" \
-            --notes "$(git log -1 --pretty=%s)" --target "${{ github.sha }}"
+            --notes "$NOTES" --target "${{ github.sha }}"
           TAILLE=$(stat -f%z Music.ipa)
           DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           BASE="https://github.com/$DEPOT/releases/download"
@@ -166,7 +178,7 @@ jobs:
           JSON
           cp "ios/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" maj/icone.png
           gh release delete ios-source --repo "$DEPOT" --yes --cleanup-tag || true
-          gh release create ios-source maj/source.json maj/icone.png \
+          reessayer gh release create ios-source maj/source.json maj/icone.png \
             --repo "$DEPOT" --title "Source SideStore / AltStore" --latest=false \
             --notes "Ajoutez cette adresse dans SideStore ou AltStore : $BASE/ios-source/source.json"
           # On garde seulement les 5 dernières versions iPhone.
