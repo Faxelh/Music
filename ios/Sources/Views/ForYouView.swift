@@ -122,6 +122,7 @@ struct ForYouView: View {
     @State private var path: [LibraryRoute] = []
     @State private var searching = false
     @State private var appeared = false
+    @State private var game: MusicGame?
 
     private var dayKey: String { LibraryStore.dayKey(Date()) }
 
@@ -139,6 +140,7 @@ struct ForYouView: View {
                         if !data.mixes.isEmpty { mixGrid(data.mixes) }
                         if !data.radios.isEmpty { radios(data.radios) }
                         if let artist = data.artistOfDay { artistCard(artist) }
+                        gamesRow
                         statsCard(data)
                         if let album = data.albumOfDay { albumCard(album) }
                         if !data.decades.isEmpty { chips(L("Par décennie"), data.decades) }
@@ -157,6 +159,57 @@ struct ForYouView: View {
             }
         }
         .searchSheet(isPresented: $searching)
+        .fullScreenCover(item: $game) { item in
+            Group {
+                switch item {
+                case .duel: DuelView()
+                case .blind: BlindTestView()
+                case .recap: RecapView()
+                }
+            }
+            .environmentObject(library)
+            .environmentObject(player)
+            .environmentObject(app)
+        }
+    }
+
+    // MARK: - Jeux et outils
+
+    private var gamesRow: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(L("Jeux et outils"), detail: L("Pour jouer avec votre bibliothèque"))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    gameCard(.duel, L("Duel de morceaux"), L("Départagez deux titres, votre classement se construit"),
+                             "bolt.horizontal.fill", [Color(red: 1, green: 0.55, blue: 0.1), Color(red: 0.95, green: 0.2, blue: 0.3)])
+                    gameCard(.blind, L("Devinez le titre"), L("Blind test sur vos propres morceaux"),
+                             "ear.fill", [Color(red: 0.2, green: 0.6, blue: 1), Color(red: 0.5, green: 0.25, blue: 0.95)])
+                    gameCard(.recap, L("Mon récap"), L("Une carte à partager avec vos stats"),
+                             "square.and.arrow.up.fill", [Color(red: 0.98, green: 0.28, blue: 0.45), Color(red: 0.45, green: 0.2, blue: 0.95)])
+                }
+                .padding(.horizontal)
+            }
+        }
+    }
+
+    private func gameCard(_ kind: MusicGame, _ title: String, _ subtitle: String, _ icon: String, _ colors: [Color]) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            game = kind
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Image(systemName: icon).font(.system(size: 26, weight: .semibold))
+                Spacer(minLength: 0)
+                Text(title).font(.system(size: 17, weight: .bold)).lineLimit(1)
+                Text(subtitle).font(.system(size: 12)).opacity(0.9).lineLimit(3).multilineTextAlignment(.leading)
+            }
+            .foregroundColor(.white)
+            .padding(14)
+            .frame(width: 190, height: 128, alignment: .leading)
+            .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - En-tête et recherche

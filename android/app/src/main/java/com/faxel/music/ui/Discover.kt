@@ -80,6 +80,7 @@ private fun <T> List<T>.daily(salt: String): List<T> {
  */
 @Composable
 fun DiscoverScreen(nav: Navigator) {
+    var game by remember { mutableStateOf<MusicGame?>(null) }
     val songs = MusicRepository.songs
     val counts = MusicRepository.playCounts
     val favorites = MusicRepository.favorites
@@ -186,6 +187,7 @@ fun DiscoverScreen(nav: Navigator) {
                 }
             }
         }
+        item { GamesRow { game = it } }
         item { StatsCard() }
         album?.let { al ->
             item { SectionTitle(stringResource(R.string.album_of_day), Modifier.padding(top = 10.dp)) }
@@ -228,6 +230,8 @@ fun DiscoverScreen(nav: Navigator) {
             }
         }
     }
+    GameHost(game) { game = null }
+
 }
 
 private val palettes = listOf(

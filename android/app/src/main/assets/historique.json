@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-10T13:49:43Z",
+    "titre": "Découvrir : trois nouveautés pour jouer avec votre musique",
+    "items": [
+      {
+        "texte": "Duel de morceaux : l'app vous propose deux titres, vous touchez celui que vous préférez. Un classement personnel se construit duel après duel, et il peut devenir une playlist « Top duel »."
+      },
+      {
+        "texte": "Devinez le titre : un blind test sur vos propres morceaux. Dix extraits au hasard, quatre réponses possibles, trois niveaux (12, 8 ou 4 secondes), avec score, série de bonnes réponses et liste des titres ratés."
+      },
+      {
+        "texte": "Mon récap : une carte colorée avec votre temps d'écoute, vos écoutes, votre série de jours et votre top 3, sur 7 ou 30 jours, à partager en une touche."
+      },
+      {
+        "texte": "Un extrait écouté dans un jeu met le lecteur en pause, puis le relance quand vous fermez le jeu."
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T07:03:03Z",
     "titre": "Clavier fermé au changement d'onglet",
     "items": [
