@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-10T15:26:29Z",
+    "titre": "Sauvegarde et restauration de vos données",
+    "items": [
+      {
+        "texte": "Créer une sauvegarde : un seul fichier garde vos favoris, playlists, nombres d'écoutes, statistiques, classement des duels et mesures des morceaux. À partager vers Fichiers, un ordinateur ou un autre iPhone.",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Restaurer : au choix, ajouter la sauvegarde à ce qui existe déjà, ou tout remplacer. Utile après une réinstallation de l'application.",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10T14:49:07Z",
+    "titre": "Fondu enchaîné, volume égalisé et paroles synchronisées toutes seules",
+    "items": [
+      {
+        "texte": "Fondu enchaîné : la fin d'un morceau et le début du suivant se chevauchent, sans blanc entre les deux. Réglable de 1 à 12 secondes dans Réglages › Suite automatique et ambiances (désactivé au départ).",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Volume égalisé : Music mesure le niveau sonore de chaque morceau et le corrige à la lecture, pour ne plus avoir à monter puis baisser le son entre deux titres.",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Synchroniser mes paroles : à partir de paroles que vous avez collées, Music écoute le morceau et ajoute le minutage de chaque ligne, sans changer un seul mot de votre texte. Les paroles défilent alors toutes seules, y compris en karaoké.",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T14:22:00Z",
     "titre": "Ambiances, suite automatique et mode karaoké",
     "items": [

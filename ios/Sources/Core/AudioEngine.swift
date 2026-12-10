@@ -72,6 +72,10 @@ final class AudioEngine: NSObject, ObservableObject {
     @Published private(set) var eqEnabled = UserDefaults.standard.bool(forKey: "eqEnabled")
     @Published private(set) var eqGains: [Float] = AudioEngine.savedGains()
     @Published private(set) var eqPreset = UserDefaults.standard.string(forKey: "eqPreset") ?? "flat"
+    /// Durée du fondu enchaîné entre deux morceaux, en secondes (0 = désactivé).
+    @Published private(set) var crossfade: Double = UserDefaults.standard.double(forKey: "crossfade")
+    /// Tous les morceaux au même niveau sonore.
+    @Published private(set) var normalizeVolume = UserDefaults.standard.object(forKey: "normalizeVolume") as? Bool ?? true
     /// Mode karaoké : la voix (milieu du spectre) est fortement baissée pour laisser la place au chant.
     @Published private(set) var karaoke = false
     /// Force de l'atténuation de la voix, 0 (rien) à 1 (maximum).
@@ -94,6 +98,15 @@ final class AudioEngine: NSObject, ObservableObject {
     private let node = AVAudioPlayerNode()
     private let pitch = AVAudioUnitTimePitch()
     private let equalizer = AVAudioUnitEQ(numberOfBands: 10)
+    /// Deuxième lecteur, utilisé seulement pendant le fondu enchaîné entre deux morceaux.
+    private let fadeNode = AVAudioPlayerNode()
+    private let fadeMixer = AVAudioMixerNode()
+    private var crossFile: AVAudioFile?
+    private var crossSong: Song?
+    private var crossActive = false
+    private var crossTimer: Timer?
+    /// Gain appliqué au morceau en cours pour que tous sonnent au même niveau (0 = aucun).
+    private var trackGainDb: Float = 0
     private var file: AVAudioFile?
     private var connectedFormat: AVAudioFormat?
     private var startFrame: AVAudioFramePosition = 0
@@ -128,6 +141,10 @@ final class AudioEngine: NSObject, ObservableObject {
         engine.attach(node)
         engine.attach(pitch)
         engine.attach(equalizer)
+        engine.attach(fadeNode)
+        engine.attach(fadeMixer)
+        engine.connect(fadeNode, to: fadeMixer, format: nil)
+        engine.connect(fadeMixer, to: engine.mainMixerNode, format: nil)
         connectChain(AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2))
         configureEqualizer()
         configureRemoteCommands()
@@ -289,6 +306,7 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func pause() {
+        stopCrossfade()
         pausedTime = position()
         AudioLog.add("Pause · t=\(Int(pausedTime))s")
         currentTime = pausedTime
@@ -407,6 +425,7 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func seek(to seconds: Double) {
+        stopCrossfade()
         guard let file = file else {
             pausedTime = max(0, seconds)
             currentTime = pausedTime
@@ -510,7 +529,13 @@ final class AudioEngine: NSObject, ObservableObject {
 
     // MARK: - Moteur
 
-    private func load(play: Bool, at time: Double = 0) {
+    private func load(play: Bool, at time requested: Double = 0) {
+        var time = requested
+        // Le fondu enchaîné a déjà commencé ce morceau : on reprend exactement où il en est.
+        if crossActive, play, requested == 0, let upcoming = crossSong, upcoming.id == current?.id {
+            time = crossElapsed() + 0.05
+        }
+        stopCrossfade()
         cancelFade()
         AudioLog.add("Chargement · lecture=\(play) · t=\(Int(time))s · n°\(index + 1)")
         guard let song = current else { return }
@@ -573,6 +598,7 @@ final class AudioEngine: NSObject, ObservableObject {
             if tapWasOn { updateTap() }
         }
         duration = Double(opened.length) / format.sampleRate
+        applyTrackGain(for: song)
         let begin = min(max(0, time), max(0, duration - 0.5))
         schedule(from: AVAudioFramePosition(begin * format.sampleRate))
         pausedTime = begin
@@ -730,6 +756,7 @@ final class AudioEngine: NSObject, ObservableObject {
                 return
             }
             self.timeStamp = Date()
+            self.maybeStartCrossfade()
             if !self.countedPlay, self.currentTime > min(30, self.duration * 0.5), let song = self.current {
                 self.countedPlay = true
                 LibraryStore.shared.recordPlay(song)
@@ -891,9 +918,10 @@ final class AudioEngine: NSObject, ObservableObject {
             let base = eqEnabled ? eqGains[offset] : 0
             band.gain = karaoke ? base + AudioEngine.karaokeCurve[offset] * depth : base
         }
-        // Évite la saturation quand on monte beaucoup les basses.
+        // Évite la saturation quand on monte beaucoup les basses, et ajoute le gain du morceau.
         let peak = eqEnabled ? (eqGains.max() ?? 0) : 0
-        equalizer.globalGain = peak > 3 ? -(peak - 3) * 0.6 : 0
+        let headroom: Float = peak > 3 ? -(peak - 3) * 0.6 : 0
+        equalizer.globalGain = max(-24, min(12, headroom + trackGainDb))
     }
 
     func setKaraoke(_ on: Bool) {
@@ -933,6 +961,100 @@ final class AudioEngine: NSObject, ObservableObject {
         UserDefaults.standard.set(eqGains, forKey: "eqGains")
         UserDefaults.standard.set(eqPreset, forKey: "eqPreset")
         applyEqualizer()
+    }
+
+    // MARK: - Fondu enchaîné et volume égalisé
+
+    func setCrossfade(_ seconds: Double) {
+        crossfade = max(0, min(12, seconds))
+        UserDefaults.standard.set(crossfade, forKey: "crossfade")
+        if crossfade == 0 { stopCrossfade() }
+    }
+
+    func setNormalizeVolume(_ on: Bool) {
+        normalizeVolume = on
+        UserDefaults.standard.set(on, forKey: "normalizeVolume")
+        if let song = current { applyTrackGain(for: song) }
+    }
+
+    /// Met tous les morceaux au même niveau, d'après le volume mesuré par l'analyse.
+    private func applyTrackGain(for song: Song) {
+        var gain: Float = 0
+        if normalizeVolume, let loudness = AudioAnalysis.shared.traits(for: song)?.loudness, loudness < 0 {
+            gain = Float(max(-8, min(8, -18 - loudness)))
+        }
+        trackGainDb = gain
+        applyEqualizer()
+    }
+
+    /// Temps déjà joué par le deuxième lecteur (le morceau suivant), en secondes.
+    private func crossElapsed() -> Double {
+        guard let file = crossFile, let render = fadeNode.lastRenderTime,
+              let played = fadeNode.playerTime(forNodeTime: render) else { return 0 }
+        return max(0, Double(played.sampleTime) / file.processingFormat.sampleRate)
+    }
+
+    private func stopCrossfade() {
+        crossTimer?.invalidate()
+        crossTimer = nil
+        if crossActive { fadeNode.stop() }
+        fadeNode.volume = 0
+        node.volume = 1
+        crossActive = false
+        crossFile = nil
+        crossSong = nil
+    }
+
+    /// Démarre le morceau suivant en douceur pendant que celui en cours se termine.
+    private func maybeStartCrossfade() {
+        guard crossfade > 0, isPlaying, !crossActive, duration > 2, repeatMode != .one,
+              loopA == nil, loopB == nil, !sleepAtEnd, let song = current else { return }
+        let remaining = duration - position()
+        guard remaining > 0.5, remaining <= crossfade else { return }
+        var upcoming: Song?
+        if index + 1 < queue.count {
+            upcoming = queue[index + 1]
+        } else if repeatMode == .all, queue.count > 1 {
+            upcoming = queue.first
+        } else if AutoQueue.enabled, let suite = AutoQueue.next(after: song, avoiding: queue) {
+            // On fixe tout de suite la suite automatique pour que la fin du morceau mène bien là.
+            queue.append(suite)
+            original.append(suite)
+            upcoming = suite
+        }
+        guard let next = upcoming, FileManager.default.fileExists(atPath: next.url.path),
+              let opened = try? AVAudioFile(forReading: next.url), opened.length > 0 else { return }
+        crossFile = opened
+        crossSong = next
+        crossActive = true
+        fadeNode.volume = 0
+        let frames = AVAudioFrameCount(min(opened.length, Int64(opened.processingFormat.sampleRate * 60)))
+        fadeNode.scheduleSegment(opened, startingFrame: 0, frameCount: frames, at: nil,
+                                 completionCallbackType: .dataPlayedBack) { _ in }
+        startEngine()
+        fadeNode.play()
+        AudioLog.add("Fondu enchaîné vers « \(next.title) »")
+        rampCrossfade(over: min(crossfade, remaining))
+    }
+
+    /// Monte le morceau suivant et baisse celui en cours, pas à pas.
+    private func rampCrossfade(over seconds: Double) {
+        crossTimer?.invalidate()
+        let steps = max(8, Int(seconds * 12))
+        var step = 0
+        let timer = Timer(timeInterval: seconds / Double(steps), repeats: true) { [weak self] timer in
+            guard let self = self, self.crossActive else {
+                timer.invalidate()
+                return
+            }
+            step += 1
+            let ratio = Float(min(1, Double(step) / Double(steps)))
+            self.fadeNode.volume = ratio
+            self.node.volume = 1 - ratio
+            if step >= steps { timer.invalidate() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        crossTimer = timer
     }
 
     // MARK: - Spectre (visualiseur)

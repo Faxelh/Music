@@ -971,6 +971,29 @@ final class LibraryStore: ObservableObject {
         saveUser()
     }
 
+    /// Remet en place une sauvegarde (voir MusicBackup).
+    func restore(_ package: MusicBackup.Package, merge: Bool) {
+        if merge {
+            favorites.formUnion(package.favorites)
+            hidden.formUnion(package.hidden)
+            customArtwork.formUnion(package.customArtwork)
+            let existing = Set(playlists.map { $0.id })
+            playlists += package.playlists.filter { !existing.contains($0.id) }
+            for (key, value) in package.playCounts { playCounts[key] = max(playCounts[key] ?? 0, value) }
+            for (key, value) in package.lastPlayed { lastPlayed[key] = max(lastPlayed[key] ?? 0, value) }
+            for (key, value) in package.listenDays { listenDays[key] = max(listenDays[key] ?? 0, value) }
+        } else {
+            favorites = Set(package.favorites)
+            hidden = Set(package.hidden)
+            customArtwork = Set(package.customArtwork)
+            playlists = package.playlists
+            playCounts = package.playCounts
+            lastPlayed = package.lastPlayed
+            listenDays = package.listenDays
+        }
+        saveUser()
+    }
+
     private func saveUser() {
         let user = UserData(hidden: Array(hidden), favorites: Array(favorites), playlists: playlists, playCounts: playCounts,
                             lastPlayed: lastPlayed, customArtwork: Array(customArtwork), listenDays: listenDays)

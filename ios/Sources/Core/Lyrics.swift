@@ -346,6 +346,70 @@ final class LyricsStore: ObservableObject {
         }
     }
 
+    /// Donne leur minutage aux paroles déjà écrites, en écoutant le morceau.
+    /// Les mots ne changent pas : seul le moment de chaque ligne est ajouté.
+    func autoSync(_ song: Song, language: String, completion: @escaping (String?) -> Void) {
+        guard let existing = lyrics, songID == song.id, !existing.lines.isEmpty else {
+            completion(L("Ajoutez d'abord les paroles, puis synchronisez-les."))
+            return
+        }
+        SFSpeechRecognizer.requestAuthorization { status in
+            DispatchQueue.main.async {
+                guard status == .authorized else {
+                    completion(L("Autorisez la reconnaissance vocale dans Réglages › Music."))
+                    return
+                }
+                LibraryStore.shared.prepare(song) { ok in
+                    guard ok || !song.isIpod else {
+                        completion(L("Lecture impossible : « {title} ».", ["title": song.title]))
+                        return
+                    }
+                    self.startSync(song, lines: existing.lines, language: language, completion: completion)
+                }
+            }
+        }
+    }
+
+    private func startSync(_ song: Song, lines: [LyricLine], language: String, completion: @escaping (String?) -> Void) {
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language)), recognizer.isAvailable else {
+            completion(L("Reconnaissance vocale indisponible pour cette langue."))
+            return
+        }
+        task?.cancel()
+        let request = SFSpeechURLRecognitionRequest(url: song.url)
+        request.shouldReportPartialResults = true
+        request.taskHint = .dictation
+        if recognizer.supportsOnDeviceRecognition {
+            request.requiresOnDeviceRecognition = true
+        }
+        request.addsPunctuation = false
+        generating = true
+        generationProgress = 0
+        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                if let result = result {
+                    let segments = result.bestTranscription.segments
+                    if let last = segments.last, song.duration > 0 {
+                        self.generationProgress = min(1, (last.timestamp + last.duration) / song.duration)
+                    }
+                    guard result.isFinal else { return }
+                    self.generating = false
+                    let heard = LyricsSync.heard(from: segments)
+                    guard let timed = LyricsSync.align(lines: lines, heard: heard, duration: song.duration) else {
+                        completion(L("La voix n'a pas pu être suivie sur ce morceau. Essayez une autre langue."))
+                        return
+                    }
+                    self.save(Lyrics(lines: timed, source: .generated), for: song)
+                    completion(nil)
+                } else if error != nil {
+                    self.generating = false
+                    completion(L("La génération a échoué. Essayez une autre langue ou un morceau où la voix est plus claire."))
+                }
+            }
+        }
+    }
+
     func cancelGeneration() {
         task?.cancel()
         task = nil

@@ -36,6 +36,20 @@ final class DuelStore: ObservableObject {
 
     func rating(_ id: String) -> Double { ratings[id] ?? 1500 }
 
+    /// Remet en place le classement d'une sauvegarde.
+    func restore(ratings saved: [String: Double], seen savedSeen: [String: Int], total savedTotal: Int, merge: Bool) {
+        if merge {
+            ratings.merge(saved) { current, _ in current }
+            seen.merge(savedSeen) { current, new in max(current, new) }
+            total = max(total, savedTotal)
+        } else {
+            ratings = saved
+            seen = savedSeen
+            total = savedTotal
+        }
+        save()
+    }
+
     func record(winner: Song, loser: Song) {
         let a = rating(winner.id)
         let b = rating(loser.id)

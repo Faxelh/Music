@@ -230,11 +230,26 @@ struct LyricsEditorView: View {
                         } label: {
                             Label(L("Générer les paroles"), systemImage: "waveform.and.mic")
                         }
+                        Button {
+                            message = nil
+                            store.autoSync(song, language: language) { error in
+                                if let error = error {
+                                    message = error
+                                } else {
+                                    load()
+                                    message = L("Paroles synchronisées sur la musique.")
+                                }
+                            }
+                        } label: {
+                            Label(L("Synchroniser mes paroles"), systemImage: "text.badge.checkmark")
+                        }
+                        .disabled((store.lyrics?.lines.isEmpty ?? true) || store.songID != song.id)
                     }
                 } header: {
                     Text(L("Générer automatiquement"))
                 } footer: {
                     Text(L("Music écoute le morceau et écrit les paroles avec leur minutage, directement sur l'iPhone. Expérimental : le résultat est meilleur quand la voix est claire. Vous pourrez corriger le texte ensuite."))
+                    Text(L("« Synchroniser mes paroles » garde votre texte mot pour mot et ajoute seulement le minutage de chaque ligne."))
                 }
 
                 Section {

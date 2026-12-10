@@ -10,6 +10,8 @@ struct AudioTraits: Codable, Equatable {
     var energy: Double
     /// Brillance : 0 (sourd, grave) à 1 (brillant, aigu).
     var brightness: Double
+    /// Volume moyen du morceau en décibels (négatif), pour égaliser le niveau entre les titres.
+    var loudness: Double?
     /// Date de l'analyse (pour refaire si le fichier change).
     var modified: Double
 }
@@ -143,6 +145,16 @@ final class AudioAnalysis: ObservableObject {
         cancelled = true
     }
 
+    /// Remet en place les mesures d'une sauvegarde.
+    func restore(_ saved: [String: AudioTraits], merge: Bool) {
+        if merge {
+            traits.merge(saved) { current, _ in current }
+        } else {
+            traits = saved
+        }
+        save()
+    }
+
     func forget() {
         traits = [:]
         try? FileManager.default.removeItem(at: AudioAnalysis.fileURL)
@@ -200,7 +212,8 @@ final class AudioAnalysis: ObservableObject {
         let brightness = min(1, max(0, (log10(max(crossRate, 10)) - 2.3) / 1.4))
 
         let bpm = tempo(mono, rate: rate)
-        return AudioTraits(bpm: bpm, energy: energy, brightness: brightness, modified: song.modified)
+        let loudness = 20 * log10(max(rms, 0.00002))
+        return AudioTraits(bpm: bpm, energy: energy, brightness: brightness, loudness: loudness, modified: song.modified)
     }
 
     /// Tempo : on suit les montées d'énergie (les frappes), puis on cherche la période qui revient.

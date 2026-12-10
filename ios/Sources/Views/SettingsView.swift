@@ -6,6 +6,10 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @ObservedObject private var analysis = AudioAnalysis.shared
     @State private var autoQueue = AutoQueue.enabled
+    @State private var backupFile: URL?
+    @State private var backupMessage: String?
+    @State private var importingBackup = false
+    @State private var pendingBackup: MusicBackup.Package?
     @EnvironmentObject var library: LibraryStore
     @EnvironmentObject var player: AudioEngine
     @ObservedObject private var appearance = Appearance.shared
@@ -24,6 +28,7 @@ struct SettingsView: View {
                 appearanceSection
                 playerSection
                 autoSection
+                backupSection
                 lyricsSection
                 Section {
                     Button {
@@ -64,6 +69,32 @@ struct SettingsView: View {
                 }
             }
             .miniPlayerInset()
+            .fileImporter(isPresented: $importingBackup, allowedContentTypes: [.json]) { result in
+                switch result {
+                case .success(let url):
+                    if let package = MusicBackup.read(url) {
+                        pendingBackup = package
+                    } else {
+                        backupMessage = L("Ce fichier n'est pas une sauvegarde Music.")
+                    }
+                case .failure(let error):
+                    backupMessage = error.localizedDescription
+                }
+            }
+            .confirmationDialog(L("Restaurer cette sauvegarde ?"), isPresented: Binding(
+                get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } }), titleVisibility: .visible) {
+                Button(L("Ajouter à ce qui existe")) {
+                    if let package = pendingBackup { MusicBackup.restore(package, merge: true) }
+                    pendingBackup = nil
+                    backupMessage = L("Sauvegarde restaurée.")
+                }
+                Button(L("Tout remplacer"), role: .destructive) {
+                    if let package = pendingBackup { MusicBackup.restore(package, merge: false) }
+                    pendingBackup = nil
+                    backupMessage = L("Sauvegarde restaurée.")
+                }
+                Button(L("Annuler"), role: .cancel) { pendingBackup = nil }
+            }
             .navigationTitle(L("Réglages"))
             .importer(isPresented: $importing)
             .sheet(isPresented: $showWifi) {
@@ -230,6 +261,38 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Sauvegarde
+
+    private var backupSection: some View {
+        Section {
+            Button {
+                backupFile = MusicBackup.export()
+                if backupFile == nil { backupMessage = L("La sauvegarde n'a pas pu être créée.") }
+            } label: {
+                SettingsLabel(title: L("Créer une sauvegarde"), icon: "arrow.up.doc.fill", color: .green)
+            }
+            .foregroundColor(.primary)
+            if let file = backupFile {
+                ShareLink(item: file) {
+                    SettingsLabel(title: L("Partager la sauvegarde"), icon: "square.and.arrow.up", color: .blue)
+                }
+            }
+            Button {
+                importingBackup = true
+            } label: {
+                SettingsLabel(title: L("Restaurer une sauvegarde…"), icon: "arrow.down.doc.fill", color: .orange)
+            }
+            .foregroundColor(.primary)
+            if let message = backupMessage {
+                Text(message).font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text(L("Sauvegarde"))
+        } footer: {
+            Text(L("Un seul fichier garde vos favoris, playlists, écoutes, statistiques, classement des duels et mesures des morceaux. Les musiques elles-mêmes n'y sont pas : gardez-les de votre côté."))
+        }
+    }
+
     // MARK: - Suite automatique et analyse
 
     private var autoSection: some View {
@@ -238,6 +301,18 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Suite automatique"), icon: "infinity", color: .pink)
             }
             .onChange(of: autoQueue) { value in AutoQueue.enabled = value }
+            Toggle(isOn: Binding(get: { player.normalizeVolume }, set: { player.setNormalizeVolume($0) })) {
+                SettingsLabel(title: L("Volume égalisé"), icon: "speaker.wave.2.fill", color: .orange)
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    SettingsLabel(title: L("Fondu enchaîné"), icon: "arrow.left.arrow.right", color: .blue)
+                    Spacer()
+                    Text(player.crossfade == 0 ? L("Désactivé") : L("{seconds} s", ["seconds": "\(Int(player.crossfade))"]))
+                        .foregroundColor(.secondary)
+                }
+                Slider(value: Binding(get: { player.crossfade }, set: { player.setCrossfade($0) }), in: 0...12, step: 1)
+            }
             if analysis.running {
                 VStack(alignment: .leading, spacing: 6) {
                     ProgressView(value: analysis.progress)
@@ -267,7 +342,7 @@ struct SettingsView: View {
         } header: {
             Text(L("Suite automatique et ambiances"))
         } footer: {
-            Text(L("La suite automatique enchaîne un titre proche quand la file est finie. L'analyse mesure le tempo et l'énergie sur votre iPhone, sans rien envoyer sur Internet."))
+            Text(L("La suite automatique enchaîne un titre proche quand la file est finie. Le fondu enchaîné fait se chevaucher la fin d'un morceau et le début du suivant. L'analyse mesure le tempo, l'énergie et le volume sur votre iPhone, sans rien envoyer sur Internet."))
         }
     }
 
