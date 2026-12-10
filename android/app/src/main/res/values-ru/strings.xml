@@ -263,4 +263,23 @@
     <string name="backup_note">Один файл хранит избранное, плейлисты, прослушивания и статистику. Самих музыкальных файлов в нём нет.</string>
     <string name="karaoke">Караоке</string>
     <string name="karaoke_hint">Приглушает частоты голоса. Это не настоящее разделение дорожек: голос может частично остаться, инструменты того же диапазона тоже приглушаются.</string>
+    <string name="settings_app_icon">Значок приложения</string>
+    <string name="icon_hint">Android не может переименовать значок установленного приложения: значок меняется на главном экране, иногда через несколько секунд.</string>
+    <string name="icon_original">Оригинал</string>
+    <string name="icon_violet">Фиолетовый</string>
+    <string name="icon_ciel">Небо</string>
+    <string name="icon_ocean">Океан</string>
+    <string name="icon_indigo">Индиго</string>
+    <string name="icon_lavande">Лаванда</string>
+    <string name="icon_rose">Розовый</string>
+    <string name="icon_braise">Угли</string>
+    <string name="icon_corail">Коралл</string>
+    <string name="icon_soleil">Закат</string>
+    <string name="icon_or">Золото</string>
+    <string name="icon_menthe">Мята</string>
+    <string name="icon_aurore">Сияние</string>
+    <string name="icon_foret">Лес</string>
+    <string name="icon_nuit">Ночь</string>
+    <string name="icon_graphite">Графит</string>
+    <string name="icon_clair">Светлый</string>
 </resources>

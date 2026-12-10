@@ -261,4 +261,23 @@
     <string name="backup_note">A single file keeps your favourites, playlists, plays and statistics. The music files themselves are not in it.</string>
     <string name="karaoke">Karaoke mode</string>
     <string name="karaoke_hint">Lowers the vocal frequencies. This is not real track separation: some voice may remain, and instruments in the same range are dimmed too.</string>
+    <string name="settings_app_icon">App icon</string>
+    <string name="icon_hint">Android cannot rename an installed app\'s icon: the icon changes on the Home screen, sometimes after a few seconds.</string>
+    <string name="icon_original">Original</string>
+    <string name="icon_violet">Violet</string>
+    <string name="icon_ciel">Sky</string>
+    <string name="icon_ocean">Ocean</string>
+    <string name="icon_indigo">Indigo</string>
+    <string name="icon_lavande">Lavender</string>
+    <string name="icon_rose">Pink</string>
+    <string name="icon_braise">Ember</string>
+    <string name="icon_corail">Coral</string>
+    <string name="icon_soleil">Sunset</string>
+    <string name="icon_or">Gold</string>
+    <string name="icon_menthe">Mint</string>
+    <string name="icon_aurore">Aurora</string>
+    <string name="icon_foret">Forest</string>
+    <string name="icon_nuit">Night</string>
+    <string name="icon_graphite">Graphite</string>
+    <string name="icon_clair">Light</string>
 </resources>

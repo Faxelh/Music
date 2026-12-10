@@ -261,4 +261,23 @@
     <string name="backup_note">Eine einzige Datei bewahrt Favoriten, Playlists, Wiedergaben und Statistiken. Die Musikdateien selbst sind nicht enthalten.</string>
     <string name="karaoke">Karaoke-Modus</string>
     <string name="karaoke_hint">Senkt die Gesangsfrequenzen. Keine echte Spurtrennung: etwas Gesang kann bleiben, und Instrumente im selben Bereich werden mitgedämpft.</string>
+    <string name="settings_app_icon">App-Symbol</string>
+    <string name="icon_hint">Android kann das Symbol einer installierten App nicht umbenennen: Das Symbol ändert sich auf dem Startbildschirm, manchmal erst nach einigen Sekunden.</string>
+    <string name="icon_original">Original</string>
+    <string name="icon_violet">Violett</string>
+    <string name="icon_ciel">Himmel</string>
+    <string name="icon_ocean">Ozean</string>
+    <string name="icon_indigo">Indigo</string>
+    <string name="icon_lavande">Lavendel</string>
+    <string name="icon_rose">Rosa</string>
+    <string name="icon_braise">Glut</string>
+    <string name="icon_corail">Koralle</string>
+    <string name="icon_soleil">Sonnenuntergang</string>
+    <string name="icon_or">Gold</string>
+    <string name="icon_menthe">Minze</string>
+    <string name="icon_aurore">Aurora</string>
+    <string name="icon_foret">Wald</string>
+    <string name="icon_nuit">Nacht</string>
+    <string name="icon_graphite">Graphit</string>
+    <string name="icon_clair">Hell</string>
 </resources>

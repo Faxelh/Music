@@ -1,6 +1,6 @@
 [
   {
-    "date": "2026-12-10T21:50:14Z",
+    "date": "2026-12-10T22:17:32Z",
     "titre": "Écouter autrement",
     "items": [
       {
@@ -79,6 +79,10 @@
     "date": "2026-12-10T12:00:00Z",
     "titre": "Apparence et icônes",
     "items": [
+      {
+        "texte": "Le choix de l'icône existe aussi sur Android : Réglages › Icône de l'application.",
+        "plateforme": "Android"
+      },
       {
         "texte": "Dix-sept icônes au choix dans Réglages › Icône de l'application, avec un aperçu de chacune."
       },

@@ -88,6 +88,7 @@ fun SettingsScreen() {
     var naming by remember { mutableStateOf(false) }
     var eqOpen by remember { mutableStateOf(false) }
     var cleanupOpen by remember { mutableStateOf(false) }
+    var iconDialog by remember { mutableStateOf(false) }
     val currentLang = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -101,6 +102,7 @@ fun SettingsScreen() {
         item { Group(stringResource(R.string.profile)) }
         item {
             SettingRow(stringResource(R.string.your_name), Settings.userName.value.ifBlank { "—" }) { naming = true }
+            SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true }
         }
         item {
             ChoiceRow(stringResource(R.string.language), languages, currentLang) { tag ->
@@ -173,6 +175,8 @@ fun SettingsScreen() {
             )
         }
     }
+
+    if (iconDialog) AppIconDialog { iconDialog = false }
 
     if (naming) {
         NameDialog(stringResource(R.string.your_name), Settings.userName.value, onDismiss = { naming = false }) {

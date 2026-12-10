@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-10T22:17:32Z",
+    "titre": "Android : choix de l'icône",
+    "items": [
+      {
+        "texte": "16 icônes adaptatives (drawable-nodpi + mipmap-anydpi-v26) et 17 activity-alias ; le lanceur passe par IconeAliasOriginal, l'alias choisi est activé avant que les autres soient désactivés.",
+        "plateforme": "Android"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T21:20:49Z",
     "titre": "Android : mode karaoké",
     "items": [
