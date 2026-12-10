@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-10T17:05:07Z",
+    "titre": "Sauvegarde sur Android, et relecture du code iPhone",
+    "items": [
+      {
+        "texte": "Sauvegarde et restauration sur Android : un fichier garde vos favoris, playlists, écoutes et statistiques, à enregistrer où vous voulez et à relire sur un autre téléphone. Au choix, ajouter à ce qui existe ou tout remplacer.",
+        "plateforme": "android"
+      },
+      {
+        "texte": "Relecture du code iPhone après l'échec de compilation : une fonction d'analyse portait le même nom qu'une donnée, ce qui pouvait embrouiller le compilateur. Elle a été renommée.",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T15:45:23Z",
     "titre": "Écran verrouillé : panneau synchronisé et pochette de secours",
     "items": [

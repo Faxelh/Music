@@ -981,7 +981,7 @@ final class AudioEngine: NSObject, ObservableObject {
     /// Met tous les morceaux au même niveau, d'après le volume mesuré par l'analyse.
     private func applyTrackGain(for song: Song) {
         var gain: Float = 0
-        if normalizeVolume, let loudness = AudioAnalysis.shared.traits(for: song)?.loudness, loudness < 0 {
+        if normalizeVolume, let loudness = AudioAnalysis.shared.measured(for: song)?.loudness, loudness < 0 {
             gain = Float(max(-8, min(8, -18 - loudness)))
         }
         trackGainDb = gain

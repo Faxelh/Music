@@ -162,6 +162,36 @@ object MusicRepository {
         playlists = lists
     }
 
+    /** Remet en place une sauvegarde (voir MusicBackup). */
+    fun restore(
+        savedFavorites: Set<Long>,
+        savedRecent: List<Long>,
+        savedCounts: Map<Long, Int>,
+        savedListen: Map<String, Long>,
+        savedPlaylists: List<Playlist>,
+        merge: Boolean,
+    ) {
+        if (merge) {
+            favorites = favorites + savedFavorites
+            recent = (recent + savedRecent).distinct().take(50)
+            val counts = HashMap(playCounts)
+            savedCounts.forEach { (k, v) -> counts[k] = maxOf(counts[k] ?: 0, v) }
+            playCounts = counts
+            val days = HashMap(listenDays)
+            savedListen.forEach { (k, v) -> days[k] = maxOf(days[k] ?: 0L, v) }
+            listenDays = days
+            val known = playlists.map { it.id }.toHashSet()
+            playlists = playlists + savedPlaylists.filter { it.id !in known }
+        } else {
+            favorites = savedFavorites
+            recent = savedRecent.take(50)
+            playCounts = savedCounts
+            listenDays = savedListen
+            playlists = savedPlaylists
+        }
+        save()
+    }
+
     private fun save() {
         val counts = JSONObject()
         playCounts.forEach { (k, v) -> counts.put(k.toString(), v) }

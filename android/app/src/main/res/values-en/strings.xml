@@ -247,4 +247,16 @@
     <string name="g_my_songs">My songs</string>
     <string name="g_share">Share my recap</string>
     <string name="auto_queue">Auto-continue</string>
+    <string name="backup_group">Backup</string>
+    <string name="backup_create">Create a backup</string>
+    <string name="backup_restore">Restore a backup…</string>
+    <string name="backup_restore_q">Restore this backup?</string>
+    <string name="backup_summary">%1$d favourites, %2$d playlists, %3$d songs played.</string>
+    <string name="backup_merge">Add to what is there</string>
+    <string name="backup_replace">Replace everything</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_failed">The backup could not be written.</string>
+    <string name="backup_bad">This file is not a Music backup.</string>
+    <string name="backup_restored">Backup restored.</string>
+    <string name="backup_note">A single file keeps your favourites, playlists, plays and statistics. The music files themselves are not in it.</string>
 </resources>

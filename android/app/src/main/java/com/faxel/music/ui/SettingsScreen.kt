@@ -1,5 +1,8 @@
 package com.faxel.music.ui
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +29,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -146,6 +152,9 @@ fun SettingsScreen() {
             }
         }
 
+        item { Group(stringResource(R.string.backup_group)) }
+        item { BackupRows() }
+
         item { Group(stringResource(R.string.library_group)) }
         item {
             SettingRow(stringResource(R.string.rescan), stringResource(R.string.songs_found, MusicRepository.songs.size)) {
@@ -220,5 +229,72 @@ fun ChoiceRow(title: String, options: List<Pair<String, Int>>, selected: String,
                 )
             }
         }
+    }
+}
+
+
+/** Sauvegarde et restauration des favoris, playlists et statistiques. */
+@Composable
+private fun BackupRows() {
+    val context = LocalContext.current
+    var message by remember { mutableStateOf<String?>(null) }
+    var pending by remember { mutableStateOf<org.json.JSONObject?>(null) }
+    val savedText = stringResource(R.string.backup_saved)
+    val failedText = stringResource(R.string.backup_failed)
+    val badText = stringResource(R.string.backup_bad)
+    val doneText = stringResource(R.string.backup_restored)
+
+    val create = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        message = if (com.faxel.music.data.MusicBackup.write(context, uri)) savedText else failedText
+    }
+    val open = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val root = com.faxel.music.data.MusicBackup.read(context, uri)
+        if (root == null) message = badText else pending = root
+    }
+
+    Column {
+        SettingRow(stringResource(R.string.backup_create), "") {
+            create.launch(com.faxel.music.data.MusicBackup.fileName())
+        }
+        SettingRow(stringResource(R.string.backup_restore), "") {
+            open.launch(arrayOf("application/json", "text/plain", "*/*"))
+        }
+        message?.let {
+            Text(it, color = Color.Gray, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+        }
+        Text(
+            stringResource(R.string.backup_note), color = Color.Gray, fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+        )
+    }
+
+    val root = pending
+    if (root != null) {
+        val (favorites, lists, counts) = com.faxel.music.data.MusicBackup.summary(root)
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text(stringResource(R.string.backup_restore_q)) },
+            text = { Text(stringResource(R.string.backup_summary, favorites, lists, counts)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    com.faxel.music.data.MusicBackup.restore(root, merge = true)
+                    pending = null
+                    message = doneText
+                }) { Text(stringResource(R.string.backup_merge)) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    com.faxel.music.data.MusicBackup.restore(root, merge = false)
+                    pending = null
+                    message = doneText
+                }) { Text(stringResource(R.string.backup_replace)) }
+            },
+        )
     }
 }

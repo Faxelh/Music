@@ -249,4 +249,16 @@
     <string name="g_my_songs">Mes titres</string>
     <string name="g_share">Partager mon récap</string>
     <string name="auto_queue">Suite automatique</string>
+    <string name="backup_group">Sauvegarde</string>
+    <string name="backup_create">Créer une sauvegarde</string>
+    <string name="backup_restore">Restaurer une sauvegarde…</string>
+    <string name="backup_restore_q">Restaurer cette sauvegarde ?</string>
+    <string name="backup_summary">%1$d favoris, %2$d playlists, %3$d morceaux écoutés.</string>
+    <string name="backup_merge">Ajouter à ce qui existe</string>
+    <string name="backup_replace">Tout remplacer</string>
+    <string name="backup_saved">Sauvegarde enregistrée.</string>
+    <string name="backup_failed">La sauvegarde n\'a pas pu être écrite.</string>
+    <string name="backup_bad">Ce fichier n\'est pas une sauvegarde Music.</string>
+    <string name="backup_restored">Sauvegarde restaurée.</string>
+    <string name="backup_note">Un seul fichier garde vos favoris, playlists, écoutes et statistiques. Les musiques elles-mêmes n\'y sont pas.</string>
 </resources>

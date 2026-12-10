@@ -249,4 +249,16 @@
     <string name="g_my_songs">Мои треки</string>
     <string name="g_share">Поделиться итогом</string>
     <string name="auto_queue">Автопродолжение</string>
+    <string name="backup_group">Резервная копия</string>
+    <string name="backup_create">Создать резервную копию</string>
+    <string name="backup_restore">Восстановить копию…</string>
+    <string name="backup_restore_q">Восстановить эту копию?</string>
+    <string name="backup_summary">Избранных: %1$d, плейлистов: %2$d, прослушанных треков: %3$d.</string>
+    <string name="backup_merge">Добавить к имеющемуся</string>
+    <string name="backup_replace">Заменить всё</string>
+    <string name="backup_saved">Копия сохранена.</string>
+    <string name="backup_failed">Не удалось записать копию.</string>
+    <string name="backup_bad">Это не резервная копия Music.</string>
+    <string name="backup_restored">Копия восстановлена.</string>
+    <string name="backup_note">Один файл хранит избранное, плейлисты, прослушивания и статистику. Самих музыкальных файлов в нём нет.</string>
 </resources>

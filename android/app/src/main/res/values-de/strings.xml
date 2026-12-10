@@ -247,4 +247,16 @@
     <string name="g_my_songs">Meine Titel</string>
     <string name="g_share">Rückblick teilen</string>
     <string name="auto_queue">Automatisch weiter</string>
+    <string name="backup_group">Sicherung</string>
+    <string name="backup_create">Sicherung erstellen</string>
+    <string name="backup_restore">Sicherung wiederherstellen…</string>
+    <string name="backup_restore_q">Diese Sicherung wiederherstellen?</string>
+    <string name="backup_summary">%1$d Favoriten, %2$d Playlists, %3$d gespielte Titel.</string>
+    <string name="backup_merge">Zum Vorhandenen hinzufügen</string>
+    <string name="backup_replace">Alles ersetzen</string>
+    <string name="backup_saved">Sicherung gespeichert.</string>
+    <string name="backup_failed">Die Sicherung konnte nicht geschrieben werden.</string>
+    <string name="backup_bad">Diese Datei ist keine Music-Sicherung.</string>
+    <string name="backup_restored">Sicherung wiederhergestellt.</string>
+    <string name="backup_note">Eine einzige Datei bewahrt Favoriten, Playlists, Wiedergaben und Statistiken. Die Musikdateien selbst sind nicht enthalten.</string>
 </resources>

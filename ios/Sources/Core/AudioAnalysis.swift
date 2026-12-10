@@ -88,7 +88,7 @@ final class AudioAnalysis: ObservableObject {
         }
     }
 
-    func traits(for song: Song) -> AudioTraits? {
+    func measured(for song: Song) -> AudioTraits? {
         guard let found = traits[song.id] else { return nil }
         // Le fichier a changé depuis l'analyse : la mesure ne vaut plus rien.
         if song.modified > 0, abs(found.modified - song.modified) > 1 { return nil }
@@ -97,7 +97,7 @@ final class AudioAnalysis: ObservableObject {
 
     /// Morceaux pas encore mesurés (ou dont le fichier a changé).
     func pending(in songs: [Song]) -> [Song] {
-        songs.filter { traits(for: $0) == nil && FileManager.default.fileExists(atPath: $0.url.path) }
+        songs.filter { measured(for: $0) == nil && FileManager.default.fileExists(atPath: $0.url.path) }
     }
 
     func analyzeAll(_ songs: [Song]) {

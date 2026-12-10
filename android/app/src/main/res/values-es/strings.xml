@@ -247,4 +247,16 @@
     <string name="g_my_songs">Mis canciones</string>
     <string name="g_share">Compartir mi resumen</string>
     <string name="auto_queue">Continuación automática</string>
+    <string name="backup_group">Copia de seguridad</string>
+    <string name="backup_create">Crear una copia de seguridad</string>
+    <string name="backup_restore">Restaurar una copia de seguridad…</string>
+    <string name="backup_restore_q">¿Restaurar esta copia de seguridad?</string>
+    <string name="backup_summary">%1$d favoritos, %2$d listas, %3$d canciones reproducidas.</string>
+    <string name="backup_merge">Añadir a lo que hay</string>
+    <string name="backup_replace">Reemplazar todo</string>
+    <string name="backup_saved">Copia de seguridad guardada.</string>
+    <string name="backup_failed">No se pudo escribir la copia de seguridad.</string>
+    <string name="backup_bad">Este archivo no es una copia de seguridad de Music.</string>
+    <string name="backup_restored">Copia de seguridad restaurada.</string>
+    <string name="backup_note">Un solo archivo guarda tus favoritos, listas, reproducciones y estadísticas. Las canciones no están dentro.</string>
 </resources>

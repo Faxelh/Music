@@ -19,11 +19,11 @@ enum AutoQueue {
         guard !pool.isEmpty else { return nil }
 
         let now = Date().timeIntervalSince1970
-        let reference = song.flatMap { analysis.traits(for: $0) }
+        let reference = song.flatMap { analysis.measured(for: $0) }
         var scored: [(song: Song, score: Double)] = []
         for candidate in pool {
             var score = Double.random(in: 0...0.12)   // un peu de hasard, pour ne pas toujours avoir la même suite
-            if let reference = reference, let traits = analysis.traits(for: candidate) {
+            if let reference = reference, let traits = analysis.measured(for: candidate) {
                 let bpmGap = reference.bpm > 0 && traits.bpm > 0 ? abs(reference.bpm - traits.bpm) : 40
                 score += 0.45 * max(0, 1 - bpmGap / 40)
                 score += 0.25 * max(0, 1 - abs(reference.energy - traits.energy) / 0.5)

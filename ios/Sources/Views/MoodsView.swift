@@ -9,7 +9,7 @@ struct MoodsSection: View {
     @State private var detail: Mood?
     @State private var showTempo = false
 
-    private var measured: Int { library.songs.filter { analysis.traits(for: $0) != nil }.count }
+    private var measuredCount: Int { library.songs.filter { analysis.measured(for: $0) != nil }.count }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -22,7 +22,7 @@ struct MoodsSection: View {
             }
             .padding(.horizontal, 16)
 
-            if measured < 4 {
+            if measuredCount < 4 {
                 analysisCard
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -166,7 +166,7 @@ struct MoodsSection: View {
     private func songs(for mood: Mood) -> [Song] {
         let analysis = AudioAnalysis.shared
         let scored = library.songs.compactMap { song -> (Song, Double)? in
-            guard let traits = analysis.traits(for: song) else { return nil }
+            guard let traits = analysis.measured(for: song) else { return nil }
             let score = mood.score(traits)
             return score > 0.5 ? (song, score) : nil
         }
@@ -209,7 +209,7 @@ struct MoodDetailView: View {
                                 Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
                             }
                             Spacer()
-                            if let traits = analysis.traits(for: song), traits.bpm > 0 {
+                            if let traits = analysis.measured(for: song), traits.bpm > 0 {
                                 Text(L("{bpm} BPM", ["bpm": "\(Int(traits.bpm.rounded()))"]))
                                     .font(.system(size: 12, weight: .semibold).monospacedDigit())
                                     .foregroundColor(.secondary)
@@ -247,7 +247,7 @@ struct TempoView: View {
         var fast: [Song] = []
         var veryFast: [Song] = []
         for song in library.songs {
-            guard let traits = analysis.traits(for: song), traits.bpm > 0 else { continue }
+            guard let traits = analysis.measured(for: song), traits.bpm > 0 else { continue }
             switch traits.bpm {
             case ..<90: slow.append(song)
             case ..<120: easy.append(song)
@@ -256,7 +256,7 @@ struct TempoView: View {
             }
         }
         func sorted(_ list: [Song]) -> [Song] {
-            list.sorted { (analysis.traits(for: $0)?.bpm ?? 0) < (analysis.traits(for: $1)?.bpm ?? 0) }
+            list.sorted { (analysis.measured(for: $0)?.bpm ?? 0) < (analysis.measured(for: $1)?.bpm ?? 0) }
         }
         return [
             TempoGroup(id: "slow", name: L("Lent (moins de 90 BPM)"), songs: sorted(slow)),
@@ -285,7 +285,7 @@ struct TempoView: View {
                                     Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
-                                Text("\(Int((analysis.traits(for: song)?.bpm ?? 0).rounded()))")
+                                Text("\(Int((analysis.measured(for: song)?.bpm ?? 0).rounded()))")
                                     .font(.system(size: 13, weight: .semibold).monospacedDigit())
                                     .foregroundColor(.secondary)
                             }
