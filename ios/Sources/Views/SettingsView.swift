@@ -245,6 +245,11 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Nom de l'application"), icon: "character.cursor.ibeam", color: .purple)
             }
             NavigationLink {
+                AppIconView()
+            } label: {
+                SettingsLabel(title: L("Icône de l'application"), icon: "app.dashed", color: .pink)
+            }
+            NavigationLink {
                 UpdatesView()
             } label: {
                 SettingsLabel(title: L("Mises à jour"), icon: "arrow.down.circle.fill", color: .green)

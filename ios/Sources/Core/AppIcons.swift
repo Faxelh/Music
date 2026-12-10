@@ -1,0 +1,114 @@
+import SwiftUI
+import UIKit
+
+/// Une icône d'app au choix (jeux d'icônes alternatifs du projet : Resources/Assets.xcassets).
+struct AppIconOption: Identifiable {
+    let id: String        // nom du jeu d'icônes ; "" = icône d'origine
+    let name: String      // nom affiché (français, traduit par L)
+    var preview: String { id.isEmpty ? "PreviewIconOriginal" : "Preview" + id }
+
+    static let all: [AppIconOption] = [
+        AppIconOption(id: "", name: "Original"),
+        AppIconOption(id: "IconCiel", name: "Ciel"),
+        AppIconOption(id: "IconOcean", name: "Océan"),
+        AppIconOption(id: "IconIndigo", name: "Indigo"),
+        AppIconOption(id: "IconViolet", name: "Violet"),
+        AppIconOption(id: "IconLavande", name: "Lavande"),
+        AppIconOption(id: "IconRose", name: "Rose"),
+        AppIconOption(id: "IconBraise", name: "Braise"),
+        AppIconOption(id: "IconCorail", name: "Corail"),
+        AppIconOption(id: "IconSoleil", name: "Coucher de soleil"),
+        AppIconOption(id: "IconOr", name: "Or"),
+        AppIconOption(id: "IconMenthe", name: "Menthe"),
+        AppIconOption(id: "IconAurore", name: "Aurore"),
+        AppIconOption(id: "IconForet", name: "Forêt"),
+        AppIconOption(id: "IconNuit", name: "Nuit"),
+        AppIconOption(id: "IconGraphite", name: "Graphite"),
+        AppIconOption(id: "IconClair", name: "Clair")
+    ]
+}
+
+/// Réglages › Icône de l'application : grille d'icônes, comme SideStore.
+/// iOS demande lui-même une confirmation quand l'icône change.
+struct AppIconView: View {
+    @State private var current: String = UIApplication.shared.alternateIconName ?? ""
+    @State private var errorText: String?
+
+    private let columns = [GridItem(.adaptive(minimum: 92), spacing: 18)]
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 20) {
+                ForEach(AppIconOption.all) { option in
+                    Button { choose(option) } label: { tile(option) }
+                        .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 18)
+
+            Text(L("Touchez une icône pour la mettre sur l'écran d'accueil. iOS affiche une confirmation."))
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 22)
+        }
+        .navigationTitle(L("Icône de l'application"))
+        .navigationBarTitleDisplayMode(.inline)
+        .alert(L("Changement d'icône impossible"), isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(errorText ?? "")
+        }
+    }
+
+    @ViewBuilder
+    private func tile(_ option: AppIconOption) -> some View {
+        let picked = current == option.id
+        VStack(spacing: 8) {
+            ZStack(alignment: .bottomTrailing) {
+                Image(option.preview)
+                    .resizable()
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(width: 84, height: 84)
+                    .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 19, style: .continuous)
+                            .stroke(picked ? Color.purple : Color.primary.opacity(0.12), lineWidth: picked ? 3 : 1)
+                    )
+                if picked {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 22))
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(Color.white, Color.purple)
+                        .offset(x: 6, y: 6)
+                }
+            }
+            Text(L(option.name))
+                .font(.caption)
+                .foregroundColor(picked ? .purple : .primary)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .frame(height: 30, alignment: .top)
+        }
+        .contentShape(Rectangle())
+    }
+
+    private func choose(_ option: AppIconOption) {
+        guard option.id != current else { return }
+        guard UIApplication.shared.supportsAlternateIcons else {
+            errorText = L("Cet appareil ne permet pas de changer l'icône.")
+            return
+        }
+        UIApplication.shared.setAlternateIconName(option.id.isEmpty ? nil : option.id) { error in
+            DispatchQueue.main.async {
+                if let error {
+                    errorText = error.localizedDescription
+                } else {
+                    current = UIApplication.shared.alternateIconName ?? ""
+                }
+            }
+        }
+    }
+}

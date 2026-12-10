@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-10T20:44:02Z",
+    "titre": "Icônes de l'application",
+    "items": [
+      {
+        "texte": "Réglages › Icône de l'application : 17 icônes présentées en grille, comme SideStore, avec un aperçu de chacune et une coche sur celle en place.",
+        "plateforme": "iOS"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10T20:40:21Z",
+    "titre": "Icône de l'application",
+    "items": [
+      {
+        "texte": "Réglages › Icône de l'application : 8 icônes au choix (Original, Violet, Nuit, Ciel, Menthe, Coucher de soleil, Or, Clair) avec un aperçu de chacune et une coche sur celle en place.",
+        "plateforme": "iOS"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T17:05:07Z",
     "titre": "Sauvegarde sur Android, et relecture du code iPhone",
     "items": [
