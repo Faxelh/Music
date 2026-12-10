@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-10T14:22:00Z",
+    "titre": "Ambiances, suite automatique et mode karaoké",
+    "items": [
+      {
+        "texte": "Ambiances : Music écoute vos morceaux sur l'iPhone pour en mesurer le tempo et l'énergie, puis les range en Calme, Concentration, Sport, Fête et Nuit. Un écran « Par tempo » classe aussi tout du plus lent au plus rapide. Rien n'est envoyé sur Internet.",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Suite automatique : quand la file d'attente est finie, la musique continue toute seule avec un titre proche (même tempo, même énergie, même artiste ou même genre) au lieu de s'arrêter. Réglage dans les Réglages."
+      },
+      {
+        "texte": "Mode karaoké : la voix d'origine est fortement baissée, les paroles s'affichent en grand et défilent si elles sont synchronisées, et un curseur règle la tonalité pour chanter dans votre voix. Depuis le menu « … » du lecteur.",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Sur Android, la suite automatique s'appuie sur l'artiste, le genre, le dossier et vos favoris ; les ambiances et le karaoké arrivent dans une prochaine version.",
+        "plateforme": "android"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T13:49:43Z",
     "titre": "Découvrir : trois nouveautés pour jouer avec votre musique",
     "items": [

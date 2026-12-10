@@ -4,6 +4,8 @@ import UniformTypeIdentifiers
 
 /// Réglages : profil, apparence, lecteur, paroles, son, bibliothèque.
 struct SettingsView: View {
+    @ObservedObject private var analysis = AudioAnalysis.shared
+    @State private var autoQueue = AutoQueue.enabled
     @EnvironmentObject var library: LibraryStore
     @EnvironmentObject var player: AudioEngine
     @ObservedObject private var appearance = Appearance.shared
@@ -21,6 +23,7 @@ struct SettingsView: View {
                 profileSection
                 appearanceSection
                 playerSection
+                autoSection
                 lyricsSection
                 Section {
                     Button {
@@ -224,6 +227,47 @@ struct SettingsView: View {
             Text(L("Lecteur"))
         } footer: {
             Text(L("Le visualiseur danse au rythme de la musique, l'aurore respire avec les basses."))
+        }
+    }
+
+    // MARK: - Suite automatique et analyse
+
+    private var autoSection: some View {
+        Section {
+            Toggle(isOn: $autoQueue) {
+                SettingsLabel(title: L("Suite automatique"), icon: "infinity", color: .pink)
+            }
+            .onChange(of: autoQueue) { value in AutoQueue.enabled = value }
+            if analysis.running {
+                VStack(alignment: .leading, spacing: 6) {
+                    ProgressView(value: analysis.progress)
+                    HStack {
+                        Text(L("Analyse en cours… {count} morceau(x) restant(s)", ["count": "\(analysis.remaining)"]))
+                            .font(.system(size: 12))
+                            .foregroundColor(.secondary)
+                        Spacer()
+                        Button(L("Arrêter")) { analysis.cancel() }
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                }
+            } else {
+                Button {
+                    analysis.analyzeAll(library.songs)
+                } label: {
+                    SettingsLabel(title: L("Analyser ma bibliothèque"), icon: "waveform.badge.magnifyingglass", color: .teal)
+                }
+                .foregroundColor(.primary)
+                .disabled(analysis.pending(in: library.songs).isEmpty)
+                Button(role: .destructive) {
+                    analysis.forget()
+                } label: {
+                    SettingsLabel(title: L("Effacer les mesures"), icon: "trash", color: .red)
+                }
+            }
+        } header: {
+            Text(L("Suite automatique et ambiances"))
+        } footer: {
+            Text(L("La suite automatique enchaîne un titre proche quand la file est finie. L'analyse mesure le tempo et l'énergie sur votre iPhone, sans rien envoyer sur Internet."))
         }
     }
 

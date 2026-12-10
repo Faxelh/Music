@@ -72,6 +72,10 @@ final class AudioEngine: NSObject, ObservableObject {
     @Published private(set) var eqEnabled = UserDefaults.standard.bool(forKey: "eqEnabled")
     @Published private(set) var eqGains: [Float] = AudioEngine.savedGains()
     @Published private(set) var eqPreset = UserDefaults.standard.string(forKey: "eqPreset") ?? "flat"
+    /// Mode karaoké : la voix (milieu du spectre) est fortement baissée pour laisser la place au chant.
+    @Published private(set) var karaoke = false
+    /// Force de l'atténuation de la voix, 0 (rien) à 1 (maximum).
+    @Published var karaokeDepth: Float = 1
 
     // Visualiseur : 0…1 par bande
     private(set) var spectrum: [Float] {
@@ -683,6 +687,12 @@ final class AudioEngine: NSObject, ObservableObject {
         }
         if index + 1 < queue.count || repeatMode == .all {
             next()
+        } else if AutoQueue.enabled, let suite = AutoQueue.next(after: current, avoiding: queue) {
+            // Suite automatique : la file continue avec un titre proche au lieu de s'arrêter.
+            queue.append(suite)
+            original.append(suite)
+            index = queue.count - 1
+            load(play: true)
         } else {
             isPlaying = false
             stopClock()
@@ -872,13 +882,28 @@ final class AudioEngine: NSObject, ObservableObject {
         applyEqualizer()
     }
 
+    /// Creux dans les fréquences de la voix (250 Hz à 4 kHz), utilisé par le mode karaoké.
+    private static let karaokeCurve: [Float] = [0, 0, -1, -5, -9, -10, -7, -3, 0, 0]
+
     private func applyEqualizer() {
+        let depth = max(0, min(1, karaokeDepth))
         for (offset, band) in equalizer.bands.enumerated() {
-            band.gain = eqEnabled ? eqGains[offset] : 0
+            let base = eqEnabled ? eqGains[offset] : 0
+            band.gain = karaoke ? base + AudioEngine.karaokeCurve[offset] * depth : base
         }
         // Évite la saturation quand on monte beaucoup les basses.
         let peak = eqEnabled ? (eqGains.max() ?? 0) : 0
         equalizer.globalGain = peak > 3 ? -(peak - 3) * 0.6 : 0
+    }
+
+    func setKaraoke(_ on: Bool) {
+        karaoke = on
+        applyEqualizer()
+    }
+
+    func setKaraokeDepth(_ value: Float) {
+        karaokeDepth = max(0, min(1, value))
+        applyEqualizer()
     }
 
     func setEqualizer(enabled: Bool) {

@@ -246,4 +246,5 @@
     <string name="g_top_artist">Artista n.º 1</string>
     <string name="g_my_songs">Mis canciones</string>
     <string name="g_share">Compartir mi resumen</string>
+    <string name="auto_queue">Continuación automática</string>
 </resources>

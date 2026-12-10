@@ -155,6 +155,18 @@ object PlayerConnection {
             saveState()
         }
 
+        override fun onPlaybackStateChanged(state: Int) {
+            // Suite automatique : la file est finie, on enchaîne un titre proche au lieu de s'arrêter.
+            if (state != Player.STATE_ENDED || !AutoQueue.enabled) return
+            val c = controller ?: return
+            if (c.repeatMode != Player.REPEAT_MODE_OFF) return
+            val last = c.currentMediaItem?.mediaId?.toLongOrNull()?.let { MusicRepository.song(it) }
+            val suite = AutoQueue.next(last, queueIds) ?: return
+            c.addMediaItem(item(suite))
+            c.seekTo(c.mediaItemCount - 1, 0)
+            c.play()
+        }
+
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             tickHandler.removeCallbacks(tick)
             if (isPlaying) {

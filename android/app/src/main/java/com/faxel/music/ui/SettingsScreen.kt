@@ -131,6 +131,13 @@ fun SettingsScreen() {
 
         item { Group(stringResource(R.string.playback)) }
         item { SettingRow(stringResource(R.string.equalizer), "") { eqOpen = true } }
+        item {
+            var auto by remember { mutableStateOf(com.faxel.music.playback.AutoQueue.enabled) }
+            SwitchRow(stringResource(R.string.auto_queue), auto) {
+                auto = it
+                com.faxel.music.playback.AutoQueue.enabled = it
+            }
+        }
         item { SwitchRow(stringResource(R.string.lyrics_auto), Settings.lyricsAuto.value) { Settings.lyricsAuto.value = it } }
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {

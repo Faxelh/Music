@@ -248,4 +248,5 @@
     <string name="g_top_artist">Artiste n°1</string>
     <string name="g_my_songs">Mes titres</string>
     <string name="g_share">Partager mon récap</string>
+    <string name="auto_queue">Suite automatique</string>
 </resources>

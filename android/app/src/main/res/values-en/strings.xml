@@ -246,4 +246,5 @@
     <string name="g_top_artist">Top artist</string>
     <string name="g_my_songs">My songs</string>
     <string name="g_share">Share my recap</string>
+    <string name="auto_queue">Auto-continue</string>
 </resources>

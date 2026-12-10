@@ -246,4 +246,5 @@
     <string name="g_top_artist">Top-Künstler</string>
     <string name="g_my_songs">Meine Titel</string>
     <string name="g_share">Rückblick teilen</string>
+    <string name="auto_queue">Automatisch weiter</string>
 </resources>

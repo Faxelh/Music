@@ -140,6 +140,7 @@ struct ForYouView: View {
                         if !data.mixes.isEmpty { mixGrid(data.mixes) }
                         if !data.radios.isEmpty { radios(data.radios) }
                         if let artist = data.artistOfDay { artistCard(artist) }
+                        MoodsSection()
                         gamesRow
                         statsCard(data)
                         if let album = data.albumOfDay { albumCard(album) }
