@@ -104,3 +104,8 @@ Développeur autodidacte, je crée des applications utiles pour mon quotidien et
 ![Django](https://img.shields.io/badge/Django-092E20?style=flat&logo=django&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
+
+## Deux historiques
+
+- `HISTORIQUE.json` (racine) : journal **technique**, tout ce qui a été touché, pour le développeur.
+- `ios/Resources/historique.json` et `android/app/src/main/assets/historique.json` : historique **affiché dans l'app**, en langage clair, seulement ce que l'utilisateur voit changer.
