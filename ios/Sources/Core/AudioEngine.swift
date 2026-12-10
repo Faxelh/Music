@@ -1098,6 +1098,7 @@ final class AudioEngine: NSObject, ObservableObject {
     private func updateNowPlaying() {
         guard let song = current else {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            MPNowPlayingInfoCenter.default().playbackState = .stopped
             return
         }
         var info: [String: Any] = [
@@ -1110,6 +1111,9 @@ final class AudioEngine: NSObject, ObservableObject {
         if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
         if let artwork = artwork, artworkKey == song.id { info[MPMediaItemPropertyArtwork] = artwork }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        // État explicite : sans lui iOS le devine d'après l'activité audio et l'icône lecture/pause
+        // des commandes (écran verrouillé, Centre de contrôle) peut osciller.
+        MPNowPlayingInfoCenter.default().playbackState = isPlaying ? .playing : .paused
         updateRemoteState()
     }
 

@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-10T05:40:39Z",
+    "titre": "Bulle flottante et nettoyage sur Android, lecture/pause synchronisée sur iPhone",
+    "items": [
+      {
+        "texte": "Écran verrouillé et Centre de contrôle : l'icône lecture/pause ne se met plus à osciller, l'état de lecture est maintenant envoyé explicitement à iOS",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Bulle flottante comme dans Faxel : pochette ronde, pastille lecture/pause, un toucher ouvre le lecteur, appui long pour rouvrir la barre, on la glisse où on veut (bouton « − » sur la barre pour la réduire)",
+        "plateforme": "android"
+      },
+      {
+        "texte": "Réglages › Nettoyer la bibliothèque : repère les copies en double, garde la plus lourde et supprime les autres avec la confirmation d'Android",
+        "plateforme": "android"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10T05:31:49Z",
+    "titre": "Nettoyer la bibliothèque",
+    "items": [
+      {
+        "texte": "Réglages › Bibliothèque › Nettoyer la bibliothèque : repère les copies en double (même titre, artiste et durée), garde la meilleure et supprime les autres, avec confirmation",
+        "plateforme": "ios"
+      },
+      {
+        "texte": "Chiffres de la bibliothèque : morceaux sans pochette ou sans artiste",
+        "plateforme": "ios"
+      }
+    ]
+  },
+  {
     "date": "2026-12-09T14:40:13Z",
     "titre": "Bulle flottante comme dans Faxel",
     "items": [

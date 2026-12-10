@@ -6,6 +6,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -26,6 +32,7 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.Button
@@ -151,7 +158,7 @@ fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
                 Column(Modifier.background(Color(0xF20D0D10))) {
-                    if (PlayerConnection.current != null) {
+                    if (PlayerConnection.current != null && !com.faxel.music.data.Settings.miniCollapsed.value) {
                         MiniPlayer(onOpen = { playerOpen = true })
                     }
                     NavigationBar(containerColor = Color.Transparent, tonalElevation = 0.dp) {
@@ -193,6 +200,10 @@ fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
             }
         }
 
+        if (PlayerConnection.current != null && com.faxel.music.data.Settings.miniCollapsed.value && !playerOpen) {
+            MiniBubble(onOpen = { playerOpen = true }, modifier = Modifier.align(Alignment.BottomEnd))
+        }
+
         AnimatedVisibility(
             visible = playerOpen && PlayerConnection.current != null,
             enter = slideInVertically(tween(320)) { it },
@@ -218,6 +229,43 @@ private fun PermissionGate(onAsk: () -> Unit) {
         Text(stringResource(R.string.permission_text), color = Color.Gray, fontSize = 15.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
         Button(onClick = onAsk) { Text(stringResource(R.string.permission_button)) }
+    }
+}
+
+/** Bulle flottante comme dans Faxel : pochette ronde (un toucher ouvre le lecteur), pastille lecture/pause,
+ *  appui long pour rouvrir la barre, et on la glisse où on veut. */
+@Composable
+private fun MiniBubble(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val song = PlayerConnection.current ?: return
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    var offsetY by remember { mutableFloatStateOf(0f) }
+    Box(
+        modifier
+            .padding(end = 16.dp, bottom = 96.dp)
+            .offset { IntOffset(offsetX.toInt(), offsetY.toInt()) }
+            .size(70.dp)
+            .pointerInput(Unit) {
+                detectDragGestures { change, drag ->
+                    change.consume()
+                    offsetX += drag.x
+                    offsetY += drag.y
+                }
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = { onOpen() }, onLongPress = { com.faxel.music.data.Settings.miniCollapsed.value = false })
+            },
+    ) {
+        Artwork(song, 62.dp, androidx.compose.foundation.shape.CircleShape, Modifier.align(Alignment.TopStart))
+        Box(
+            Modifier.align(Alignment.BottomEnd).size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                .background(MaterialTheme.colorScheme.primary).clickable { PlayerConnection.toggle() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                if (PlayerConnection.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                if (PlayerConnection.isPlaying) "Pause" else "Lecture", tint = Color.White, modifier = Modifier.size(18.dp),
+            )
+        }
     }
 }
 
@@ -247,6 +295,9 @@ private fun MiniPlayer(onOpen: () -> Unit) {
             }
             IconButton(onClick = { PlayerConnection.next() }) {
                 Icon(Icons.Rounded.SkipNext, null, tint = Color.White, modifier = Modifier.size(28.dp))
+            }
+            IconButton(onClick = { com.faxel.music.data.Settings.miniCollapsed.value = true }) {
+                Icon(Icons.Rounded.Remove, "Réduire en bulle", tint = Color.Gray, modifier = Modifier.size(22.dp))
             }
         }
         LinearProgressIndicator(

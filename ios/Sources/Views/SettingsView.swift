@@ -290,6 +290,11 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Ouvrir dans Fichiers"), icon: "folder.fill", color: .blue)
             }
             .foregroundColor(.primary)
+            NavigationLink {
+                LibraryCleanupView()
+            } label: {
+                SettingsLabel(title: L("Nettoyer la bibliothèque"), icon: "sparkles.rectangle.stack.fill", color: .orange)
+            }
         } header: {
             Text(L("Bibliothèque"))
         } footer: {

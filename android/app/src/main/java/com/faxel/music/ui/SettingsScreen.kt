@@ -81,6 +81,7 @@ private val languages = listOf(
 fun SettingsScreen() {
     var naming by remember { mutableStateOf(false) }
     var eqOpen by remember { mutableStateOf(false) }
+    var cleanupOpen by remember { mutableStateOf(false) }
     val currentLang = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -144,6 +145,7 @@ fun SettingsScreen() {
                 MusicRepository.refresh()
             }
         }
+        item { SettingRow("Nettoyer la bibliothèque", "Doublons") { cleanupOpen = true } }
         item { Group(stringResource(R.string.upd_section)) }
         item { com.faxel.music.update.ChangelogRow() }
         item { com.faxel.music.update.AppNameRow() }
@@ -162,6 +164,7 @@ fun SettingsScreen() {
         }
     }
     if (eqOpen) EqualizerSheet(onDismiss = { eqOpen = false })
+    if (cleanupOpen) LibraryCleanupDialog(onDismiss = { cleanupOpen = false })
 }
 
 @Composable

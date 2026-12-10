@@ -57,6 +57,8 @@ object Settings {
     val background = StringPref("background", "aurora")
     val visualizer = StringPref("visualizer", "bars")
     val animations = BoolPref("animations", true)
+    /** Mini-lecteur rangé en bulle flottante. */
+    val miniCollapsed = BoolPref("miniCollapsed", false)
     val lyricsAuto = BoolPref("lyricsAuto", true)
     val lyricsSize = FloatPref("lyricsSize", 26f)
     val sortSongs = StringPref("sortSongs", "date")
@@ -66,7 +68,7 @@ object Settings {
     fun init(context: Context) {
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         listOf(userName, accent, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
-        listOf(animations, lyricsAuto).forEach { it.load(prefs) }
+        listOf(animations, lyricsAuto, miniCollapsed).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
     }
 }
