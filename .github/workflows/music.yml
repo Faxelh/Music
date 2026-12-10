@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: "Machine macOS (laisser vide = macos-14, moins chargée)"
+        description: "Machine macOS (vide = macos-15 ; sinon macos-latest, macos-13…)"
         required: false
         default: ""
 
@@ -32,8 +32,9 @@ concurrency:
 jobs:
   ios:
     # macOS 15 est très demandé : GitHub refuse parfois la machine (« job was not acquired »).
-    # macos-14 est aussi en Apple Silicon et beaucoup moins chargé.
-    runs-on: ${{ inputs.runner || 'macos-14' }}
+    # Dans ce cas, relancer le job suffit en général. Le champ « runner » du bouton
+    # « Run workflow » permet d'essayer une autre machine (macos-latest, macos-13…).
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
