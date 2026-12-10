@@ -259,4 +259,6 @@
     <string name="backup_bad">This file is not a Music backup.</string>
     <string name="backup_restored">Backup restored.</string>
     <string name="backup_note">A single file keeps your favourites, playlists, plays and statistics. The music files themselves are not in it.</string>
+    <string name="karaoke">Karaoke mode</string>
+    <string name="karaoke_hint">Lowers the vocal frequencies. This is not real track separation: some voice may remain, and instruments in the same range are dimmed too.</string>
 </resources>

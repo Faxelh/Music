@@ -259,4 +259,6 @@
     <string name="backup_bad">Diese Datei ist keine Music-Sicherung.</string>
     <string name="backup_restored">Sicherung wiederhergestellt.</string>
     <string name="backup_note">Eine einzige Datei bewahrt Favoriten, Playlists, Wiedergaben und Statistiken. Die Musikdateien selbst sind nicht enthalten.</string>
+    <string name="karaoke">Karaoke-Modus</string>
+    <string name="karaoke_hint">Senkt die Gesangsfrequenzen. Keine echte Spurtrennung: etwas Gesang kann bleiben, und Instrumente im selben Bereich werden mitgedämpft.</string>
 </resources>

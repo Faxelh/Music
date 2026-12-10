@@ -99,11 +99,41 @@ object AudioFx {
     private fun applyEqualizer() {
         val eq = equalizer ?: return
         runCatching {
-            eq.setEnabled(enabled)
+            eq.setEnabled(enabled || karaoke > 0f)
             levels.forEachIndexed { band, level ->
-                eq.setBandLevel(band.toShort(), level.coerceIn(range.first, range.last).toShort())
+                val value = (level + karaokeCut(band)).coerceIn(range.first, range.last)
+                eq.setBandLevel(band.toShort(), value.toShort())
             }
         }
+    }
+
+    /**
+     * Mode karaoké : creux dans les fréquences de la voix (200 Hz – 4 kHz).
+     * Ce n'est pas une vraie séparation des pistes : il peut rester un peu de voix,
+     * et les instruments de ce registre sont un peu assourdis aussi.
+     */
+    var karaoke by mutableStateOf(0f)
+        private set
+
+    fun setKaraoke(depth: Float) {
+        karaoke = depth.coerceIn(0f, 1f)
+        applyEqualizer()
+    }
+
+    /** Baisse appliquée à une bande, en millibels, selon sa fréquence. */
+    private fun karaokeCut(band: Int): Int {
+        if (karaoke <= 0f) return 0
+        val hz = bandFrequencies.getOrNull(band) ?: return 0
+        val share = when {
+            hz < 150 -> 0f
+            hz < 300 -> 0.35f
+            hz < 800 -> 0.9f
+            hz < 2500 -> 1f
+            hz < 5000 -> 0.6f
+            else -> 0f
+        }
+        val floor = range.first.toFloat()
+        return (floor * 0.75f * share * karaoke).toInt()
     }
 
     private fun applyBass() {

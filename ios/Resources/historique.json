@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-10T21:20:49Z",
+    "titre": "Android : mode karaoké",
+    "items": [
+      {
+        "texte": "Vitesse et tonalité : un curseur « Mode karaoké » baisse les fréquences de la voix, à combiner avec le réglage de tonalité pour chanter dans sa voix.",
+        "plateforme": "Android"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T20:44:02Z",
     "titre": "Icônes de l'application",
     "items": [

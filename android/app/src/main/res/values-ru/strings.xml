@@ -261,4 +261,6 @@
     <string name="backup_bad">Это не резервная копия Music.</string>
     <string name="backup_restored">Копия восстановлена.</string>
     <string name="backup_note">Один файл хранит избранное, плейлисты, прослушивания и статистику. Самих музыкальных файлов в нём нет.</string>
+    <string name="karaoke">Караоке</string>
+    <string name="karaoke_hint">Приглушает частоты голоса. Это не настоящее разделение дорожек: голос может частично остаться, инструменты того же диапазона тоже приглушаются.</string>
 </resources>

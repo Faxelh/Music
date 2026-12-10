@@ -66,6 +66,10 @@ struct AppIconView: View {
     @ViewBuilder
     private func tile(_ option: AppIconOption) -> some View {
         let picked = current == option.id
+        let accent: Color = .purple
+        let border: Color = picked ? accent : Color.primary.opacity(0.12)
+        let width: CGFloat = picked ? 3 : 1
+        let label: Color = picked ? accent : Color.primary
         VStack(spacing: 8) {
             ZStack(alignment: .bottomTrailing) {
                 Image(option.preview)
@@ -75,19 +79,19 @@ struct AppIconView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 19, style: .continuous)
-                            .stroke(picked ? Color.purple : Color.primary.opacity(0.12), lineWidth: picked ? 3 : 1)
+                            .stroke(border, lineWidth: width)
                     )
                 if picked {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 22))
                         .symbolRenderingMode(.palette)
-                        .foregroundStyle(Color.white, Color.purple)
+                        .foregroundStyle(Color.white, accent)
                         .offset(x: 6, y: 6)
                 }
             }
             Text(L(option.name))
                 .font(.caption)
-                .foregroundColor(picked ? .purple : .primary)
+                .foregroundColor(label)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .frame(height: 30, alignment: .top)

@@ -261,4 +261,6 @@
     <string name="backup_bad">Ce fichier n\'est pas une sauvegarde Music.</string>
     <string name="backup_restored">Sauvegarde restaurée.</string>
     <string name="backup_note">Un seul fichier garde vos favoris, playlists, écoutes et statistiques. Les musiques elles-mêmes n\'y sont pas.</string>
+    <string name="karaoke">Mode karaoké</string>
+    <string name="karaoke_hint">Baisse les fréquences de la voix. Ce n\'est pas une vraie séparation des pistes : il peut rester un peu de voix, et les instruments du même registre sont un peu assourdis.</string>
 </resources>

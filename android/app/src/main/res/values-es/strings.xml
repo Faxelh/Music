@@ -259,4 +259,6 @@
     <string name="backup_bad">Este archivo no es una copia de seguridad de Music.</string>
     <string name="backup_restored">Copia de seguridad restaurada.</string>
     <string name="backup_note">Un solo archivo guarda tus favoritos, listas, reproducciones y estadísticas. Las canciones no están dentro.</string>
+    <string name="karaoke">Modo karaoke</string>
+    <string name="karaoke_hint">Baja las frecuencias de la voz. No es una separación real de pistas: puede quedar algo de voz y los instrumentos del mismo registro se atenúan.</string>
 </resources>
