@@ -69,15 +69,9 @@ jobs:
       - name: Projet Xcode
         shell: bash
         run: |
-          # brew install prend plusieurs minutes : on prend l'outil tout prêt.
-          if ! command -v xcodegen > /dev/null; then
-            VER=2.43.0
-            curl -sSL -o xcodegen.zip "https://github.com/yonaskolb/XcodeGen/releases/download/$VER/xcodegen.zip"
-            unzip -q xcodegen.zip -d xcodegen-bin
-            sudo cp -R xcodegen-bin/xcodegen/bin/* /usr/local/bin/ 2>/dev/null || true
-            sudo cp -R xcodegen-bin/xcodegen/share /usr/local/share/ 2>/dev/null || true
-            command -v xcodegen > /dev/null || brew install xcodegen
-          fi
+          # XcodeGen 2.43.0 téléchargé directement produisait une app qui ne se lance pas :
+          # on reprend la version de brew.
+          brew install xcodegen
           cd ios && xcodegen generate
 
       - name: Compiler pour iPhone et créer Music.ipa
