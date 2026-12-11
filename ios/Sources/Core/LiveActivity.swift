@@ -37,6 +37,9 @@ final class MusicLiveActivity {
         // plus tard (iOS peut retarder une mise à jour, le panneau resterait sur le mauvais bouton).
         engine.$isPlaying
             .removeDuplicates()
+            // @Published prévient AVANT que la valeur change : sans ce saut d'un tour de boucle,
+            // on lisait l'ancien état et le panneau affichait l'inverse de la réalité.
+            .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 AudioEngine.shared.updateRemoteState()
                 self?.refresh(force: true)

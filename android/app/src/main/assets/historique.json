@@ -1,203 +1,212 @@
 [
-  {
-    "date": "2026-12-11T07:02:15Z",
-    "titre": "Corrections",
-    "items": [
-      {
-        "texte": "Le panneau de l'écran verrouillé suit enfin la lecture : le bouton passe en pause en même temps que celui d'iOS, et ne reste plus bloqué.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Appui long sur un morceau : le menu était trop long et se faisait couper en bas. Les actions sont rangées en « Ajouter à… » et « Modifier… », l'essentiel reste visible d'un coup.",
-        "plateforme": "iOS"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-11T05:38:36Z",
-    "titre": "Des icônes vraiment différentes",
-    "items": [
-      {
-        "texte": "Les 16 icônes sont redessinées, chacune avec son propre dessin : vinyle, casque, cassette, micro, note, double croche, onde, spectre, cœur, égaliseur… au lieu des mêmes barres en seize couleurs."
-      },
-      {
-        "texte": "Le choix se fait dans Réglages › Icône de l'application, sur iPhone comme sur Android."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-11T05:32:09Z",
-    "titre": "Pour maintenant",
-    "items": [
-      {
-        "texte": "Un bouton qui lance ce qui vous va à cette heure-ci : calme au réveil, concentration le matin, énergie l'après-midi, fête le soir, nuit tard. Le choix mêle l'ambiance de l'heure à vos titres les plus écoutés et à vos favoris, donc il vous ressemble."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-11T05:25:51Z",
-    "titre": "Parcours : Montée en puissance et Endormissement",
-    "items": [
-      {
-        "texte": "Deux nouvelles tuiles dans Découvrir. « Montée en puissance » enchaîne vos morceaux du plus lent au plus rapide, par petits pas, sans cassure entre deux titres, comme le ferait un DJ."
-      },
-      {
-        "texte": "« Endormissement » fait l'inverse : le tempo redescend doucement et la lecture se met en pause au bout d'une heure, en baissant le son avant de s'arrêter."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-11T05:02:28Z",
-    "titre": "Ambiances et volume égalisé sur Android",
-    "items": [
-      {
-        "texte": "Music écoute vos morceaux pour mesurer leur tempo, leur énergie et leur volume, puis les range en Calme, Concentration, Sport, Fête et Nuit. L'analyse se lance depuis Découvrir ou les Réglages, et rien ne sort du téléphone.",
-        "plateforme": "Android"
-      },
-      {
-        "texte": "Volume égalisé : tous les morceaux sortent au même niveau, fini la main sur le bouton du volume entre deux titres.",
-        "plateforme": "Android"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T22:17:32Z",
-    "titre": "Écouter autrement",
-    "items": [
-      {
-        "texte": "Ambiances : l'app écoute vos morceaux et mesure leur tempo, leur énergie et leur brillance, puis les range en Calme, Concentration, Sport, Fête et Nuit.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Suite automatique : quand la file se termine, la musique continue avec un titre proche du dernier joué, au lieu de s'arrêter."
-      },
-      {
-        "texte": "Fondu enchaîné réglable entre deux morceaux, et volume égalisé pour que tout sorte au même niveau.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Mode karaoké : la voix d'origine est fortement baissée et la tonalité se règle de −6 à +6 demi-tons pour chanter dans votre voix."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T12:00:00Z",
-    "titre": "Jouer avec sa bibliothèque",
-    "items": [
-      {
-        "texte": "Duel de morceaux : deux titres, vous choisissez le préféré, et votre top personnel se précise à chaque duel.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Devinez le titre : dix extraits de votre bibliothèque, quatre réponses possibles, trois niveaux de difficulté.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Mon récap : temps d'écoute, série de jours, artiste n°1 et top 3, à partager.",
-        "plateforme": "iOS"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T12:00:00Z",
-    "titre": "Paroles",
-    "items": [
-      {
-        "texte": "Collez vos paroles et l'app pose elle-même le minutage de chaque ligne, sans changer un seul mot de votre texte.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Les paroles défilent toutes seules, y compris en mode karaoké."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T12:00:00Z",
-    "titre": "Écran verrouillé et commandes",
-    "items": [
-      {
-        "texte": "Panneau Music sur l'écran verrouillé avec Favori, Aléatoire et Répéter, et un bouton qui ne reste plus bloqué quand vous mettez en pause.",
-        "plateforme": "iOS"
-      },
-      {
-        "texte": "Les morceaux sans pochette en reçoivent une, dessinée par l'app."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T12:00:00Z",
-    "titre": "Vos données",
-    "items": [
-      {
-        "texte": "Sauvegarde complète de vos favoris, playlists, écoutes et statistiques dans un fichier, à restaurer sur un autre téléphone."
-      },
-      {
-        "texte": "Nettoyage de la bibliothèque : doublons et fichiers illisibles repérés et retirés."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-10T12:00:00Z",
-    "titre": "Apparence et icônes",
-    "items": [
-      {
-        "texte": "Le choix de l'icône existe aussi sur Android : Réglages › Icône de l'application.",
-        "plateforme": "Android"
-      },
-      {
-        "texte": "Dix-sept icônes au choix dans Réglages › Icône de l'application, avec un aperçu de chacune."
-      },
-      {
-        "texte": "Bulle flottante du lecteur, et mode clair revu partout."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-09T12:00:00Z",
-    "titre": "Le lecteur",
-    "items": [
-      {
-        "texte": "Reprise exacte à l'endroit où vous aviez arrêté un morceau."
-      },
-      {
-        "texte": "Coupe d'un extrait audio, vitesse et tonalité réglables, boucle A–B."
-      }
-    ]
-  },
-  {
-    "date": "2026-10-15T12:00:00Z",
-    "titre": "Bibliothèque et découverte",
-    "items": [
-      {
-        "texte": "Sélection de plusieurs morceaux pour les envoyer dans Fichiers, les partager, les ajouter à une playlist ou à la file."
-      },
-      {
-        "texte": "Onglet Découvrir avec vos plus écoutés et vos statistiques."
-      }
-    ]
-  },
-  {
-    "date": "2026-10-15T12:00:00Z",
-    "titre": "Mises à jour dans l'application",
-    "items": [
-      {
-        "texte": "L'app signale elle-même une nouvelle version et affiche l'historique des nouveautés."
-      },
-      {
-        "texte": "Nom de l'application modifiable."
-      }
-    ]
-  },
-  {
-    "date": "2026-10-10T12:00:00Z",
-    "titre": "Les débuts",
-    "items": [
-      {
-        "texte": "Première version : bibliothèque, lecteur, playlists, favoris et égaliseur."
-      },
-      {
-        "texte": "Version Android, en plus de l'iPhone."
-      }
-    ]
-  }
+ {
+  "date": "2026-12-11T16:17:44Z",
+  "titre": "Écran verrouillé : le bouton suit enfin la musique",
+  "items": [
+   {
+    "texte": "Sur l'écran verrouillé, le bouton du panneau Music montrait l'inverse de la réalité : une pause affichait le signe de lecture, et inversement. Il correspond maintenant exactement au panneau de l'iPhone juste au-dessus."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11T07:02:15Z",
+  "titre": "Corrections",
+  "items": [
+   {
+    "texte": "Le panneau de l'écran verrouillé suit enfin la lecture : le bouton passe en pause en même temps que celui d'iOS, et ne reste plus bloqué.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Appui long sur un morceau : le menu était trop long et se faisait couper en bas. Les actions sont rangées en « Ajouter à… » et « Modifier… », l'essentiel reste visible d'un coup.",
+    "plateforme": "iOS"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11T05:38:36Z",
+  "titre": "Des icônes vraiment différentes",
+  "items": [
+   {
+    "texte": "Les 16 icônes sont redessinées, chacune avec son propre dessin : vinyle, casque, cassette, micro, note, double croche, onde, spectre, cœur, égaliseur… au lieu des mêmes barres en seize couleurs."
+   },
+   {
+    "texte": "Le choix se fait dans Réglages › Icône de l'application, sur iPhone comme sur Android."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11T05:32:09Z",
+  "titre": "Pour maintenant",
+  "items": [
+   {
+    "texte": "Un bouton qui lance ce qui vous va à cette heure-ci : calme au réveil, concentration le matin, énergie l'après-midi, fête le soir, nuit tard. Le choix mêle l'ambiance de l'heure à vos titres les plus écoutés et à vos favoris, donc il vous ressemble."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11T05:25:51Z",
+  "titre": "Parcours : Montée en puissance et Endormissement",
+  "items": [
+   {
+    "texte": "Deux nouvelles tuiles dans Découvrir. « Montée en puissance » enchaîne vos morceaux du plus lent au plus rapide, par petits pas, sans cassure entre deux titres, comme le ferait un DJ."
+   },
+   {
+    "texte": "« Endormissement » fait l'inverse : le tempo redescend doucement et la lecture se met en pause au bout d'une heure, en baissant le son avant de s'arrêter."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11T05:02:28Z",
+  "titre": "Ambiances et volume égalisé sur Android",
+  "items": [
+   {
+    "texte": "Music écoute vos morceaux pour mesurer leur tempo, leur énergie et leur volume, puis les range en Calme, Concentration, Sport, Fête et Nuit. L'analyse se lance depuis Découvrir ou les Réglages, et rien ne sort du téléphone.",
+    "plateforme": "Android"
+   },
+   {
+    "texte": "Volume égalisé : tous les morceaux sortent au même niveau, fini la main sur le bouton du volume entre deux titres.",
+    "plateforme": "Android"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T22:17:32Z",
+  "titre": "Écouter autrement",
+  "items": [
+   {
+    "texte": "Ambiances : l'app écoute vos morceaux et mesure leur tempo, leur énergie et leur brillance, puis les range en Calme, Concentration, Sport, Fête et Nuit.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Suite automatique : quand la file se termine, la musique continue avec un titre proche du dernier joué, au lieu de s'arrêter."
+   },
+   {
+    "texte": "Fondu enchaîné réglable entre deux morceaux, et volume égalisé pour que tout sorte au même niveau.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Mode karaoké : la voix d'origine est fortement baissée et la tonalité se règle de −6 à +6 demi-tons pour chanter dans votre voix."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T12:00:00Z",
+  "titre": "Jouer avec sa bibliothèque",
+  "items": [
+   {
+    "texte": "Duel de morceaux : deux titres, vous choisissez le préféré, et votre top personnel se précise à chaque duel.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Devinez le titre : dix extraits de votre bibliothèque, quatre réponses possibles, trois niveaux de difficulté.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Mon récap : temps d'écoute, série de jours, artiste n°1 et top 3, à partager.",
+    "plateforme": "iOS"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T12:00:00Z",
+  "titre": "Paroles",
+  "items": [
+   {
+    "texte": "Collez vos paroles et l'app pose elle-même le minutage de chaque ligne, sans changer un seul mot de votre texte.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Les paroles défilent toutes seules, y compris en mode karaoké."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T12:00:00Z",
+  "titre": "Écran verrouillé et commandes",
+  "items": [
+   {
+    "texte": "Panneau Music sur l'écran verrouillé avec Favori, Aléatoire et Répéter, et un bouton qui ne reste plus bloqué quand vous mettez en pause.",
+    "plateforme": "iOS"
+   },
+   {
+    "texte": "Les morceaux sans pochette en reçoivent une, dessinée par l'app."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T12:00:00Z",
+  "titre": "Vos données",
+  "items": [
+   {
+    "texte": "Sauvegarde complète de vos favoris, playlists, écoutes et statistiques dans un fichier, à restaurer sur un autre téléphone."
+   },
+   {
+    "texte": "Nettoyage de la bibliothèque : doublons et fichiers illisibles repérés et retirés."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10T12:00:00Z",
+  "titre": "Apparence et icônes",
+  "items": [
+   {
+    "texte": "Le choix de l'icône existe aussi sur Android : Réglages › Icône de l'application.",
+    "plateforme": "Android"
+   },
+   {
+    "texte": "Dix-sept icônes au choix dans Réglages › Icône de l'application, avec un aperçu de chacune."
+   },
+   {
+    "texte": "Bulle flottante du lecteur, et mode clair revu partout."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-09T12:00:00Z",
+  "titre": "Le lecteur",
+  "items": [
+   {
+    "texte": "Reprise exacte à l'endroit où vous aviez arrêté un morceau."
+   },
+   {
+    "texte": "Coupe d'un extrait audio, vitesse et tonalité réglables, boucle A–B."
+   }
+  ]
+ },
+ {
+  "date": "2026-10-15T12:00:00Z",
+  "titre": "Bibliothèque et découverte",
+  "items": [
+   {
+    "texte": "Sélection de plusieurs morceaux pour les envoyer dans Fichiers, les partager, les ajouter à une playlist ou à la file."
+   },
+   {
+    "texte": "Onglet Découvrir avec vos plus écoutés et vos statistiques."
+   }
+  ]
+ },
+ {
+  "date": "2026-10-15T12:00:00Z",
+  "titre": "Mises à jour dans l'application",
+  "items": [
+   {
+    "texte": "L'app signale elle-même une nouvelle version et affiche l'historique des nouveautés."
+   },
+   {
+    "texte": "Nom de l'application modifiable."
+   }
+  ]
+ },
+ {
+  "date": "2026-10-10T12:00:00Z",
+  "titre": "Les débuts",
+  "items": [
+   {
+    "texte": "Première version : bibliothèque, lecteur, playlists, favoris et égaliseur."
+   },
+   {
+    "texte": "Version Android, en plus de l'iPhone."
+   }
+  ]
+ }
 ]
