@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-11T18:53:40Z",
+  "titre": "Historique des nouveautés traduit",
+  "items": [
+   {
+    "texte": "Le format de historique.json accepte en/es/de/ru par ligne et titre_en/es/de/ru par entrée ; ChangeEntry (Swift) et Changelog.localized (Kotlin) choisissent la langue avec repli sur le français. Les entrées récentes sont traduites.",
+    "plateforme": "tous"
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T18:23:12Z",
   "titre": "Traductions : les petites lignes couvertes",
   "items": [

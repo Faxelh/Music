@@ -58,6 +58,24 @@ class ChangeEntry(val date: String, val title: String, val time: Long, val lines
 object Changelog {
     private var cache: List<ChangeEntry>? = null
 
+    /**
+     * Le texte dans la langue du téléphone, avec repli sur le français :
+     * « texte » / « titre » en français, « en », « es », « de », « ru » pour les autres.
+     */
+    private fun localized(obj: org.json.JSONObject, key: String): String {
+        val lang = Locale.getDefault().language
+        val suffix = if (key == "titre") "titre_" else ""
+        val field = when (lang) {
+            "en", "es", "de", "ru" -> if (key == "titre") suffix + lang else lang
+            else -> null
+        }
+        if (field != null) {
+            val value = obj.optString(field, "")
+            if (value.isNotBlank()) return value
+        }
+        return obj.optString(key, "")
+    }
+
     private fun parse(text: String): List<ChangeEntry> {
         val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
         val list = mutableListOf<ChangeEntry>()
@@ -70,11 +88,11 @@ object Changelog {
                 val lines = (0 until items.length()).mapNotNull { j ->
                     val item = items.getJSONObject(j)
                     val platform = item.optString("plateforme", "")
-                    if (platform.isEmpty() || platform == "android") item.optString("texte") else null
+                    if (platform.isEmpty() || platform == "android") localized(item, "texte") else null
                 }.filter { it.isNotBlank() }
                 if (lines.isEmpty()) continue
                 val time = try { format.parse(date)?.time ?: 0L } catch (e: Exception) { 0L }
-                list += ChangeEntry(date, obj.optString("titre", ""), time, lines)
+                list += ChangeEntry(date, localized(obj, "titre"), time, lines)
             }
         } catch (e: Exception) {
         }

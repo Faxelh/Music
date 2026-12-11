@@ -5,11 +5,42 @@ struct ChangeEntry: Decodable, Identifiable, Hashable {
     struct Item: Decodable, Hashable {
         let texte: String
         let plateforme: String?
+        // Traductions : la ligne s'affiche dans la langue de l'app quand elle existe.
+        let en: String?
+        let es: String?
+        let de: String?
+        let ru: String?
+
+        /// La ligne dans la langue courante, français par défaut.
+        var text: String {
+            switch Lang.code {
+            case "en": return en ?? texte
+            case "es": return es ?? texte
+            case "de": return de ?? texte
+            case "ru": return ru ?? texte
+            default: return texte
+            }
+        }
     }
 
     let date: String
     let titre: String?
+    let titre_en: String?
+    let titre_es: String?
+    let titre_de: String?
+    let titre_ru: String?
     let items: [Item]
+
+    /// Le titre dans la langue courante.
+    var title: String? {
+        switch Lang.code {
+        case "en": return titre_en ?? titre
+        case "es": return titre_es ?? titre
+        case "de": return titre_de ?? titre
+        case "ru": return titre_ru ?? titre
+        default: return titre
+        }
+    }
 
     var id: String { date }
 
@@ -19,7 +50,7 @@ struct ChangeEntry: Decodable, Identifiable, Hashable {
 
     /// Lignes qui concernent l'iPhone.
     var lines: [String] {
-        items.filter { $0.plateforme == nil || $0.plateforme == "ios" }.map { $0.texte }
+        items.filter { $0.plateforme == nil || $0.plateforme == "ios" }.map { $0.text }
     }
 
     var dayText: String {
@@ -91,7 +122,7 @@ struct ChangeList: View {
                 }
             } header: {
                 VStack(alignment: .leading, spacing: 2) {
-                    if let title = entry.titre {
+                    if let title = entry.title {
                         Text(title).font(.system(size: 17, weight: .bold)).foregroundColor(.primary).textCase(nil)
                     }
                     Text(entry.dayText).font(.system(size: 12)).textCase(nil)
