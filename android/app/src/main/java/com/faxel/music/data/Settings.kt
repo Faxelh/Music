@@ -60,6 +60,8 @@ object Settings {
     /** Mini-lecteur rangé en bulle flottante. */
     val miniCollapsed = BoolPref("miniCollapsed", false)
     val lyricsAuto = BoolPref("lyricsAuto", true)
+    /** Volume égalisé entre les morceaux, à partir des mesures de l'analyse. */
+    val normalizeVolume = BoolPref("normalizeVolume", true)
     val lyricsSize = FloatPref("lyricsSize", 26f)
     val sortSongs = StringPref("sortSongs", "date")
 

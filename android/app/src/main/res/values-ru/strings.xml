@@ -282,4 +282,15 @@
     <string name="icon_nuit">Ночь</string>
     <string name="icon_graphite">Графит</string>
     <string name="icon_clair">Светлый</string>
+    <string name="mood_calm">Спокойствие</string>
+    <string name="mood_focus">Концентрация</string>
+    <string name="mood_sport">Спорт</string>
+    <string name="mood_party">Вечеринка</string>
+    <string name="mood_night">Ночь</string>
+    <string name="moods">Настроения</string>
+    <string name="analyze_library">Проанализировать фонотеку</string>
+    <string name="analyze_hint">Music прослушивает каждый трек, измеряя темп, энергию и громкость. Примерно секунда на трек. Ничего не покидает телефон.</string>
+    <string name="analyzing">Анализ: %1$d %%</string>
+    <string name="normalize_volume">Выровненная громкость</string>
+    <string name="normalize_hint">Все треки звучат на одном уровне по данным анализа.</string>
 </resources>

@@ -12,6 +12,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import com.faxel.music.data.Settings
+import com.faxel.music.data.AudioAnalysis
 import com.faxel.music.data.MusicRepository
 import com.faxel.music.data.Song
 import com.google.common.util.concurrent.ListenableFuture
@@ -146,6 +148,14 @@ object PlayerConnection {
                 controller?.pause()
             }
             mediaItem?.mediaId?.toLongOrNull()?.let { MusicRepository.recordPlay(it) }
+            // Volume égalisé : tous les morceaux sortent au même niveau.
+            if (Settings.normalizeVolume.value) {
+                mediaItem?.mediaId?.toLongOrNull()?.let { id ->
+                    MusicRepository.song(id)?.let { AudioFx.applyTrackGain(AudioAnalysis.gainDb(it)) }
+                }
+            } else {
+                AudioFx.applyTrackGain(0.0)
+            }
             val id = mediaItem?.mediaId?.toLongOrNull()
             if (id != loopSongId) {
                 loopSongId = id

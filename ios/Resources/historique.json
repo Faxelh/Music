@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-11T05:02:28Z",
+    "titre": "Ambiances et volume égalisé sur Android",
+    "items": [
+      {
+        "texte": "Music écoute vos morceaux pour mesurer leur tempo, leur énergie et leur volume, puis les range en Calme, Concentration, Sport, Fête et Nuit. L'analyse se lance depuis Découvrir ou les Réglages, et rien ne sort du téléphone.",
+        "plateforme": "Android"
+      },
+      {
+        "texte": "Volume égalisé : tous les morceaux sortent au même niveau, fini la main sur le bouton du volume entre deux titres.",
+        "plateforme": "Android"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T22:17:32Z",
     "titre": "Écouter autrement",
     "items": [

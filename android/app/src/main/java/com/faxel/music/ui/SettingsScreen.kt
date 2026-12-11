@@ -48,6 +48,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
 import com.faxel.music.R
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import com.faxel.music.data.AudioAnalysis
 import com.faxel.music.data.MusicRepository
 import com.faxel.music.data.Settings
 
@@ -89,6 +93,7 @@ fun SettingsScreen() {
     var eqOpen by remember { mutableStateOf(false) }
     var cleanupOpen by remember { mutableStateOf(false) }
     var iconDialog by remember { mutableStateOf(false) }
+    val analysisScope = rememberCoroutineScope()
     val currentLang = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -103,6 +108,17 @@ fun SettingsScreen() {
         item {
             SettingRow(stringResource(R.string.your_name), Settings.userName.value.ifBlank { "—" }) { naming = true }
             SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true }
+            SwitchRow(stringResource(R.string.normalize_volume), Settings.normalizeVolume.value) {
+                Settings.normalizeVolume.value = it
+            }
+            SettingRow(
+                stringResource(R.string.analyze_library),
+                if (AudioAnalysis.running) "${(AudioAnalysis.progress * 100).toInt()} %" else "${AudioAnalysis.traits.size}",
+            ) {
+                if (!AudioAnalysis.running) {
+                    analysisScope.launch(Dispatchers.IO) { AudioAnalysis.analyzeAll(MusicRepository.songs) }
+                }
+            }
         }
         item {
             ChoiceRow(stringResource(R.string.language), languages, currentLang) { tag ->

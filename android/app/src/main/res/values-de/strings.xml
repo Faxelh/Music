@@ -280,4 +280,15 @@
     <string name="icon_nuit">Nacht</string>
     <string name="icon_graphite">Graphit</string>
     <string name="icon_clair">Hell</string>
+    <string name="mood_calm">Ruhig</string>
+    <string name="mood_focus">Fokus</string>
+    <string name="mood_sport">Sport</string>
+    <string name="mood_party">Party</string>
+    <string name="mood_night">Nacht</string>
+    <string name="moods">Stimmungen</string>
+    <string name="analyze_library">Bibliothek analysieren</string>
+    <string name="analyze_hint">Music hört jeden Titel ab, um Tempo, Energie und Lautstärke zu messen. Etwa eine Sekunde pro Titel. Nichts verlässt das Telefon.</string>
+    <string name="analyzing">Analyse: %1$d %%</string>
+    <string name="normalize_volume">Angeglichene Lautstärke</string>
+    <string name="normalize_hint">Alle Titel spielen auf demselben Pegel, anhand der Analysewerte.</string>
 </resources>

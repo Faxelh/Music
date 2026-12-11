@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-11T05:02:28Z",
+    "titre": "Android : analyse audio, ambiances et volume égalisé",
+    "items": [
+      {
+        "texte": "data/AudioAnalysis.kt : décodage MediaExtractor + MediaCodec en mono 22 050 Hz (60 s à partir de 15 s), RMS, taux de passages par zéro, tempo par autocorrélation de l'enveloppe d'attaques ; mêmes formules et mêmes ambiances que l'iPhone.",
+        "plateforme": "Android"
+      },
+      {
+        "texte": "Ambiances dans Découvrir (Calme, Concentration, Sport, Fête, Nuit) et lancement de l'analyse depuis Découvrir ou les Réglages.",
+        "plateforme": "Android"
+      },
+      {
+        "texte": "Volume égalisé : gain par morceau (cible −14 dB, ±8 dB) appliqué au changement de piste via LoudnessEnhancer.",
+        "plateforme": "Android"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T22:17:32Z",
     "titre": "Android : choix de l'icône",
     "items": [

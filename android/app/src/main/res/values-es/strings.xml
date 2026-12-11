@@ -280,4 +280,15 @@
     <string name="icon_nuit">Noche</string>
     <string name="icon_graphite">Grafito</string>
     <string name="icon_clair">Claro</string>
+    <string name="mood_calm">Calma</string>
+    <string name="mood_focus">Concentración</string>
+    <string name="mood_sport">Deporte</string>
+    <string name="mood_party">Fiesta</string>
+    <string name="mood_night">Noche</string>
+    <string name="moods">Ambientes</string>
+    <string name="analyze_library">Analizar la biblioteca</string>
+    <string name="analyze_hint">Music escucha cada canción para medir su tempo, energía y volumen. Cuenta un segundo por tema. Nada sale del teléfono.</string>
+    <string name="analyzing">Analizando: %1$d %%</string>
+    <string name="normalize_volume">Volumen igualado</string>
+    <string name="normalize_hint">Todas las canciones suenan al mismo nivel, usando las medidas del análisis.</string>
 </resources>

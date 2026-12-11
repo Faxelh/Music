@@ -38,6 +38,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.runtime.rememberCoroutineScope
+import com.faxel.music.data.AudioAnalysis
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -157,6 +161,61 @@ fun DiscoverScreen(nav: Navigator) {
                 }
             }
         }
+        // Ambiances : regroupées à partir des mesures de l'analyse (tempo, énergie, brillance).
+        item {
+            val scope = rememberCoroutineScope()
+            Column(Modifier.padding(top = 10.dp)) {
+                SectionTitle(stringResource(R.string.moods))
+                if (AudioAnalysis.traits.isEmpty() || AudioAnalysis.running) {
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                        Text(stringResource(R.string.analyze_hint), color = Color.Gray, fontSize = 13.sp)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            if (AudioAnalysis.running) {
+                                stringResource(R.string.analyzing, (AudioAnalysis.progress * 100).toInt())
+                            } else {
+                                stringResource(R.string.analyze_library)
+                            },
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp,
+                            modifier = Modifier.clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.primary)
+                                .clickable(enabled = !AudioAnalysis.running) {
+                                    scope.launch(Dispatchers.IO) { AudioAnalysis.analyzeAll(songs) }
+                                }
+                                .padding(horizontal = 16.dp, vertical = 9.dp),
+                        )
+                    }
+                } else {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(AudioAnalysis.moods, key = { it.id }) { mood ->
+                            val list = AudioAnalysis.songs(mood, songs)
+                            Column(
+                                Modifier.width(150.dp).height(96.dp).clip(RoundedCornerShape(18.dp))
+                                    .background(Brush.linearGradient(mood.colors.map { colorFromHex(it) }))
+                                    .clickable(enabled = list.isNotEmpty()) { PlayerConnection.play(list, shuffled = true) }
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.Bottom,
+                            ) {
+                                Text(
+                                    stringResource(mood.nameRes),
+                                    color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                                )
+                                Text(
+                                    pluralStringResource(R.plurals.songs_count, list.size, list.size),
+                                    color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         if (radios.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.radios), Modifier.padding(top = 10.dp)) }
             item {

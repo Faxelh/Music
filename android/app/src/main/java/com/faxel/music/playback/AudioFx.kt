@@ -3,6 +3,7 @@ package com.faxel.music.playback
 import android.content.Context
 import android.media.audiofx.BassBoost
 import android.media.audiofx.Equalizer
+import android.media.audiofx.LoudnessEnhancer
 import android.media.audiofx.Visualizer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -88,6 +89,8 @@ object AudioFx {
     }
 
     fun release() {
+        runCatching { enhancer?.release() }
+        enhancer = null
         runCatching { equalizer?.release() }
         runCatching { bassBoost?.release() }
         stopVisualizer()
@@ -114,6 +117,19 @@ object AudioFx {
      */
     var karaoke by mutableStateOf(0f)
         private set
+
+    /** Volume égalisé : correction en décibels du morceau en cours. */
+    private var enhancer: LoudnessEnhancer? = null
+
+    fun applyTrackGain(db: Double) {
+        val id = sessionId
+        if (id == 0) return
+        runCatching {
+            if (enhancer == null) enhancer = LoudnessEnhancer(id)
+            enhancer?.setTargetGain((db.coerceIn(-8.0, 8.0) * 100).toInt())
+            enhancer?.enabled = true
+        }
+    }
 
     fun setKaraokeDepth(depth: Float) {
         karaoke = depth.coerceIn(0f, 1f)
