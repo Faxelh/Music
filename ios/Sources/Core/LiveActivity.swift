@@ -33,6 +33,18 @@ final class MusicLiveActivity {
         }
         let engine = AudioEngine.shared
         let library = LibraryStore.shared
+        // Lecture/pause : envoi immédiat, sans attente, puis une confirmation une seconde
+        // plus tard (iOS peut retarder une mise à jour, le panneau resterait sur le mauvais bouton).
+        engine.$isPlaying
+            .removeDuplicates()
+            .sink { [weak self] _ in
+                AudioEngine.shared.updateRemoteState()
+                self?.refresh(force: true)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) { [weak self] in
+                    self?.refresh(force: true)
+                }
+            }
+            .store(in: &bag)
         Publishers.CombineLatest4(engine.$index, engine.$isPlaying, engine.$shuffle, engine.$repeatMode)
             .map { _ in () }
             .merge(with: library.$favorites.map { _ in () }, engine.$queue.map { _ in () })
@@ -65,9 +77,9 @@ final class MusicLiveActivity {
         }
     }
 
-    func refresh() {
+    func refresh(force: Bool = false) {
         guard #available(iOS 17.0, *) else { return }
-        update()
+        update(force: force)
     }
 
     /// Envoie l'état le plus récent ; si un envoi est en cours, il sera suivi de celui-ci.
@@ -96,7 +108,7 @@ final class MusicLiveActivity {
     }
 
     @available(iOS 17.0, *)
-    private func update() {
+    private func update(force: Bool = false) {
         let engine = AudioEngine.shared
         let activities = Activity<MusicActivityAttributes>.activities
         guard MusicLiveActivity.enabled, let song = engine.current else {
@@ -119,7 +131,7 @@ final class MusicLiveActivity {
         let content = ActivityContent(state: state, staleDate: nil)
         if activities.contains(where: { $0.activityState == .active }) {
             // Même état que celui déjà affiché et rien en attente : inutile de renvoyer.
-            if encoded == sentState, pending == nil { return }
+            if !force, encoded == sentState, pending == nil { return }
             push(state)
         } else if engine.isPlaying, ActivityAuthorizationInfo().areActivitiesEnabled {
             // iOS n'autorise la création que lorsque l'app est à l'écran : sinon, au prochain retour.

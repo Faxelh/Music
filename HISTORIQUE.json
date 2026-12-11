@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-11T07:02:15Z",
+    "titre": "Écran verrouillé synchronisé, menu du morceau rangé",
+    "items": [
+      {
+        "texte": "Lecture/pause : publisher dédié sans debounce, envoi forcé (bypass du dedup) et renvoi de confirmation 1,1 s plus tard ; le panneau ne reste plus sur le mauvais bouton.",
+        "plateforme": "iOS"
+      },
+      {
+        "texte": "SongMenu : actions regroupées en « Ajouter à… » et « Modifier… » ; la liste dépassait l'écran et se faisait couper.",
+        "plateforme": "iOS"
+      },
+      {
+        "texte": "AppIconOption.repairIfNeeded() au lancement.",
+        "plateforme": "iOS"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T05:38:36Z",
     "titre": "Icônes : un dessin par icône",
     "items": [

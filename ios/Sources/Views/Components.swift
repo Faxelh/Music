@@ -267,19 +267,6 @@ struct SongMenu: View {
             }
         }
         Button {
-            player.playNext(song)
-            AppState.shared.show(L("Lu ensuite : {title}", ["title": song.title]), .ok)
-        } label: {
-            Label(L("Lire ensuite"), systemImage: "text.insert")
-        }
-        Button {
-            player.addToQueue([song])
-            AppState.shared.show(L("Ajouté à la file de lecture."), .ok)
-        } label: {
-            Label(L("Ajouter à la file de lecture"), systemImage: "text.append")
-        }
-        Divider()
-        Button {
             library.toggleFavorite(song)
         } label: {
             if library.isFavorite(song) {
@@ -288,32 +275,54 @@ struct SongMenu: View {
                 Label(L("Favori"), systemImage: "heart")
             }
         }
-        Button {
-            sheets.addToPlaylist = [song]
-        } label: {
-            Label(L("Ajouter à une playlist"), systemImage: "text.badge.plus")
-        }
-        Button {
-            sheets.artworkFor = song
-        } label: {
-            Label(L("Changer la pochette"), systemImage: "photo")
-        }
-        Button {
-            sheets.lyricsFor = song
-        } label: {
-            Label(L("Paroles"), systemImage: "quote.bubble")
-        }
-        if !inPlayer {
+        // Les actions sont rangées en trois sous-menus : la liste entière dépassait
+        // l'écran et se faisait couper en bas.
+        Menu {
             Button {
-                sheets.infoFor = song
+                player.playNext(song)
+                AppState.shared.show(L("Lu ensuite : {title}", ["title": song.title]), .ok)
             } label: {
-                Label(L("Informations"), systemImage: "info.circle")
+                Label(L("Lire ensuite"), systemImage: "text.insert")
             }
-        }
-        Button {
-            sheets.editFor = song
+            Button {
+                player.addToQueue([song])
+                AppState.shared.show(L("Ajouté à la file de lecture."), .ok)
+            } label: {
+                Label(L("Ajouter à la file de lecture"), systemImage: "text.append")
+            }
+            Button {
+                sheets.addToPlaylist = [song]
+            } label: {
+                Label(L("Ajouter à une playlist"), systemImage: "text.badge.plus")
+            }
         } label: {
-            Label(L("Couper l'audio…"), systemImage: "scissors")
+            Label(L("Ajouter à…"), systemImage: "plus.circle")
+        }
+        Menu {
+            Button {
+                sheets.artworkFor = song
+            } label: {
+                Label(L("Changer la pochette"), systemImage: "photo")
+            }
+            Button {
+                sheets.lyricsFor = song
+            } label: {
+                Label(L("Paroles"), systemImage: "quote.bubble")
+            }
+            Button {
+                sheets.editFor = song
+            } label: {
+                Label(L("Couper l'audio…"), systemImage: "scissors")
+            }
+            if !inPlayer {
+                Button {
+                    sheets.infoFor = song
+                } label: {
+                    Label(L("Informations"), systemImage: "info.circle")
+                }
+            }
+        } label: {
+            Label(L("Modifier…"), systemImage: "slider.horizontal.3")
         }
         if !song.isIpod {
             ShareLink(item: song.url) {

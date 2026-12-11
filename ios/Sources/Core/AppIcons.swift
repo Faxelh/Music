@@ -28,6 +28,17 @@ struct AppIconOption: Identifiable {
     ]
 }
 
+extension AppIconOption {
+    /// Après une mise à jour, l'icône choisie autrefois peut ne plus exister : iOS garde
+    /// son nom et l'app peut refuser de s'ouvrir. On revient alors à l'icône d'origine.
+    static func repairIfNeeded() {
+        guard UIApplication.shared.supportsAlternateIcons,
+              let current = UIApplication.shared.alternateIconName else { return }
+        guard !all.contains(where: { $0.id == current }) else { return }
+        UIApplication.shared.setAlternateIconName(nil) { _ in }
+    }
+}
+
 /// Réglages › Icône de l'application : grille d'icônes, comme SideStore.
 /// iOS demande lui-même une confirmation quand l'icône change.
 struct AppIconView: View {

@@ -590,4 +590,6 @@ let EN: [String: String] = [
     "Spectre": "Spectrum",
     "Micro": "Mic",
     "Double croche": "Sixteenth note",
+    "Ajouter à…": "Add to…",
+    "Modifier…": "Edit…",
 ]

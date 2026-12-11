@@ -37,6 +37,8 @@ struct MusicApp: App {
                 .preferredColorScheme(scheme)
                 .id(language)
                 .onAppear {
+                    // Une icône choisie dans une version précédente peut ne plus exister ici.
+                    AppIconOption.repairIfNeeded()
                     player.onMessage = { text in AppState.shared.show(text, .warn) }
                     MusicLiveActivity.shared.start()
                     if library.loaded { player.restore(from: library) }

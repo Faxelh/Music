@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-11T07:02:15Z",
+    "titre": "Corrections",
+    "items": [
+      {
+        "texte": "Le panneau de l'écran verrouillé suit enfin la lecture : le bouton passe en pause en même temps que celui d'iOS, et ne reste plus bloqué.",
+        "plateforme": "iOS"
+      },
+      {
+        "texte": "Appui long sur un morceau : le menu était trop long et se faisait couper en bas. Les actions sont rangées en « Ajouter à… » et « Modifier… », l'essentiel reste visible d'un coup.",
+        "plateforme": "iOS"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T05:38:36Z",
     "titre": "Des icônes vraiment différentes",
     "items": [

@@ -589,4 +589,6 @@ let RU: [String: String] = [
     "Spectre": "Спектр",
     "Micro": "Микрофон",
     "Double croche": "Шестнадцатая",
+    "Ajouter à…": "Добавить в…",
+    "Modifier…": "Изменить…",
 ]

@@ -589,4 +589,6 @@ let DE: [String: String] = [
     "Spectre": "Spektrum",
     "Micro": "Mikro",
     "Double croche": "Sechzehntelnote",
+    "Ajouter à…": "Hinzufügen zu…",
+    "Modifier…": "Bearbeiten…",
 ]
