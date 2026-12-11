@@ -168,7 +168,6 @@ fun DiscoverScreen(nav: Navigator) {
                 SectionTitle(stringResource(R.string.moods))
                 if (AudioAnalysis.traits.isEmpty() || AudioAnalysis.running) {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                        Text(stringResource(R.string.analyze_hint), color = Color.Gray, fontSize = 13.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
                             if (AudioAnalysis.running) {
@@ -350,11 +349,6 @@ private fun JourneyTile(songs: List<Song>, ascending: Boolean) {
         Text(
             stringResource(if (ascending) R.string.journey_up else R.string.journey_down),
             color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp,
-        )
-        Text(
-            stringResource(if (ascending) R.string.journey_up_hint else R.string.journey_down_hint),
-            color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

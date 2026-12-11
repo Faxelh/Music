@@ -170,6 +170,13 @@ fun SettingsScreen() {
             }
         }
 
+        item {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Text(stringResource(R.string.home_title_size) + " : ${Settings.homeTitleSize.value.toInt()}", color = Color.White, fontSize = 16.sp)
+                Slider(Settings.homeTitleSize.value, { Settings.homeTitleSize.value = it }, valueRange = 18f..40f)
+            }
+        }
+
         item { Group(stringResource(R.string.backup_group)) }
         item { BackupRows() }
 

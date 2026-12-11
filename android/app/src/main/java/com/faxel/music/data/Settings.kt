@@ -63,6 +63,8 @@ object Settings {
     /** Volume égalisé entre les morceaux, à partir des mesures de l'analyse. */
     val normalizeVolume = BoolPref("normalizeVolume", true)
     val lyricsSize = FloatPref("lyricsSize", 26f)
+    /** Taille du titre de l'accueil, réglable comme sur iPhone. */
+    val homeTitleSize = FloatPref("homeTitleSize", 26f)
     val sortSongs = StringPref("sortSongs", "date")
 
     val accents = listOf("FF2D60", "FF9500", "FFCC00", "34C759", "00C7BE", "0A84FF", "5E5CE6", "BF5AF2", "FF375F", "A2845E")
@@ -72,5 +74,6 @@ object Settings {
         listOf(userName, accent, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
         listOf(animations, lyricsAuto, miniCollapsed).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
+        homeTitleSize.load(prefs)
     }
 }

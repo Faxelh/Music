@@ -591,4 +591,6 @@ let DE: [String: String] = [
     "Double croche": "Sechzehntelnote",
     "Ajouter à…": "Hinzufügen zu…",
     "Modifier…": "Bearbeiten…",
+    "Taille du titre": "Titelgröße",
+    "Rétablir la taille par défaut": "Standardgröße wiederherstellen",
 ]

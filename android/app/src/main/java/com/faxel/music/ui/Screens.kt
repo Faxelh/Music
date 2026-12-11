@@ -100,7 +100,14 @@ fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
         item {
             Row(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(if (name.isBlank()) greeting else "$greeting, $name", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    val titleSize = Settings.homeTitleSize.value
+                    Text(
+                        if (name.isBlank()) greeting else "$greeting, $name",
+                        color = Color.White,
+                        fontSize = (if (name.length > 12) titleSize * 0.8f else titleSize).sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2,
+                    )
                     Text(pluralStringResource(R.plurals.songs_count, songs.size, songs.size), color = Color.Gray, fontSize = 15.sp)
                 }
                 IconButton(

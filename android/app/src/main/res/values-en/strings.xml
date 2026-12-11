@@ -310,4 +310,6 @@
     <string name="icon_duonotes">Sixteenth note</string>
     <string name="icon_neon">Neon</string>
     <string name="icon_contour">Outline</string>
+    <string name="home_title_size">Title size</string>
+    <string name="home_title_size_reset">Reset to the default size</string>
 </resources>

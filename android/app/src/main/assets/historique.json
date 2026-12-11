@@ -1,5 +1,20 @@
 [
  {
+  "date": "2026-12-11T16:33:25Z",
+  "titre": "Écrans allégés et taille du titre réglable",
+  "items": [
+   {
+    "texte": "Les petites lignes d'explication sous les titres et les réglages sont retirées, sur iPhone comme sur Android. Tout est expliqué ici, dans l'historique."
+   },
+   {
+    "texte": "La taille du titre de l'accueil se règle dans les Réglages, sur les deux plateformes."
+   },
+   {
+    "texte": "Sur tablette et en paysage, le contenu reste dans une colonne centrée plutôt qu'étiré."
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T16:17:44Z",
   "titre": "Écran verrouillé : le bouton suit enfin la musique",
   "items": [

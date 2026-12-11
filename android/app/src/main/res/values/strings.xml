@@ -312,4 +312,6 @@
     <string name="icon_duonotes">Double croche</string>
     <string name="icon_neon">Néon</string>
     <string name="icon_contour">Contour</string>
+    <string name="home_title_size">Taille du titre</string>
+    <string name="home_title_size_reset">Rétablir la taille par défaut</string>
 </resources>

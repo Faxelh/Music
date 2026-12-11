@@ -295,7 +295,6 @@ private fun DuelScreen(onClose: () -> Unit) {
         }
         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.g_which), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.g_duel_hint), color = Color.Gray, fontSize = 13.sp, textAlign = TextAlign.Center)
             pair.forEach { song ->
                 val isChosen = chosen == song.id
                 Row(

@@ -46,6 +46,8 @@ struct HomeView: View {
         }
     }
 
+    @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
+
     private var header: some View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
@@ -53,7 +55,7 @@ struct HomeView: View {
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(.secondary)
                 Text(appearance.greeting)
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(.system(size: CGFloat(homeTitleSize), weight: .heavy, design: .rounded))
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
             }

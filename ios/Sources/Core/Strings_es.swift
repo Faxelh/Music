@@ -591,4 +591,6 @@ let ES: [String: String] = [
     "Double croche": "Semicorchea",
     "Ajouter à…": "Añadir a…",
     "Modifier…": "Editar…",
+    "Taille du titre": "Tamaño del título",
+    "Rétablir la taille par défaut": "Restablecer el tamaño",
 ]

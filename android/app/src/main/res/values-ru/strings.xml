@@ -312,4 +312,6 @@
     <string name="icon_duonotes">Шестнадцатая</string>
     <string name="icon_neon">Неон</string>
     <string name="icon_contour">Контур</string>
+    <string name="home_title_size">Размер заголовка</string>
+    <string name="home_title_size_reset">Вернуть размер по умолчанию</string>
 </resources>

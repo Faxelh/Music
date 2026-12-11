@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 /// Réglages : profil, apparence, lecteur, paroles, son, bibliothèque.
 struct SettingsView: View {
     @ObservedObject private var analysis = AudioAnalysis.shared
+    @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
     @State private var autoQueue = AutoQueue.enabled
     @State private var backupFile: URL?
     @State private var backupMessage: String?
@@ -30,6 +31,20 @@ struct SettingsView: View {
                 autoSection
                 backupSection
                 lyricsSection
+                Section {
+                    HStack {
+                        Text(L("Taille du titre"))
+                        Spacer()
+                        Text("\(Int(homeTitleSize))").foregroundColor(.secondary)
+                    }
+                    Slider(value: $homeTitleSize, in: 20...42, step: 1)
+                    if homeTitleSize != 30 {
+                        Button(L("Rétablir la taille par défaut")) { homeTitleSize = 30 }
+                    }
+                } header: {
+                    Text(L("Accueil"))
+                }
+
                 Section {
                     Button {
                         showEqualizer = true
@@ -64,8 +79,6 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text(L("Général"))
-                } footer: {
-                    Text(L("Music · version {version} · par Faxel", ["version": version]))
                 }
             }
             .miniPlayerInset()
@@ -152,8 +165,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Profil"))
-        } footer: {
-            Text(L("Votre photo et votre prénom s'affichent sur l'accueil."))
         }
     }
 
@@ -261,8 +272,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Lecteur"))
-        } footer: {
-            Text(L("Le visualiseur danse au rythme de la musique, l'aurore respire avec les basses."))
         }
     }
 
@@ -293,8 +302,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Sauvegarde"))
-        } footer: {
-            Text(L("Un seul fichier garde vos favoris, playlists, écoutes, statistiques, classement des duels et mesures des morceaux. Les musiques elles-mêmes n'y sont pas : gardez-les de votre côté."))
         }
     }
 
@@ -346,8 +353,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Suite automatique et ambiances"))
-        } footer: {
-            Text(L("La suite automatique enchaîne un titre proche quand la file est finie. Le fondu enchaîné fait se chevaucher la fin d'un morceau et le début du suivant. L'analyse mesure le tempo, l'énergie et le volume sur votre iPhone, sans rien envoyer sur Internet."))
         }
     }
 
@@ -368,8 +373,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Paroles"))
-        } footer: {
-            Text(L("Paroles trouvées dans le fichier, dans un .lrc du même nom, ou en ligne (LRCLIB). Depuis le lecteur : ⋯ › Paroles pour les générer ou les écrire."))
         }
     }
 
@@ -421,8 +424,6 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("Bibliothèque"))
-        } footer: {
-            Text(L("Avec 3uTools : Apps › Music › Documents (partage de fichiers), glissez vos sons. Ils apparaissent à l'ouverture de Music ou en tirant la liste vers le bas."))
         }
     }
 }
@@ -526,15 +527,11 @@ struct SourcesView: View {
                     Spacer()
                     Text("\(library.songs.filter { $0.source == "doc" }.count)").foregroundColor(.secondary)
                 }
-            } footer: {
-                Text(L("Avec 3uTools : Apps › Music › Documents. Avec l'app Fichiers : Sur mon iPhone › Music."))
             }
             Section {
                 Toggle(isOn: Binding(get: { library.mediaLibraryEnabled }, set: { library.enableMediaLibrary($0) })) {
                     SettingsLabel(title: L("Musique de l'iPhone"), icon: "music.note", color: .red)
                 }
-            } footer: {
-                Text(L("Les morceaux déjà dans l'app Musique (synchronisés avec iTunes, Finder ou 3uTools). Les titres Apple Music protégés ou non téléchargés ne peuvent pas être lus par une autre app."))
             }
             Section {
                 ForEach(library.linkedFolders) { folder in
@@ -554,8 +551,6 @@ struct SourcesView: View {
                 }
             } header: {
                 Text(L("Dossiers liés"))
-            } footer: {
-                Text(L("Choisissez par exemple « Sur mon iPhone › Faxel » : les musiques téléchargées avec Faxel apparaîtront ici toutes seules. Balayez pour délier (les fichiers ne sont pas supprimés)."))
             }
         }
         .miniPlayerInset()

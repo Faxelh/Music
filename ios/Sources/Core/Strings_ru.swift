@@ -591,4 +591,6 @@ let RU: [String: String] = [
     "Double croche": "Шестнадцатая",
     "Ajouter à…": "Добавить в…",
     "Modifier…": "Изменить…",
+    "Taille du titre": "Размер заголовка",
+    "Rétablir la taille par défaut": "Вернуть размер по умолчанию",
 ]

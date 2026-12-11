@@ -196,8 +196,6 @@ struct LyricsEditorView: View {
                     }
                 } header: {
                     Text(L("Chercher en ligne"))
-                } footer: {
-                    Text(L("Paroles synchronisées de LRCLIB, base libre et gratuite."))
                 }
 
                 Section {
@@ -247,9 +245,6 @@ struct LyricsEditorView: View {
                     }
                 } header: {
                     Text(L("Générer automatiquement"))
-                } footer: {
-                    Text(L("Music écoute le morceau et écrit les paroles avec leur minutage, directement sur l'iPhone. Expérimental : le résultat est meilleur quand la voix est claire. Vous pourrez corriger le texte ensuite."))
-                    Text(L("« Synchroniser mes paroles » garde votre texte mot pour mot et ajoute seulement le minutage de chaque ligne."))
                 }
 
                 Section {
@@ -288,8 +283,6 @@ struct LyricsEditorView: View {
                     }
                 } header: {
                     Text(L("Écrire ou corriger"))
-                } footer: {
-                    Text(L("Format libre ou LRC : [01:23.45] une ligne. Pour synchroniser, lancez le morceau et touchez « Ligne suivante » au début de chaque ligne."))
                 }
             }
             .navigationTitle(L("Paroles"))

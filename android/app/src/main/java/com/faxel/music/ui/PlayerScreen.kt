@@ -800,7 +800,6 @@ private fun SpeedSheet(onDismiss: () -> Unit) {
                 )
                 TextButton(onClick = { PlayerConnection.changePitch(steps + 1) }, enabled = steps < 6) { Text("+", fontSize = 24.sp) }
             }
-            Text(stringResource(R.string.pitch_hint), color = Color.Gray, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
             Text(stringResource(R.string.karaoke) + " : " + (AudioFx.karaoke * 100).toInt() + " %",
                 color = Color.Gray, fontSize = 13.sp)
@@ -809,7 +808,6 @@ private fun SpeedSheet(onDismiss: () -> Unit) {
                 onValueChange = { AudioFx.setKaraokeDepth(it) },
                 colors = SliderDefaults.colors(thumbColor = primary, activeTrackColor = primary),
             )
-            Text(stringResource(R.string.karaoke_hint), color = Color.Gray, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TextButton(onClick = { PlayerConnection.cycleLoop() }, modifier = Modifier.weight(1f)) {

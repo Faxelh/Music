@@ -172,12 +172,6 @@ fun AppIconDialog(onClose: () -> Unit) {
                         }
                     }
                 }
-                Text(
-                    stringResource(R.string.icon_hint),
-                    color = Color.Gray,
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(top = 10.dp),
-                )
             }
         },
     )

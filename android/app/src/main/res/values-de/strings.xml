@@ -310,4 +310,6 @@
     <string name="icon_duonotes">Sechzehntelnote</string>
     <string name="icon_neon">Neon</string>
     <string name="icon_contour">Kontur</string>
+    <string name="home_title_size">Titelgröße</string>
+    <string name="home_title_size_reset">Standardgröße wiederherstellen</string>
 </resources>

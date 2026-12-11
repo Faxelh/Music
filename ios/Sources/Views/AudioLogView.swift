@@ -17,8 +17,6 @@ struct AudioLogView: View {
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
                 }
-            } footer: {
-                Text(L("Reproduisez le souci, puis copiez ce journal et envoyez-le."))
             }
         }
         .navigationTitle(L("Journal du lecteur"))

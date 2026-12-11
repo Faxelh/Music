@@ -208,8 +208,6 @@ struct AppNameView: View {
                         save()
                     }
                 }
-            } footer: {
-                Text(saved ? L("Nom enregistré.") : L("Le nom est utilisé dans l'app."))
             }
 
             Section {
@@ -240,9 +238,6 @@ struct AppNameView: View {
                 .padding(.vertical, 4)
             } header: {
                 Text(L("Sur l'écran d'accueil"))
-            } footer: {
-                Text(failed ? L("Impossible d'ouvrir Safari. Réessayez.")
-                     : L("iOS ne permet pas à une app de renommer elle-même son icône : cette icône à votre nom ouvre l'app. Pour changer de nom plus tard, recommencez ici."))
             }
         }
         .navigationTitle(L("Nom de l'application"))

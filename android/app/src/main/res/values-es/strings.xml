@@ -310,4 +310,6 @@
     <string name="icon_duonotes">Semicorchea</string>
     <string name="icon_neon">Neón</string>
     <string name="icon_contour">Contorno</string>
+    <string name="home_title_size">Tamaño del título</string>
+    <string name="home_title_size_reset">Restablecer el tamaño</string>
 </resources>

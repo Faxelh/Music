@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-11T16:33:25Z",
+  "titre": "Interface épurée, titre réglable et mise en page tablette",
+  "items": [
+   {
+    "texte": "Settings.homeTitleSize (FloatPref, défaut 26) ; curseur 18–40 dans les Réglages Android et 20–42 sur iPhone (@AppStorage homeTitleSize, section Accueil).",
+    "plateforme": "tous"
+   },
+   {
+    "texte": "Root : contenu centré dans une colonne de 760 dp maximum, pour les tablettes et le paysage.",
+    "plateforme": "android"
+   },
+   {
+    "texte": "Textes d'explication retirés (analyze, journey, karaoke, pitch, duel, icône) et les 15 blocs « footer » des Section SwiftUI supprimés.",
+    "plateforme": "tous"
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T16:17:44Z",
   "titre": "Panneau de l'écran verrouillé : bouton inversé corrigé",
   "items": [

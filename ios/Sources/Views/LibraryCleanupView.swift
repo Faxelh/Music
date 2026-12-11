@@ -66,10 +66,6 @@ struct LibraryCleanupView: View {
                 }
             } header: {
                 Text(L("Doublons"))
-            } footer: {
-                if !groups.isEmpty {
-                    Text(L("Music garde la meilleure copie de chaque morceau : le fichier de Music plutôt que celui de l'iPhone, puis le plus lourd."))
-                }
             }
 
             if !extraCopies.isEmpty {
