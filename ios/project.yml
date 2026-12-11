@@ -56,7 +56,7 @@ targets:
         PRODUCT_NAME: Music
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "IconCiel IconOcean IconIndigo IconViolet IconLavande IconRose IconBraise IconCorail IconSoleil IconOr IconMenthe IconAurore IconForet IconNuit IconGraphite IconClair"
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "IconBarres IconNote IconVinyle IconOnde IconEgaliseur IconCasque IconCoeur IconLecture IconSpectre IconCassette IconMicro IconDuoNotes IconNeon IconContour IconGraphite IconClair"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_BITCODE: NO
         DEAD_CODE_STRIPPING: YES

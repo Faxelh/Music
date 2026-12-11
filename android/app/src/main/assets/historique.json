@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-11T05:38:36Z",
+    "titre": "Des icônes vraiment différentes",
+    "items": [
+      {
+        "texte": "Les 16 icônes sont redessinées, chacune avec son propre dessin : vinyle, casque, cassette, micro, note, double croche, onde, spectre, cœur, égaliseur… au lieu des mêmes barres en seize couleurs."
+      },
+      {
+        "texte": "Le choix se fait dans Réglages › Icône de l'application, sur iPhone comme sur Android."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11T05:32:09Z",
+    "titre": "Pour maintenant",
+    "items": [
+      {
+        "texte": "Un bouton qui lance ce qui vous va à cette heure-ci : calme au réveil, concentration le matin, énergie l'après-midi, fête le soir, nuit tard. Le choix mêle l'ambiance de l'heure à vos titres les plus écoutés et à vos favoris, donc il vous ressemble."
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T05:25:51Z",
     "titre": "Parcours : Montée en puissance et Endormissement",
     "items": [

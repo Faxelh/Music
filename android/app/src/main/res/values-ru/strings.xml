@@ -297,4 +297,19 @@
     <string name="journey_down">Засыпание</string>
     <string name="journey_up_hint">Темп растёт от трека к треку</string>
     <string name="journey_down_hint">Темп снижается, пауза через час</string>
+    <string name="right_now">Прямо сейчас</string>
+    <string name="icon_barres">Полосы</string>
+    <string name="icon_note">Нота</string>
+    <string name="icon_vinyle">Винил</string>
+    <string name="icon_onde">Волна</string>
+    <string name="icon_egaliseur">Эквалайзер</string>
+    <string name="icon_casque">Наушники</string>
+    <string name="icon_coeur">Любимое</string>
+    <string name="icon_lecture">Воспроизведение</string>
+    <string name="icon_spectre">Спектр</string>
+    <string name="icon_cassette">Кассета</string>
+    <string name="icon_micro">Микрофон</string>
+    <string name="icon_duonotes">Шестнадцатая</string>
+    <string name="icon_neon">Неон</string>
+    <string name="icon_contour">Контур</string>
 </resources>

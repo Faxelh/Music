@@ -295,4 +295,19 @@
     <string name="journey_down">Wind-down</string>
     <string name="journey_up_hint">The tempo rises, track after track</string>
     <string name="journey_down_hint">The tempo slows, pause in an hour</string>
+    <string name="right_now">Right now</string>
+    <string name="icon_barres">Bars</string>
+    <string name="icon_note">Note</string>
+    <string name="icon_vinyle">Vinyl</string>
+    <string name="icon_onde">Wave</string>
+    <string name="icon_egaliseur">Equaliser</string>
+    <string name="icon_casque">Headphones</string>
+    <string name="icon_coeur">Favourite</string>
+    <string name="icon_lecture">Play</string>
+    <string name="icon_spectre">Spectrum</string>
+    <string name="icon_cassette">Cassette</string>
+    <string name="icon_micro">Mic</string>
+    <string name="icon_duonotes">Sixteenth note</string>
+    <string name="icon_neon">Neon</string>
+    <string name="icon_contour">Outline</string>
 </resources>

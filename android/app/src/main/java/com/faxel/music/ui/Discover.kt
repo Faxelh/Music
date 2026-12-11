@@ -192,6 +192,7 @@ fun DiscoverScreen(nav: Navigator) {
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        item { NowTile(songs) }
                         item {
                             // Parcours : le tempo monte, puis l'autre tuile le fait redescendre.
                             JourneyTile(songs, ascending = true)
@@ -309,6 +310,25 @@ private val palettes = listOf(
 )
 
 private fun folderColors(name: String) = palettes[(name.hashCode() and 0x7fffffff) % palettes.size]
+
+/** « Pour maintenant » : l'ambiance qui va avec l'heure, mêlée de vos habitudes. */
+@Composable
+private fun NowTile(songs: List<Song>) {
+    val mood = AudioAnalysis.moodForNow()
+    Column(
+        Modifier.width(150.dp).height(96.dp).clip(RoundedCornerShape(18.dp))
+            .background(Brush.linearGradient(mood.colors.map { colorFromHex(it) }))
+            .clickable {
+                val list = AudioAnalysis.rightNow(songs, MusicRepository.favorites, MusicRepository.playCounts)
+                if (list.isNotEmpty()) PlayerConnection.play(list)
+            }
+            .padding(12.dp),
+        verticalArrangement = Arrangement.Bottom,
+    ) {
+        Text(stringResource(R.string.right_now), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text(stringResource(mood.nameRes), color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
+    }
+}
 
 /** Un parcours : la file est rangée par tempo, qui monte ou qui redescend. */
 @Composable

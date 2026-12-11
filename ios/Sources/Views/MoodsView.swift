@@ -53,6 +53,7 @@ struct MoodsSection: View {
                                 }
                             }
                         }
+                        nowTile
                         tempoTile
                         journeyTile(ascending: true)
                         journeyTile(ascending: false)
@@ -115,6 +116,40 @@ struct MoodsSection: View {
             }
         }
         .padding(.horizontal, 16)
+    }
+
+    /// « Pour maintenant » : l'ambiance qui va avec l'heure, mêlée de vos habitudes.
+    private var nowTile: some View {
+        let mood = AudioAnalysis.moodForNow()
+        return Button {
+            let list = AudioAnalysis.shared.rightNow(
+                from: library.songs,
+                favourites: library.favorites,
+                plays: library.playCounts
+            )
+            guard !list.isEmpty else { return }
+            player.play(list, start: 0, shuffled: false)
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 20, weight: .bold))
+                Spacer(minLength: 0)
+                Text(L("Pour maintenant"))
+                    .font(.system(size: 17, weight: .bold))
+                Text(mood.name)
+                    .font(.system(size: 12))
+                    .opacity(0.9)
+                    .lineLimit(2)
+            }
+            .foregroundColor(.white)
+            .padding(14)
+            .frame(width: 172, height: 132, alignment: .leading)
+            .background(LinearGradient(colors: mood.colors.map { Color(hex: $0) },
+                                       startPoint: .topLeading, endPoint: .bottomTrailing))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(BounceButtonStyle())
     }
 
     /// Parcours : une file dont le tempo monte ou redescend par petits pas, comme un DJ.

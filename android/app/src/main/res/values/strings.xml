@@ -297,4 +297,19 @@
     <string name="journey_down">Endormissement</string>
     <string name="journey_up_hint">Le tempo monte, titre après titre</string>
     <string name="journey_down_hint">Le tempo redescend, pause dans une heure</string>
+    <string name="right_now">Pour maintenant</string>
+    <string name="icon_barres">Barres</string>
+    <string name="icon_note">Note</string>
+    <string name="icon_vinyle">Vinyle</string>
+    <string name="icon_onde">Onde</string>
+    <string name="icon_egaliseur">Égaliseur</string>
+    <string name="icon_casque">Casque</string>
+    <string name="icon_coeur">Coup de cœur</string>
+    <string name="icon_lecture">Lecture</string>
+    <string name="icon_spectre">Spectre</string>
+    <string name="icon_cassette">Cassette</string>
+    <string name="icon_micro">Micro</string>
+    <string name="icon_duonotes">Double croche</string>
+    <string name="icon_neon">Néon</string>
+    <string name="icon_contour">Contour</string>
 </resources>

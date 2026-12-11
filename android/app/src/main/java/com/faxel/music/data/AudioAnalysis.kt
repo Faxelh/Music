@@ -158,6 +158,36 @@ object AudioAnalysis {
             .take(limit)
             .map { it.first }
 
+    /** L'ambiance qui va avec l'heure qu'il est. */
+    fun moodForNow(hour: Int = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)): Mood {
+        val id = when (hour) {
+            in 0..5 -> "night"
+            in 6..8 -> "calm"
+            in 9..12 -> "focus"
+            in 13..16 -> "sport"
+            in 17..21 -> "party"
+            else -> "night"
+        }
+        return moods.firstOrNull { it.id == id } ?: moods[0]
+    }
+
+    /**
+     * « Pour maintenant » : l'ambiance de l'heure, mêlée de vos titres les plus écoutés,
+     * pour que la sélection vous ressemble.
+     */
+    fun rightNow(all: List<Song>, favourites: Set<Long>, plays: Map<Long, Int>, limit: Int = 30): List<Song> {
+        val mood = moodForNow()
+        val maxPlays = (plays.values.maxOrNull() ?: 1).toDouble()
+        return all.mapNotNull { song ->
+            val t = measured(song) ?: return@mapNotNull null
+            var score = mood.score(t)
+            if (score <= 0.35) return@mapNotNull null
+            score += 0.25 * ((plays[song.id] ?: 0) / max(maxPlays, 1.0))
+            if (song.id in favourites) score += 0.12
+            song to score
+        }.sortedByDescending { it.second }.take(limit).map { it.first }
+    }
+
     /**
      * Un parcours : une file dont le tempo monte (ou descend) par petits pas, sans saut
      * brutal, comme le ferait un DJ. `ascending` pour monter en puissance, sinon pour

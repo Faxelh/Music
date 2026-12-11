@@ -169,6 +169,40 @@ final class AudioAnalysis: ObservableObject {
 
     /// Lit un extrait du morceau et en tire le tempo, l'énergie et la brillance.
     /// On ne lit pas tout le fichier : 60 secondes prises après le début suffisent et vont vite.
+    /// L'ambiance qui va avec l'heure qu'il est : calme au réveil, concentration le matin,
+    /// énergie l'après-midi, fête le soir, nuit tard. Sert au bouton « Pour maintenant ».
+    static func moodForNow(_ date: Date = Date()) -> Mood {
+        let hour = Calendar.current.component(.hour, from: date)
+        let id: String
+        switch hour {
+        case 0..<6: id = "night"
+        case 6..<9: id = "calm"
+        case 9..<13: id = "focus"
+        case 13..<17: id = "sport"
+        case 17..<22: id = "party"
+        default: id = "night"
+        }
+        return Mood.all.first { $0.id == id } ?? Mood.all[0]
+    }
+
+    /// « Pour maintenant » : l'ambiance de l'heure, mêlée de vos titres les plus écoutés,
+    /// pour que ça vous ressemble au lieu d'être une simple sélection par mesures.
+    func rightNow(from songs: [Song], favourites: Set<String>, plays: [String: Int], limit: Int = 30) -> [Song] {
+        let mood = AudioAnalysis.moodForNow()
+        let maxPlays = Double(plays.values.max() ?? 1)
+        let scored = songs.compactMap { song -> (Song, Double)? in
+            guard let traits = measured(for: song) else { return nil }
+            var score = mood.score(traits)
+            guard score > 0.35 else { return nil }
+            // Vos habitudes comptent pour un tiers : l'ambiance reste la vôtre.
+            let played = Double(plays[song.id] ?? 0) / max(maxPlays, 1)
+            score += 0.25 * played
+            if favourites.contains(song.id) { score += 0.12 }
+            return (song, score)
+        }
+        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map { $0.0 }
+    }
+
     /// Un parcours : une file dont le tempo monte (ou descend) par petits pas,
     /// sans saut brutal, comme le ferait un DJ. `ascending` pour monter en puissance,
     /// sinon pour redescendre vers le sommeil.

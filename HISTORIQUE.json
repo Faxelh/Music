@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-11T05:38:36Z",
+    "titre": "Icônes : un dessin par icône",
+    "items": [
+      {
+        "texte": "16 icônes redessinées une par une (barres, note, vinyle, onde, égaliseur, casque, cœur, lecture, spectre, cassette, micro, double croche, néon, contour, graphite, clair) : chaque icône a son propre dessin. project.yml, activity-alias, drawables Android et chaînes régénérés."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11T05:32:09Z",
+    "titre": "« Pour maintenant » : l'ambiance de l'heure, mêlée des habitudes",
+    "items": [
+      {
+        "texte": "moodForNow() choisit l'ambiance selon l'heure (nuit, calme, concentration, sport, fête) ; rightNow() ajoute 0,25 × écoutes normalisées et 0,12 pour un favori au score d'ambiance. Tuile dans Découvrir, iPhone et Android."
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T05:25:51Z",
     "titre": "Parcours : une file dont le tempo monte ou redescend",
     "items": [

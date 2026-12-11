@@ -295,4 +295,19 @@
     <string name="journey_down">Para dormir</string>
     <string name="journey_up_hint">El tempo sube, tema tras tema</string>
     <string name="journey_down_hint">El tempo baja, pausa en una hora</string>
+    <string name="right_now">Para ahora</string>
+    <string name="icon_barres">Barras</string>
+    <string name="icon_note">Nota</string>
+    <string name="icon_vinyle">Vinilo</string>
+    <string name="icon_onde">Onda</string>
+    <string name="icon_egaliseur">Ecualizador</string>
+    <string name="icon_casque">Auriculares</string>
+    <string name="icon_coeur">Favorito</string>
+    <string name="icon_lecture">Reproducir</string>
+    <string name="icon_spectre">Espectro</string>
+    <string name="icon_cassette">Casete</string>
+    <string name="icon_micro">Micro</string>
+    <string name="icon_duonotes">Semicorchea</string>
+    <string name="icon_neon">Neón</string>
+    <string name="icon_contour">Contorno</string>
 </resources>
