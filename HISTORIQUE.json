@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-11T19:30:10Z",
+  "titre": "Historique : langue prise du choix de l'app",
+  "items": [
+   {
+    "texte": "Changelog.localized lisait Locale.getDefault().language, c'est-à-dire la langue du système, pas la langue par application. Nouveau appLanguage() : AppCompatDelegate.getApplicationLocales() d'abord, puis la ressource lang_code (ajoutée dans les cinq values), enfin Locale.getDefault().",
+    "plateforme": "android"
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T18:53:40Z",
   "titre": "Historique des nouveautés traduit",
   "items": [

@@ -63,7 +63,9 @@ object Changelog {
      * « texte » / « titre » en français, « en », « es », « de », « ru » pour les autres.
      */
     private fun localized(obj: org.json.JSONObject, key: String): String {
-        val lang = Locale.getDefault().language
+        // La langue vient d'abord du choix fait dans l'app (langue par application),
+        // puis des ressources elles-mêmes : exactement la même que les autres textes.
+        val lang = appLanguage()
         val suffix = if (key == "titre") "titre_" else ""
         val field = when (lang) {
             "en", "es", "de", "ru" -> if (key == "titre") suffix + lang else lang
@@ -74,6 +76,17 @@ object Changelog {
             if (value.isNotBlank()) return value
         }
         return obj.optString(key, "")
+    }
+
+    /** Code de langue réellement utilisé par l'app : choix dans l'app, sinon ressources. */
+    private fun appLanguage(): String {
+        val chosen = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
+        if (!chosen.isEmpty) {
+            val tag = chosen.toLanguageTags().substringBefore('-')
+            if (tag.isNotBlank()) return tag
+        }
+        return runCatching { com.faxel.music.data.Settings.appContext.getString(com.faxel.music.R.string.lang_code) }
+            .getOrDefault(Locale.getDefault().language)
     }
 
     private fun parse(text: String): List<ChangeEntry> {

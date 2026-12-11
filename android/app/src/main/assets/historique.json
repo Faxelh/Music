@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-11T19:30:10Z",
+  "titre": "L'historique suit la langue choisie dans l'app",
+  "titre_en": "The changelog follows the language chosen in the app",
+  "titre_es": "El historial sigue el idioma elegido en la app",
+  "titre_de": "Der Verlauf folgt der in der App gewählten Sprache",
+  "titre_ru": "История следует языку, выбранному в приложении",
+  "items": [
+   {
+    "texte": "Sur Android, les nouveautés suivaient la langue du téléphone et non celle choisie dans l'app : en mettant l'app en allemand, le contenu restait en anglais. Elles suivent désormais le choix fait dans les Réglages.",
+    "en": "On Android, the changelog followed the phone's language rather than the one chosen in the app: setting the app to German left the content in English. It now follows the choice made in Settings.",
+    "es": "En Android, las novedades seguían el idioma del teléfono y no el elegido en la app: al poner la app en alemán, el contenido se quedaba en inglés. Ahora siguen la elección hecha en los Ajustes.",
+    "de": "Unter Android folgten die Neuerungen der Telefonsprache statt der in der App gewählten: bei Deutsch blieb der Inhalt auf Englisch. Jetzt folgen sie der Wahl in den Einstellungen.",
+    "ru": "На Android новости следовали языку телефона, а не выбранному в приложении: при немецком содержимое оставалось английским. Теперь они следуют выбору в настройках.",
+    "plateforme": "android"
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T18:53:40Z",
   "titre": "L'historique parle votre langue",
   "titre_en": "The changelog speaks your language",

@@ -321,4 +321,5 @@
     <string name="lc_confirm">Supprimer les copies ?</string>
     <string name="lc_confirm_body">Les fichiers en double seront supprimés définitivement. Une copie de chaque morceau est conservée.</string>
     <string name="mini_bubble">Réduire en bulle</string>
+    <string name="lang_code">fr</string>
 </resources>

@@ -319,4 +319,5 @@
     <string name="lc_confirm">¿Eliminar las copias?</string>
     <string name="lc_confirm_body">Los archivos duplicados se eliminarán definitivamente. Se conserva una copia de cada canción.</string>
     <string name="mini_bubble">Reducir a burbuja</string>
+    <string name="lang_code">es</string>
 </resources>
