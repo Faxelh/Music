@@ -291,4 +291,8 @@
     <string name="analyzing">Analysing: %1$d %%</string>
     <string name="normalize_volume">Matched volume</string>
     <string name="normalize_hint">All tracks play at the same level, using the analysis measurements.</string>
+    <string name="journey_up">Build-up</string>
+    <string name="journey_down">Wind-down</string>
+    <string name="journey_up_hint">The tempo rises, track after track</string>
+    <string name="journey_down_hint">The tempo slows, pause in an hour</string>
 </resources>

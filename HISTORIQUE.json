@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-11T05:25:51Z",
+    "titre": "Parcours : une file dont le tempo monte ou redescend",
+    "items": [
+      {
+        "texte": "AudioAnalysis.journey(ascending:) sur les deux plateformes : file rangée par tempo avec un pas maximum de 8 BPM entre deux titres, complétée dans l'ordre du tempo si le filtre est trop strict. Deux tuiles dans Découvrir ; « Endormissement » arme en plus le minuteur d'une heure."
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T05:02:28Z",
     "titre": "Android : analyse audio, ambiances et volume égalisé",
     "items": [

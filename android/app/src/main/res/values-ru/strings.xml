@@ -293,4 +293,8 @@
     <string name="analyzing">Анализ: %1$d %%</string>
     <string name="normalize_volume">Выровненная громкость</string>
     <string name="normalize_hint">Все треки звучат на одном уровне по данным анализа.</string>
+    <string name="journey_up">Разгон</string>
+    <string name="journey_down">Засыпание</string>
+    <string name="journey_up_hint">Темп растёт от трека к треку</string>
+    <string name="journey_down_hint">Темп снижается, пауза через час</string>
 </resources>

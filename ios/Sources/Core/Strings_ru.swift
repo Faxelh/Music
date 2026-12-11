@@ -566,4 +566,8 @@ let RU: [String: String] = [
     "Forêt": "Лес",
     "Graphite": "Графит",
     "Touchez une icône pour la mettre sur l'écran d'accueil. iOS affiche une confirmation.": "Коснитесь значка, чтобы поставить его на экран «Домой». iOS запросит подтверждение.",
+    "Montée en puissance": "Разгон",
+    "Endormissement": "Засыпание",
+    "Le tempo monte, titre après titre": "Темп растёт от трека к треку",
+    "Le tempo redescend, puis pause au bout d'une heure": "Темп снижается, пауза через час",
 ]

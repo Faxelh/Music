@@ -158,6 +158,34 @@ object AudioAnalysis {
             .take(limit)
             .map { it.first }
 
+    /**
+     * Un parcours : une file dont le tempo monte (ou descend) par petits pas, sans saut
+     * brutal, comme le ferait un DJ. `ascending` pour monter en puissance, sinon pour
+     * redescendre vers le sommeil.
+     */
+    fun journey(all: List<Song>, ascending: Boolean, limit: Int = 40): List<Song> {
+        val measured = all.mapNotNull { song ->
+            measured(song)?.takeIf { it.bpm > 0 }?.let { song to it.bpm }
+        }.sortedBy { if (ascending) it.second else -it.second }
+        if (measured.size < 3) return emptyList()
+        val out = mutableListOf<Song>()
+        var last: Double? = null
+        for ((song, bpm) in measured) {
+            val previous = last
+            if (previous != null && abs(bpm - previous) > 8) continue
+            out.add(song)
+            last = bpm
+            if (out.size >= limit) break
+        }
+        if (out.size < min(limit, 12)) {
+            for ((song, _) in measured) {
+                if (out.none { it.id == song.id }) out.add(song)
+                if (out.size >= limit) break
+            }
+        }
+        return out
+    }
+
     /** Correction de volume à appliquer, en décibels, pour que tout sorte au même niveau. */
     fun gainDb(song: Song, target: Double = -14.0): Double {
         val t = measured(song) ?: return 0.0

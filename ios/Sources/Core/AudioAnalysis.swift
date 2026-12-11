@@ -169,6 +169,39 @@ final class AudioAnalysis: ObservableObject {
 
     /// Lit un extrait du morceau et en tire le tempo, l'énergie et la brillance.
     /// On ne lit pas tout le fichier : 60 secondes prises après le début suffisent et vont vite.
+    /// Un parcours : une file dont le tempo monte (ou descend) par petits pas,
+    /// sans saut brutal, comme le ferait un DJ. `ascending` pour monter en puissance,
+    /// sinon pour redescendre vers le sommeil.
+    func journey(from songs: [Song], ascending: Bool, limit: Int = 40) -> [Song] {
+        var measured = songs.compactMap { song -> (Song, Double)? in
+            guard let traits = self.measured(for: song), traits.bpm > 0 else { return nil }
+            return (song, traits.bpm)
+        }
+        guard measured.count > 2 else { return [] }
+        measured.sort { ascending ? $0.1 < $1.1 : $0.1 > $1.1 }
+        // On part du tempo le plus bas (ou le plus haut) et on avance par pas de 8 BPM
+        // au maximum : la montée s'entend, sans cassure entre deux titres.
+        var out: [Song] = []
+        var last: Double?
+        for (song, bpm) in measured {
+            if let previous = last, abs(bpm - previous) > 8 {
+                // Trop loin du titre précédent : on le garde pour plus tard.
+                continue
+            }
+            out.append(song)
+            last = bpm
+            if out.count >= limit { break }
+        }
+        // Si le pas de 8 BPM a trop filtré, on complète dans l'ordre du tempo.
+        if out.count < min(limit, 12) {
+            for (song, _) in measured where !out.contains(where: { $0.id == song.id }) {
+                out.append(song)
+                if out.count >= limit { break }
+            }
+        }
+        return out
+    }
+
     static func measure(_ song: Song) -> AudioTraits? {
         guard let file = try? AVAudioFile(forReading: song.url) else { return nil }
         let format = file.processingFormat

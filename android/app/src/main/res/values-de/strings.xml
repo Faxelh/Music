@@ -291,4 +291,8 @@
     <string name="analyzing">Analyse: %1$d %%</string>
     <string name="normalize_volume">Angeglichene Lautstärke</string>
     <string name="normalize_hint">Alle Titel spielen auf demselben Pegel, anhand der Analysewerte.</string>
+    <string name="journey_up">Steigerung</string>
+    <string name="journey_down">Einschlafen</string>
+    <string name="journey_up_hint">Das Tempo steigt, Titel für Titel</string>
+    <string name="journey_down_hint">Das Tempo sinkt, Pause in einer Stunde</string>
 </resources>

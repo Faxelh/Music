@@ -54,6 +54,8 @@ struct MoodsSection: View {
                             }
                         }
                         tempoTile
+                        journeyTile(ascending: true)
+                        journeyTile(ascending: false)
                     }
                     .padding(.horizontal, 16)
                 }
@@ -113,6 +115,45 @@ struct MoodsSection: View {
             }
         }
         .padding(.horizontal, 16)
+    }
+
+    /// Parcours : une file dont le tempo monte ou redescend par petits pas, comme un DJ.
+    private func journeyTile(ascending: Bool) -> some View {
+        Button {
+            let list = AudioAnalysis.shared.journey(from: library.songs, ascending: ascending)
+            guard !list.isEmpty else { return }
+            player.play(list, start: 0, shuffled: false)
+            if !ascending {
+                // Endormissement : la lecture s'arrête doucement au bout d'une heure.
+                player.setSleepTimer(minutes: 60)
+            }
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: ascending ? "chart.line.uptrend.xyaxis" : "moon.zzz.fill")
+                    .font(.system(size: 20, weight: .bold))
+                Spacer(minLength: 0)
+                Text(ascending ? L("Montée en puissance") : L("Endormissement"))
+                    .font(.system(size: 17, weight: .bold))
+                Text(ascending ? L("Le tempo monte, titre après titre")
+                               : L("Le tempo redescend, puis pause au bout d'une heure"))
+                    .font(.system(size: 12))
+                    .opacity(0.9)
+                    .lineLimit(3)
+            }
+            .foregroundColor(.white)
+            .padding(14)
+            .frame(width: 172, height: 132, alignment: .leading)
+            .background(
+                LinearGradient(
+                    colors: ascending ? [Color(hex: "FF7319"), Color(hex: "E62633")]
+                                      : [Color(hex: "2C3159"), Color(hex: "11131F")],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(BounceButtonStyle())
     }
 
     private var tempoTile: some View {

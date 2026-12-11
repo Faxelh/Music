@@ -566,4 +566,8 @@ let DE: [String: String] = [
     "Forêt": "Wald",
     "Graphite": "Graphit",
     "Touchez une icône pour la mettre sur l'écran d'accueil. iOS affiche une confirmation.": "Tippe ein Symbol an, um es auf den Home-Bildschirm zu legen. iOS fragt nach.",
+    "Montée en puissance": "Steigerung",
+    "Endormissement": "Einschlafen",
+    "Le tempo monte, titre après titre": "Das Tempo steigt, Titel für Titel",
+    "Le tempo redescend, puis pause au bout d'une heure": "Das Tempo sinkt, Pause nach einer Stunde",
 ]

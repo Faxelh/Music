@@ -291,4 +291,8 @@
     <string name="analyzing">Analizando: %1$d %%</string>
     <string name="normalize_volume">Volumen igualado</string>
     <string name="normalize_hint">Todas las canciones suenan al mismo nivel, usando las medidas del análisis.</string>
+    <string name="journey_up">Subidón</string>
+    <string name="journey_down">Para dormir</string>
+    <string name="journey_up_hint">El tempo sube, tema tras tema</string>
+    <string name="journey_down_hint">El tempo baja, pausa en una hora</string>
 </resources>

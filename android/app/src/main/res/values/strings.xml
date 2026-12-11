@@ -293,4 +293,8 @@
     <string name="analyzing">Analyse : %1$d %%</string>
     <string name="normalize_volume">Volume égalisé</string>
     <string name="normalize_hint">Tous les morceaux sortent au même niveau, à partir des mesures de l\'analyse.</string>
+    <string name="journey_up">Montée en puissance</string>
+    <string name="journey_down">Endormissement</string>
+    <string name="journey_up_hint">Le tempo monte, titre après titre</string>
+    <string name="journey_down_hint">Le tempo redescend, pause dans une heure</string>
 </resources>

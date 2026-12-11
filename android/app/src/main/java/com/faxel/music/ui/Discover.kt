@@ -192,6 +192,13 @@ fun DiscoverScreen(nav: Navigator) {
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        item {
+                            // Parcours : le tempo monte, puis l'autre tuile le fait redescendre.
+                            JourneyTile(songs, ascending = true)
+                        }
+                        item {
+                            JourneyTile(songs, ascending = false)
+                        }
                         items(AudioAnalysis.moods, key = { it.id }) { mood ->
                             val list = AudioAnalysis.songs(mood, songs)
                             Column(
@@ -302,6 +309,35 @@ private val palettes = listOf(
 )
 
 private fun folderColors(name: String) = palettes[(name.hashCode() and 0x7fffffff) % palettes.size]
+
+/** Un parcours : la file est rangée par tempo, qui monte ou qui redescend. */
+@Composable
+private fun JourneyTile(songs: List<Song>, ascending: Boolean) {
+    val colors = if (ascending) listOf("FF7319", "E62633") else listOf("2C3159", "11131F")
+    Column(
+        Modifier.width(150.dp).height(96.dp).clip(RoundedCornerShape(18.dp))
+            .background(Brush.linearGradient(colors.map { colorFromHex(it) }))
+            .clickable {
+                val list = AudioAnalysis.journey(songs, ascending)
+                if (list.isNotEmpty()) {
+                    PlayerConnection.play(list)
+                    if (!ascending) PlayerConnection.setSleepTimer(60)
+                }
+            }
+            .padding(12.dp),
+        verticalArrangement = Arrangement.Bottom,
+    ) {
+        Text(
+            stringResource(if (ascending) R.string.journey_up else R.string.journey_down),
+            color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+        )
+        Text(
+            stringResource(if (ascending) R.string.journey_up_hint else R.string.journey_down_hint),
+            color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
 
 @Composable
 private fun MixTile(mix: SmartMix, modifier: Modifier) {
