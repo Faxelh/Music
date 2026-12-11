@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-11T18:23:12Z",
+  "titre": "Traductions complètes",
+  "items": [
+   {
+    "texte": "Les petites lignes qui restaient en français quand l'app est dans une autre langue sont désormais traduites : messages d'erreur, boutons de la conversion audio, de la compression, du doublage et de la traduction des sous-titres."
+   },
+   {
+    "texte": "Seuls les noms de langues, les noms de dossiers et deux messages techniques restent tels quels."
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T16:33:25Z",
   "titre": "Écrans allégés et taille du titre réglable",
   "items": [

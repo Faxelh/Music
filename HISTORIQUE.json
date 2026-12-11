@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-11T18:23:12Z",
+  "titre": "Traductions : les petites lignes couvertes",
+  "items": [
+   {
+    "texte": "Les 8 textes écrits en dur (nettoyage de la bibliothèque, réduire en bulle) passent en ressources traduites dans les cinq langues ; Settings.appContext et str(id) permettent de les lire hors des écrans Compose.",
+    "plateforme": "android"
+   }
+  ]
+ },
+ {
   "date": "2026-12-11T16:33:25Z",
   "titre": "Interface épurée, titre réglable et mise en page tablette",
   "items": [

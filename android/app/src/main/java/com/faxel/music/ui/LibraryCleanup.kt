@@ -1,6 +1,8 @@
 package com.faxel.music.ui
 
+import com.faxel.music.R
 import android.app.Activity
+import com.faxel.music.data.str
 import android.app.RecoverableSecurityException
 import android.os.Build
 import android.provider.MediaStore
@@ -76,7 +78,7 @@ fun LibraryCleanupDialog(onDismiss: () -> Unit) {
             PlayerConnection.forget(song)
             MusicRepository.forget(song)
         }
-        Toast.makeText(context, "${list.size} copie(s) supprimée(s).", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, str(R.string.lc_deleted, list.size), Toast.LENGTH_SHORT).show()
     }
 
     val request = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
@@ -115,17 +117,17 @@ fun LibraryCleanupDialog(onDismiss: () -> Unit) {
             }
         }
         if (done.isNotEmpty()) forgetAll(done)
-        else Toast.makeText(context, "Impossible de supprimer ces fichiers.", Toast.LENGTH_LONG).show()
+        else Toast.makeText(context, str(R.string.lc_delete_failed), Toast.LENGTH_LONG).show()
     }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nettoyer la bibliothèque") },
+        title = { Text(str(R.string.lc_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("${MusicRepository.songs.size} morceaux · ${MusicRepository.songs.count { !it.hasArtist }} sans artiste", color = Color.Gray, fontSize = 13.sp)
                 if (groups.isEmpty()) {
-                    Text("Aucun doublon trouvé.", color = Color(0xFF34C759), fontWeight = FontWeight.SemiBold)
+                    Text(str(R.string.lc_none), color = Color(0xFF34C759), fontWeight = FontWeight.SemiBold)
                 } else {
                     Text("${groups.size} morceau(x) en double · ${extras.size} copie(s) en trop. Music garde la copie la plus lourde.", fontSize = 13.sp)
                     LazyColumn(Modifier.heightIn(max = 280.dp)) {
@@ -153,8 +155,8 @@ fun LibraryCleanupDialog(onDismiss: () -> Unit) {
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("Supprimer les copies ?") },
-            text = { Text("Les fichiers en double seront supprimés définitivement. Une copie de chaque morceau est conservée.") },
+            title = { Text(str(R.string.lc_confirm)) },
+            text = { Text(str(R.string.lc_confirm_body)) },
             confirmButton = {
                 TextButton(onClick = { confirm = false; delete(extras) }) { Text("Supprimer", color = Color(0xFFFF5252)) }
             },

@@ -314,4 +314,11 @@
     <string name="icon_contour">Контур</string>
     <string name="home_title_size">Размер заголовка</string>
     <string name="home_title_size_reset">Вернуть размер по умолчанию</string>
+    <string name="lc_deleted">Удалено копий: %1$s.</string>
+    <string name="lc_delete_failed">Не удалось удалить эти файлы.</string>
+    <string name="lc_title">Очистить библиотеку</string>
+    <string name="lc_none">Дубликаты не найдены.</string>
+    <string name="lc_confirm">Удалить копии?</string>
+    <string name="lc_confirm_body">Дубликаты будут удалены навсегда. Одна копия каждого трека сохранится.</string>
+    <string name="mini_bubble">Свернуть в пузырь</string>
 </resources>

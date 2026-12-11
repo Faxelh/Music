@@ -1,6 +1,7 @@
 package com.faxel.music.ui
 
 import androidx.activity.compose.BackHandler
+import com.faxel.music.data.str
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
@@ -301,7 +302,7 @@ private fun MiniPlayer(onOpen: () -> Unit) {
                 Icon(Icons.Rounded.SkipNext, null, tint = Color.White, modifier = Modifier.size(28.dp))
             }
             IconButton(onClick = { com.faxel.music.data.Settings.miniCollapsed.value = true }) {
-                Icon(Icons.Rounded.Remove, "Réduire en bulle", tint = Color.Gray, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.Remove, str(R.string.mini_bubble), tint = Color.Gray, modifier = Modifier.size(22.dp))
             }
         }
         LinearProgressIndicator(

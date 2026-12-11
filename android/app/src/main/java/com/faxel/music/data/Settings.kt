@@ -49,6 +49,8 @@ class FloatPref(private val key: String, default: Float) {
 
 /** Personnalisation : profil, couleur, pochette, fond, visualiseur, paroles. */
 object Settings {
+    /** Contexte de l'app : sert à lire les textes traduits hors des écrans Compose. */
+    lateinit var appContext: android.content.Context
     lateinit var prefs: SharedPreferences
 
     val userName = StringPref("userName", "")
@@ -70,6 +72,7 @@ object Settings {
     val accents = listOf("FF2D60", "FF9500", "FFCC00", "34C759", "00C7BE", "0A84FF", "5E5CE6", "BF5AF2", "FF375F", "A2845E")
 
     fun init(context: Context) {
+        appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         listOf(userName, accent, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
         listOf(animations, lyricsAuto, miniCollapsed).forEach { it.load(prefs) }
@@ -77,3 +80,7 @@ object Settings {
         homeTitleSize.load(prefs)
     }
 }
+
+/** Texte traduit, utilisable partout (écrans Compose comme code de fond). */
+fun str(id: Int, vararg args: Any): String =
+    if (args.isEmpty()) Settings.appContext.getString(id) else Settings.appContext.getString(id, *args)

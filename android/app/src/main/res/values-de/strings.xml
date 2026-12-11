@@ -312,4 +312,11 @@
     <string name="icon_contour">Kontur</string>
     <string name="home_title_size">Titelgröße</string>
     <string name="home_title_size_reset">Standardgröße wiederherstellen</string>
+    <string name="lc_deleted">%1$s Kopie(n) gelöscht.</string>
+    <string name="lc_delete_failed">Diese Dateien konnten nicht gelöscht werden.</string>
+    <string name="lc_title">Mediathek aufräumen</string>
+    <string name="lc_none">Keine Duplikate gefunden.</string>
+    <string name="lc_confirm">Kopien löschen?</string>
+    <string name="lc_confirm_body">Doppelte Dateien werden endgültig gelöscht. Von jedem Titel bleibt eine Kopie.</string>
+    <string name="mini_bubble">Als Blase verkleinern</string>
 </resources>

@@ -314,4 +314,11 @@
     <string name="icon_contour">Contour</string>
     <string name="home_title_size">Taille du titre</string>
     <string name="home_title_size_reset">Rétablir la taille par défaut</string>
+    <string name="lc_deleted">%1$s copie(s) supprimée(s).</string>
+    <string name="lc_delete_failed">Impossible de supprimer ces fichiers.</string>
+    <string name="lc_title">Nettoyer la bibliothèque</string>
+    <string name="lc_none">Aucun doublon trouvé.</string>
+    <string name="lc_confirm">Supprimer les copies ?</string>
+    <string name="lc_confirm_body">Les fichiers en double seront supprimés définitivement. Une copie de chaque morceau est conservée.</string>
+    <string name="mini_bubble">Réduire en bulle</string>
 </resources>

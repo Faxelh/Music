@@ -312,4 +312,11 @@
     <string name="icon_contour">Outline</string>
     <string name="home_title_size">Title size</string>
     <string name="home_title_size_reset">Reset to the default size</string>
+    <string name="lc_deleted">%1$s copy(ies) deleted.</string>
+    <string name="lc_delete_failed">These files could not be deleted.</string>
+    <string name="lc_title">Clean up the library</string>
+    <string name="lc_none">No duplicates found.</string>
+    <string name="lc_confirm">Delete the copies?</string>
+    <string name="lc_confirm_body">Duplicate files will be deleted for good. One copy of each track is kept.</string>
+    <string name="mini_bubble">Shrink to a bubble</string>
 </resources>

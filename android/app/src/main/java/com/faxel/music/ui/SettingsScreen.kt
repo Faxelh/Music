@@ -1,6 +1,7 @@
 package com.faxel.music.ui
 
 import android.net.Uri
+import com.faxel.music.data.str
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
@@ -186,7 +187,7 @@ fun SettingsScreen() {
                 MusicRepository.refresh()
             }
         }
-        item { SettingRow("Nettoyer la bibliothèque", "Doublons") { cleanupOpen = true } }
+        item { SettingRow(str(R.string.lc_title), "Doublons") { cleanupOpen = true } }
         item { Group(stringResource(R.string.upd_section)) }
         item { com.faxel.music.update.ChangelogRow() }
         item { com.faxel.music.update.AppNameRow() }

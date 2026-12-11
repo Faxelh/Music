@@ -312,4 +312,11 @@
     <string name="icon_contour">Contorno</string>
     <string name="home_title_size">Tamaño del título</string>
     <string name="home_title_size_reset">Restablecer el tamaño</string>
+    <string name="lc_deleted">%1$s copia(s) eliminada(s).</string>
+    <string name="lc_delete_failed">No se pueden eliminar estos archivos.</string>
+    <string name="lc_title">Limpiar la biblioteca</string>
+    <string name="lc_none">No se encontraron duplicados.</string>
+    <string name="lc_confirm">¿Eliminar las copias?</string>
+    <string name="lc_confirm_body">Los archivos duplicados se eliminarán definitivamente. Se conserva una copia de cada canción.</string>
+    <string name="mini_bubble">Reducir a burbuja</string>
 </resources>
