@@ -593,4 +593,6 @@ let RU: [String: String] = [
     "Modifier…": "Изменить…",
     "Taille du titre": "Размер заголовка",
     "Rétablir la taille par défaut": "Вернуть размер по умолчанию",
+    "Rubans de lumière": "Световые ленты",
+    "Orbite": "Орбита",
 ]

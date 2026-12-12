@@ -593,4 +593,6 @@ let DE: [String: String] = [
     "Modifier…": "Bearbeiten…",
     "Taille du titre": "Titelgröße",
     "Rétablir la taille par défaut": "Standardgröße wiederherstellen",
+    "Rubans de lumière": "Lichtbänder",
+    "Orbite": "Umlaufbahn",
 ]

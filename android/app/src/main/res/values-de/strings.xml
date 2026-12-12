@@ -320,4 +320,7 @@
     <string name="lc_confirm_body">Doppelte Dateien werden endgültig gelöscht. Von jedem Titel bleibt eine Kopie.</string>
     <string name="mini_bubble">Als Blase verkleinern</string>
     <string name="lang_code">de</string>
+    <string name="vis_rainbow">Regenbogen</string>
+    <string name="vis_aurora">Lichtbänder</string>
+    <string name="vis_line">Leuchtlinie</string>
 </resources>

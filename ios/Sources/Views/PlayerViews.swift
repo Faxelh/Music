@@ -702,6 +702,8 @@ struct NowPlayingView: View {
         case .particles: return "sparkles"
         case .pulse: return "dot.radiowaves.left.and.right"
         case .halo: return "sun.max.fill"
+        case .aurora: return "wind"
+        case .orbit: return "atom"
         case .none: return "nosign"
         }
     }

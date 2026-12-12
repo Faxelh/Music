@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-12T10:05:09Z",
+    "titre": "Nouveaux visualiseurs",
+    "titre_en": "New visualizers",
+    "titre_es": "Nuevos visualizadores",
+    "titre_de": "Neue Visualisierungen",
+    "titre_ru": "Новые визуализаторы",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Deux nouveaux visualiseurs : « Rubans de lumière », des vagues de couleur qui ondulent avec la musique sous la pochette, et « Orbite », des points qui tournent autour de la pochette et s'écartent sur les passages forts.",
+        "en": "Two new visualizers: “Light ribbons”, waves of colour rippling with the music under the cover, and “Orbit”, dots circling the cover that spread out on loud parts.",
+        "es": "Dos nuevos visualizadores: «Cintas de luz», olas de color que ondulan con la música bajo la portada, y «Órbita», puntos que giran alrededor de la portada y se separan en los pasajes fuertes.",
+        "de": "Zwei neue Visualisierungen: „Lichtbänder“, Farbwellen, die unter dem Cover mit der Musik wogen, und „Umlaufbahn“, Punkte, die um das Cover kreisen und bei lauten Stellen auseinandergehen.",
+        "ru": "Два новых визуализатора: «Световые ленты» — цветные волны под обложкой в такт музыке, и «Орбита» — точки, кружащие вокруг обложки и расходящиеся на громких местах."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Trois nouveaux visualiseurs : Arc-en-ciel, Rubans de lumière et Ligne lumineuse.",
+        "en": "Three new visualizers: Rainbow, Light ribbons and Glowing line.",
+        "es": "Tres nuevos visualizadores: Arcoíris, Cintas de luz y Línea luminosa.",
+        "de": "Drei neue Visualisierungen: Regenbogen, Lichtbänder und Leuchtlinie.",
+        "ru": "Три новых визуализатора: Радуга, Световые ленты и Светящаяся линия."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T09:20:39Z",
     "titre": "Pochettes justes et app plus légère",
     "titre_en": "Correct covers and a lighter app",

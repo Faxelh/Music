@@ -320,4 +320,7 @@
     <string name="lc_confirm_body">Los archivos duplicados se eliminarán definitivamente. Se conserva una copia de cada canción.</string>
     <string name="mini_bubble">Reducir a burbuja</string>
     <string name="lang_code">es</string>
+    <string name="vis_rainbow">Arcoíris</string>
+    <string name="vis_aurora">Cintas de luz</string>
+    <string name="vis_line">Línea luminosa</string>
 </resources>

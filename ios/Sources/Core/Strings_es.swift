@@ -593,4 +593,6 @@ let ES: [String: String] = [
     "Modifier…": "Editar…",
     "Taille du titre": "Tamaño del título",
     "Rétablir la taille par défaut": "Restablecer el tamaño",
+    "Rubans de lumière": "Cintas de luz",
+    "Orbite": "Órbita",
 ]

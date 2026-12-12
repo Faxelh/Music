@@ -76,6 +76,9 @@ val visualizerStyles = listOf(
     "mirror" to R.string.vis_mirror,
     "wave" to R.string.vis_wave,
     "dots" to R.string.vis_dots,
+    "rainbow" to R.string.vis_rainbow,
+    "aurora" to R.string.vis_aurora,
+    "line" to R.string.vis_line,
     "none" to R.string.vis_none,
 )
 

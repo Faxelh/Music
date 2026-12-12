@@ -52,7 +52,7 @@ final class Appearance: ObservableObject {
     }
 
     enum Visualizer: String, CaseIterable, Identifiable {
-        case bars, mirror, rainbow, dots, wave, line, ring, particles, pulse, halo, none
+        case bars, mirror, rainbow, dots, wave, line, aurora, ring, particles, pulse, halo, orbit, none
         var id: String { rawValue }
 
         var name: String {
@@ -67,13 +67,15 @@ final class Appearance: ObservableObject {
             case .particles: return L("Particules")
             case .pulse: return L("Ondes de choc")
             case .halo: return L("Halo")
+            case .aurora: return L("Rubans de lumière")
+            case .orbit: return L("Orbite")
             case .none: return L("Aucun")
             }
         }
 
         /// Dessiné autour de la pochette (sinon en dessous).
         var surroundsCover: Bool {
-            self == .ring || self == .particles || self == .pulse || self == .halo
+            self == .ring || self == .particles || self == .pulse || self == .halo || self == .orbit
         }
     }
 

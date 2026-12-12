@@ -598,6 +598,7 @@ struct BelowVisualizer: View {
         case .dots: DotsVisualizer(color: color)
         case .wave: WaveVisualizer(color: color)
         case .line: LineVisualizer(color: color)
+        case .aurora: AuroraVisualizer(color: color)
         default: EmptyView()
         }
     }
@@ -622,6 +623,9 @@ struct SurroundVisualizer: View {
                 .frame(width: size + 160, height: size + 160)
         case .halo:
             HaloVisualizer(size: size, color: color)
+        case .orbit:
+            OrbitVisualizer(radius: size / 2, color: color)
+                .frame(width: size + 150, height: size + 150)
         default:
             EmptyView()
         }
@@ -802,5 +806,86 @@ struct HaloVisualizer: View {
             .scaleEffect(0.9 + CGFloat(meter.bass) * 0.45)
             .blur(radius: 20)
             .animation(.easeOut(duration: 0.12), value: meter.bass)
+    }
+}
+
+
+/// Aurore : rubans de lumière qui ondulent, plus amples sur les basses, colorés du rouge
+/// au violet autour de la couleur d'accent. Ils bougent même entre deux battements.
+struct AuroraVisualizer: View {
+    @ObservedObject private var meter = AudioEngine.shared.meter
+    let color: Color
+
+    var body: some View {
+        TimelineView(.animation) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { canvas, size in
+                let values = meter.spectrum
+                let energy = values.isEmpty ? 0 : CGFloat(values.reduce(0, +) / Float(values.count))
+                let bass = CGFloat(meter.bass)
+                let colors: [Color] = [color, .purple, .cyan, color.opacity(0.7)]
+                for ribbon in 0..<4 {
+                    var path = Path()
+                    let phase = t * (0.6 + Double(ribbon) * 0.25) + Double(ribbon) * 1.7
+                    let amplitude = size.height * (0.12 + energy * 0.35 + (ribbon == 0 ? bass * 0.25 : 0))
+                    let baseline = size.height * (0.35 + CGFloat(ribbon) * 0.12)
+                    path.move(to: CGPoint(x: 0, y: size.height))
+                    var x: CGFloat = 0
+                    while x <= size.width {
+                        let progress = Double(x / max(size.width, 1))
+                        let band = values.isEmpty ? 0 : CGFloat(values[min(values.count - 1, Int(progress * Double(values.count)))])
+                        let y = baseline
+                            - CGFloat(sin(progress * .pi * 2.2 + phase)) * amplitude
+                            - band * size.height * 0.18
+                        path.addLine(to: CGPoint(x: x, y: y))
+                        x += 4
+                    }
+                    path.addLine(to: CGPoint(x: size.width, y: size.height))
+                    path.closeSubpath()
+                    canvas.fill(path, with: .linearGradient(
+                        Gradient(colors: [colors[ribbon].opacity(0.55), colors[ribbon].opacity(0)]),
+                        startPoint: CGPoint(x: 0, y: baseline - amplitude), endPoint: CGPoint(x: 0, y: size.height)))
+                }
+            }
+            .blur(radius: 6)
+            .blendMode(.screen)
+        }
+    }
+}
+
+/// Orbite : des points tournent autour de la pochette ; chaque bande de fréquences a son
+/// anneau, qui s'écarte et s'éclaire quand elle joue fort.
+struct OrbitVisualizer: View {
+    @ObservedObject private var meter = AudioEngine.shared.meter
+    let radius: CGFloat
+    let color: Color
+
+    var body: some View {
+        TimelineView(.animation) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { canvas, size in
+                let values = meter.spectrum
+                guard !values.isEmpty else { return }
+                let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                let rings = min(6, values.count)
+                let step = max(1, values.count / rings)
+                for ring in 0..<rings {
+                    let slice = values[(ring * step)..<min(values.count, ring * step + step)]
+                    let level = CGFloat(slice.reduce(0, +) / Float(max(1, slice.count)))
+                    let orbit = radius + 14 + CGFloat(ring) * 11 + level * 22
+                    let dots = 3 + ring
+                    let speed = (ring % 2 == 0 ? 1.0 : -1.0) * (0.25 + Double(ring) * 0.08)
+                    for dot in 0..<dots {
+                        let angle = t * speed + Double(dot) / Double(dots) * .pi * 2
+                        let point = CGPoint(x: center.x + CGFloat(cos(angle)) * orbit,
+                                            y: center.y + CGFloat(sin(angle)) * orbit)
+                        let r = 2 + level * 5
+                        canvas.fill(Path(ellipseIn: CGRect(x: point.x - r, y: point.y - r, width: r * 2, height: r * 2)),
+                                    with: .color(color.opacity(0.35 + Double(level) * 0.65)))
+                    }
+                }
+            }
+        }
+        .allowsHitTesting(false)
     }
 }

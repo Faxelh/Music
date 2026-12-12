@@ -322,4 +322,7 @@
     <string name="lc_confirm_body">Дубликаты будут удалены навсегда. Одна копия каждого трека сохранится.</string>
     <string name="mini_bubble">Свернуть в пузырь</string>
     <string name="lang_code">ru</string>
+    <string name="vis_rainbow">Радуга</string>
+    <string name="vis_aurora">Световые ленты</string>
+    <string name="vis_line">Светящаяся линия</string>
 </resources>

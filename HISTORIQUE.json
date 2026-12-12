@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T10:05:09Z",
+    "titre": "Visualiseurs aurora/orbit (iOS), rainbow/aurora/line (Android)",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "iOS : AuroraVisualizer (TimelineView + Canvas, 4 rubans, blur + screen) sous la pochette, OrbitVisualizer autour (6 anneaux de points). Android : styles rainbow, aurora, line dans VisualizerView, chaînes vis_* dans les cinq langues."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T09:20:39Z",
     "titre": "Pochettes : LocalImage identifiée par URL, cache borné et réduit",
     "items": [

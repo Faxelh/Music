@@ -320,4 +320,7 @@
     <string name="lc_confirm_body">Duplicate files will be deleted for good. One copy of each track is kept.</string>
     <string name="mini_bubble">Shrink to a bubble</string>
     <string name="lang_code">en</string>
+    <string name="vis_rainbow">Rainbow</string>
+    <string name="vis_aurora">Light ribbons</string>
+    <string name="vis_line">Glowing line</string>
 </resources>

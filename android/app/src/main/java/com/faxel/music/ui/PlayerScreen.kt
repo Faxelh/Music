@@ -517,6 +517,48 @@ fun VisualizerView(modifier: Modifier) {
                 }
                 drawPath(path, color, style = Stroke(4f))
             }
+            "rainbow" -> levels.forEachIndexed { i, v ->
+                val h = size.height * (0.06f + v * 0.94f)
+                val hue = 360f * i / count
+                drawRoundRect(
+                    Color.hsv(hue, 0.75f, 1f), Offset(i * w + w * 0.18f, size.height - h), Size(w * 0.64f, h), CornerRadius(w / 3),
+                )
+            }
+            // Rubans de lumière : trois vagues remplies qui ondulent avec le temps et la musique.
+            "aurora" -> {
+                val t = System.nanoTime() / 1_000_000_000.0
+                val energy = if (levels.isEmpty()) 0f else levels.sum() / levels.size
+                val tints = listOf(color, Color(0xFFB36BFF), Color(0xFF4FD1FF))
+                for (r in 0 until 3) {
+                    val path = Path()
+                    val baseline = size.height * (0.45f + r * 0.15f)
+                    val amplitude = size.height * (0.15f + energy * 0.4f)
+                    path.moveTo(0f, size.height)
+                    var x = 0f
+                    while (x <= size.width) {
+                        val p = x / size.width
+                        val band = levels[(p * (levels.size - 1)).toInt().coerceIn(0, levels.size - 1)]
+                        val y = baseline - kotlin.math.sin(p * Math.PI * 2.2 + t * (0.6 + r * 0.3) + r * 1.7).toFloat() * amplitude -
+                            band * size.height * 0.2f
+                        path.lineTo(x, y)
+                        x += 6f
+                    }
+                    path.lineTo(size.width, size.height)
+                    path.close()
+                    drawPath(path, Brush.verticalGradient(listOf(tints[r].copy(alpha = 0.55f), Color.Transparent), baseline - amplitude, size.height))
+                }
+            }
+            // Ligne lumineuse : un trait doux avec un halo.
+            "line" -> {
+                val path = Path()
+                levels.forEachIndexed { i, v ->
+                    val x = i * w + w / 2
+                    val y = size.height * (0.95f - v * 0.85f)
+                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, color.copy(alpha = 0.25f), style = Stroke(14f))
+                drawPath(path, color, style = Stroke(4f))
+            }
             "dots" -> levels.forEachIndexed { i, v ->
                 val dots = 5
                 for (d in 0 until dots) {

@@ -322,4 +322,7 @@
     <string name="lc_confirm_body">Les fichiers en double seront supprimés définitivement. Une copie de chaque morceau est conservée.</string>
     <string name="mini_bubble">Réduire en bulle</string>
     <string name="lang_code">fr</string>
+    <string name="vis_rainbow">Arc-en-ciel</string>
+    <string name="vis_aurora">Rubans de lumière</string>
+    <string name="vis_line">Ligne lumineuse</string>
 </resources>
