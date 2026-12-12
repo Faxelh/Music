@@ -283,7 +283,7 @@ fun UpdateSettingsRow() {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(4.dp))
         } else if (Updater.available != null) {
-            Text(Updater.available!!.version, color = MaterialTheme.colorScheme.primary, fontSize = 14.sp)
+            Text(Updater.available?.version.orEmpty(), color = MaterialTheme.colorScheme.primary, fontSize = 14.sp)
         }
     }
     found?.let { v -> UpdateDialog(v) { found = null } }

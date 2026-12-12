@@ -8,6 +8,22 @@
     "titre_ru": "Новое 12 декабря",
     "items": [
       {
+        "plateforme": "tous",
+        "texte": "Police : 19 choix sur iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) et 14 sur Android, appliqués à tous les textes de l'application.",
+        "en": "Font: 19 choices on iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) and 14 on Android, applied to every text in the app.",
+        "es": "Fuente: 19 opciones en iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) y 14 en Android, aplicadas a todos los textos de la app.",
+        "de": "Schriftart: 19 Optionen auf dem iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) und 14 auf Android, für alle Texte der App.",
+        "ru": "Шрифт: 19 вариантов на iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) и 14 на Android, для всех текстов приложения."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Stabilité : plusieurs cas rares qui pouvaient fermer l'application sont corrigés.",
+        "en": "Stability: several rare cases that could close the app are fixed.",
+        "es": "Estabilidad: se corrigieron varios casos poco frecuentes que podían cerrar la app.",
+        "de": "Stabilität: mehrere seltene Fälle, die die App schließen konnten, sind behoben.",
+        "ru": "Стабильность: исправлено несколько редких случаев, из-за которых приложение могло закрываться."
+      },
+      {
         "texte": "L'historique des nouveautés était incomplet : beaucoup de lignes n'apparaissaient pas, surtout sur iPhone. Il montre maintenant tout, regroupé par jour, et la prochaine version annonce ses vraies nouveautés au lieu des notes techniques.",
         "en": "The “What's new” history was incomplete: many lines did not show, especially on iPhone. It now shows everything, grouped by day, and the next version announces its real changes instead of technical notes.",
         "es": "El historial de novedades estaba incompleto: muchas líneas no aparecían, sobre todo en iPhone. Ahora lo muestra todo, agrupado por día, y la próxima versión anuncia sus verdaderas novedades en lugar de notas técnicas.",

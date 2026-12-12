@@ -136,17 +136,17 @@ object MusicRepository {
 
     private fun loadUserData() {
         val p = prefs
-        favorites = p.getString("favorites", "")!!.split(',').mapNotNull { it.toLongOrNull() }.toSet()
-        recent = p.getString("recent", "")!!.split(',').mapNotNull { it.toLongOrNull() }
+        favorites = p.getString("favorites", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.toSet()
+        recent = p.getString("recent", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }
         val counts = HashMap<Long, Int>()
         runCatching {
-            val obj = JSONObject(p.getString("counts", "{}")!!)
+            val obj = JSONObject(p.getString("counts", "{}") ?: "{}")
             obj.keys().forEach { key -> key.toLongOrNull()?.let { counts[it] = obj.getInt(key) } }
         }
         playCounts = counts
         val days = HashMap<String, Long>()
         runCatching {
-            val obj = JSONObject(p.getString("listen", "{}")!!)
+            val obj = JSONObject(p.getString("listen", "{}") ?: "{}")
             obj.keys().forEach { key -> days[key] = obj.getLong(key) }
         }
         listenDays = days

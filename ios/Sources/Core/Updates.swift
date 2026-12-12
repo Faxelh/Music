@@ -193,9 +193,9 @@ struct UpdatesView: View {
                 }
                 if let v = updater.available {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(L("{app} {new} est disponible", ["app": AppName.current, "new": v.version])).font(.headline)
+                        Text(L("{app} {new} est disponible", ["app": AppName.current, "new": v.version])).font(.ui(.headline))
                         ForEach(updater.news.flatMap { $0.lines }, id: \.self) { line in
-                            Text("• " + line).font(.caption).foregroundColor(.secondary)
+                            Text("• " + line).font(.ui(.caption)).foregroundColor(.secondary)
                         }
                     }
                     Button { updater.openInSideStore() } label: {

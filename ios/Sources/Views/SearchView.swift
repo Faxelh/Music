@@ -71,7 +71,7 @@ struct SearchView: View {
                 }
                 .listRowSeparator(.hidden)
             } header: {
-                Text(L("Genres")).font(.system(size: 21, weight: .bold)).foregroundColor(.primary).textCase(nil)
+                Text(L("Genres")).font(.ui(size: 21, weight: .bold)).foregroundColor(.primary).textCase(nil)
             }
         }
     }
@@ -97,7 +97,7 @@ struct SearchView: View {
                         HStack(spacing: 12) {
                             Artwork(url: artist.artwork.flatMap { library.artworkURL($0) }, seed: artist.id,
                                     icon: "music.mic", size: 46, radius: 23)
-                            Text(artist.name).font(.system(size: 16, weight: .medium))
+                            Text(artist.name).font(.ui(size: 16, weight: .medium))
                         }
                     }
                 }
@@ -111,8 +111,8 @@ struct SearchView: View {
                             Artwork(url: album.artwork.flatMap { library.artworkURL($0) }, seed: album.id,
                                     icon: "square.stack.fill", size: 46, radius: 6)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(album.name).font(.system(size: 16, weight: .medium))
-                                Text(album.subtitle).font(.system(size: 13)).foregroundColor(.secondary)
+                                Text(album.name).font(.ui(size: 16, weight: .medium))
+                                Text(album.subtitle).font(.ui(size: 13)).foregroundColor(.secondary)
                             }
                         }
                     }
@@ -125,7 +125,7 @@ struct SearchView: View {
                     NavigationLink(value: LibraryRoute.playlist(playlist.id)) {
                         HStack(spacing: 12) {
                             PlaylistArtwork(playlist: playlist, size: 46, radius: 6)
-                            Text(playlist.name).font(.system(size: 16, weight: .medium))
+                            Text(playlist.name).font(.ui(size: 16, weight: .medium))
                         }
                     }
                 }
@@ -143,6 +143,6 @@ struct SearchView: View {
     }
 
     private func header(_ title: String) -> some View {
-        Text(title).font(.system(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
+        Text(title).font(.ui(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
     }
 }

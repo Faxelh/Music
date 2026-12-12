@@ -13,7 +13,7 @@ struct PlaybackTuningView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Label(L("Vitesse"), systemImage: "speedometer")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.ui(size: 16, weight: .semibold))
                         Spacer()
                         Text(Fmt.rate(Float(speed)))
                             .font(.system(size: 20, weight: .heavy, design: .rounded).monospacedDigit())
@@ -31,7 +31,7 @@ struct PlaybackTuningView: View {
                                 player.setRate(Float(value))
                             } label: {
                                 Text(Fmt.rate(Float(value)))
-                                    .font(.system(size: 14, weight: .bold))
+                                    .font(.ui(size: 14, weight: .bold))
                                     .foregroundColor(abs(speed - value) < 0.01 ? .white : .primary)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 34)
@@ -45,7 +45,7 @@ struct PlaybackTuningView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Label(L("Tonalité"), systemImage: "tuningfork")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.ui(size: 16, weight: .semibold))
                         Spacer()
                         Button {
                             setPitch(pitch - 1)
@@ -74,7 +74,7 @@ struct PlaybackTuningView: View {
                             if Float(value.rounded()) != player.semitones { setPitch(value) }
                         }
                     Text(L("Monte ou baisse la voix et les instruments (en demi-tons) sans changer la vitesse. Idéal pour chanter dans votre tonalité."))
-                        .font(.system(size: 12))
+                        .font(.ui(size: 12))
                         .foregroundColor(.secondary)
                 }
 
@@ -139,7 +139,7 @@ struct TrackInfoView: View {
                         SongArtwork(song: song, size: 72, radius: 10)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(song.title)
-                                .font(.system(size: 18, weight: .bold))
+                                .font(.ui(size: 18, weight: .bold))
                                 .lineLimit(2)
                             Text(song.displayArtist)
                                 .foregroundColor(.secondary)

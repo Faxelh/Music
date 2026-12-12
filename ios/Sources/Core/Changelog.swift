@@ -116,19 +116,19 @@ struct ChangeList: View {
                 ForEach(entry.lines, id: \.self) { line in
                     HStack(alignment: .top, spacing: 10) {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 14))
+                            .font(.ui(size: 14))
                             .foregroundColor(.accentColor)
                             .padding(.top, 2)
-                        Text(line).font(.system(size: 15))
+                        Text(line).font(.ui(size: 15))
                     }
                     .padding(.vertical, 2)
                 }
             } header: {
                 VStack(alignment: .leading, spacing: 2) {
                     if let title = entry.title {
-                        Text(title).font(.system(size: 17, weight: .bold)).foregroundColor(.primary).textCase(nil)
+                        Text(title).font(.ui(size: 17, weight: .bold)).foregroundColor(.primary).textCase(nil)
                     }
-                    Text(entry.dayText).font(.system(size: 12)).textCase(nil)
+                    Text(entry.dayText).font(.ui(size: 12)).textCase(nil)
                 }
             }
         }
@@ -152,7 +152,7 @@ struct ChangelogView: View {
             if !upcoming.isEmpty {
                 Section {
                     Text(L("Pas encore installé : disponible dans la prochaine mise à jour."))
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.orange)
                 }
                 ChangeList(entries: upcoming)

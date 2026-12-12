@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-12T21:45:00Z",
+    "titre": "Polices et stabilité",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "AppFont : 19 polices (4 familles Apple + 15 polices iOS). Font.ui(size:weight:) et Font.ui(style) remplacent .font(.system(size:…)) et .font(.footnote…) partout (sauf designs imposés). Titres de navigation via UINavigationBar.appearance ; .id(appFont) reconstruit l'écran."
+      },
+      {
+        "plateforme": "android",
+        "texte": "appTypography : 14 polices système (light, thin, medium, black, condensed light/medium, smallcaps, casual, serif-monospace). Suppression de tous les !! et garde-fous (série vide, ligne Vosk vide)."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T21:03:12Z",
     "titre": "Historique : filtre de plateforme et source distante corrigés",
     "items": [

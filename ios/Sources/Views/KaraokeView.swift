@@ -49,16 +49,16 @@ struct KaraokeView: View {
                 dismiss()
             } label: {
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.ui(size: 18, weight: .semibold))
                     .frame(width: 44, height: 44)
             }
             Spacer()
             VStack(spacing: 2) {
                 Text(L("Karaoké"))
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.ui(size: 13, weight: .bold))
                     .foregroundColor(.white.opacity(0.7))
                 Text(player.current?.title ?? "")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.ui(size: 16, weight: .semibold))
                     .lineLimit(1)
             }
             Spacer()
@@ -73,12 +73,12 @@ struct KaraokeView: View {
             if lines.isEmpty {
                 VStack(spacing: 12) {
                     Image(systemName: "quote.bubble")
-                        .font(.system(size: 44))
+                        .font(.ui(size: 44))
                         .foregroundColor(.white.opacity(0.5))
                     Text(L("Pas de paroles pour ce morceau."))
                         .foregroundColor(.white.opacity(0.75))
                     Text(L("Ajoutez-les depuis l'écran Paroles, puis revenez ici."))
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.white.opacity(0.5))
                         .multilineTextAlignment(.center)
                 }
@@ -92,7 +92,7 @@ struct KaraokeView: View {
                             ForEach(Array(lines.enumerated()), id: \.element.id) { offset, line in
                                 let active = synced && offset == currentLine
                                 Text(line.text.isEmpty ? " " : line.text)
-                                    .font(.system(size: active ? 30 : 22, weight: active ? .heavy : .semibold))
+                                    .font(.ui(size: active ? 30 : 22, weight: active ? .heavy : .semibold))
                                     .foregroundColor(active ? .white : .white.opacity(0.42))
                                     .multilineTextAlignment(.center)
                                     .frame(maxWidth: .infinity)
@@ -121,16 +121,16 @@ struct KaraokeView: View {
         VStack(spacing: 14) {
             if !synced && !lines.isEmpty {
                 Text(L("Paroles non synchronisées : elles ne défilent pas toutes seules."))
-                    .font(.system(size: 12))
+                    .font(.ui(size: 12))
                     .foregroundColor(.white.opacity(0.6))
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Label(L("Voix d'origine"), systemImage: "waveform")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.ui(size: 14, weight: .semibold))
                     Spacer()
                     Text(depth > 0.85 ? L("Très atténuée") : (depth > 0.4 ? L("Atténuée") : L("Presque normale")))
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.white.opacity(0.7))
                 }
                 Slider(value: $depth, in: 0...1)
@@ -139,7 +139,7 @@ struct KaraokeView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Label(L("Ma tonalité"), systemImage: "tuningfork")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.ui(size: 14, weight: .semibold))
                     Spacer()
                     Text(pitch == 0 ? L("Normale") : String(format: "%+.0f", pitch))
                         .font(.system(size: 13, weight: .semibold).monospacedDigit())
@@ -150,19 +150,19 @@ struct KaraokeView: View {
             }
             HStack(spacing: 34) {
                 Button { player.previous() } label: {
-                    Image(systemName: "backward.fill").font(.system(size: 24))
+                    Image(systemName: "backward.fill").font(.ui(size: 24))
                 }
                 Button { player.toggle() } label: {
                     Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                        .font(.system(size: 58))
+                        .font(.ui(size: 58))
                 }
                 Button { player.next() } label: {
-                    Image(systemName: "forward.fill").font(.system(size: 24))
+                    Image(systemName: "forward.fill").font(.ui(size: 24))
                 }
             }
             .foregroundColor(.white)
             Text(L("Le karaoké baisse les fréquences de la voix. Selon l'enregistrement, il peut en rester un peu."))
-                .font(.system(size: 11))
+                .font(.ui(size: 11))
                 .foregroundColor(.white.opacity(0.45))
                 .multilineTextAlignment(.center)
         }

@@ -49,13 +49,23 @@ fun MusicTheme(content: @Composable () -> Unit) {
 /** Police choisie dans les Réglages, appliquée à tous les textes de l'app. */
 fun appTypography(name: String): androidx.compose.material3.Typography {
     val base = androidx.compose.material3.Typography()
+    fun sys(name: String) = androidx.compose.ui.text.font.FontFamily(
+        android.graphics.Typeface.create(name, android.graphics.Typeface.NORMAL),
+    )
     val family = when (name) {
         "serif" -> androidx.compose.ui.text.font.FontFamily.Serif
         "mono" -> androidx.compose.ui.text.font.FontFamily.Monospace
         "cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
-        "condensed" -> androidx.compose.ui.text.font.FontFamily(
-            android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.NORMAL),
-        )
+        "condensed" -> sys("sans-serif-condensed")
+        "condensed_light" -> sys("sans-serif-condensed-light")
+        "condensed_medium" -> sys("sans-serif-condensed-medium")
+        "light" -> sys("sans-serif-light")
+        "thin" -> sys("sans-serif-thin")
+        "medium" -> sys("sans-serif-medium")
+        "black" -> sys("sans-serif-black")
+        "smallcaps" -> sys("sans-serif-smallcaps")
+        "casual" -> sys("casual")
+        "serif_mono" -> sys("serif-monospace")
         else -> return base
     }
     return base.copy(

@@ -77,6 +77,15 @@ val fontStyles = listOf(
     "serif" to R.string.font_serif,
     "mono" to R.string.font_mono,
     "cursive" to R.string.font_cursive,
+    "light" to R.string.font_light,
+    "thin" to R.string.font_thin,
+    "medium" to R.string.font_medium,
+    "black" to R.string.font_black,
+    "condensed_light" to R.string.font_condensed_light,
+    "condensed_medium" to R.string.font_condensed_medium,
+    "smallcaps" to R.string.font_smallcaps,
+    "casual" to R.string.font_casual,
+    "serif_mono" to R.string.font_serif_mono,
 )
 
 val visualizerStyles = listOf(

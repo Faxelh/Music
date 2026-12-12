@@ -20,7 +20,7 @@ struct CarModeView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 22, weight: .bold))
+                            .font(.ui(size: 22, weight: .bold))
                             .foregroundColor(.white)
                             .frame(width: 60, height: 60)
                             .background(Circle().fill(Color.white.opacity(0.12)))
@@ -30,7 +30,7 @@ struct CarModeView: View {
                         announce.toggle()
                     } label: {
                         Image(systemName: announce ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                            .font(.system(size: 22, weight: .bold))
+                            .font(.ui(size: 22, weight: .bold))
                             .foregroundColor(announce ? .green : .white)
                             .frame(width: 60, height: 60)
                             .background(Circle().fill(Color.white.opacity(0.12)))
@@ -40,13 +40,13 @@ struct CarModeView: View {
                 if let song = player.current {
                     SongArtwork(song: song, size: 150, radius: 20)
                     Text(song.title)
-                        .font(.system(size: 34, weight: .heavy))
+                        .font(.ui(size: 34, weight: .heavy))
                         .foregroundColor(.white)
                         .multilineTextAlignment(.center)
                         .lineLimit(3)
                         .minimumScaleFactor(0.6)
                     Text(song.displayArtist)
-                        .font(.system(size: 22, weight: .semibold))
+                        .font(.ui(size: 22, weight: .semibold))
                         .foregroundColor(.white.opacity(0.65))
                         .lineLimit(1)
                 }
@@ -57,7 +57,7 @@ struct CarModeView: View {
                     bigButton("forward.fill", size: 34) { change(forward: true) }
                 }
                 Text(L("Glissez pour changer de morceau, touchez pour mettre en pause."))
-                    .font(.system(size: 14))
+                    .font(.ui(size: 14))
                     .foregroundColor(.white.opacity(0.45))
                     .multilineTextAlignment(.center)
             }
@@ -86,7 +86,7 @@ struct CarModeView: View {
     private func bigButton(_ icon: String, size: CGFloat, main: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: size, weight: .bold))
+                .font(.ui(size: size, weight: .bold))
                 .foregroundColor(main ? .black : .white)
                 .frame(width: main ? 120 : 96, height: main ? 120 : 96)
                 .background(Circle().fill(main ? Color.white : Color.white.opacity(0.14)))

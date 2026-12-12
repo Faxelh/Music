@@ -51,10 +51,10 @@ struct DuelView: View {
                 } else {
                     VStack(spacing: 18) {
                         Text(L("Lequel préférez-vous ?"))
-                            .font(.system(size: 24, weight: .bold))
+                            .font(.ui(size: 24, weight: .bold))
                             .padding(.top, 6)
                         Text(L("Touchez le morceau que vous préférez. Votre classement se construit à chaque duel."))
-                            .font(.system(size: 13))
+                            .font(.ui(size: 13))
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
@@ -68,7 +68,7 @@ struct DuelView: View {
                             }
                             .buttonStyle(.bordered)
                             Text(L("{count} duel(s)", ["count": "\(store.total)"]))
-                                .font(.system(size: 13, weight: .semibold))
+                                .font(.ui(size: 13, weight: .semibold))
                                 .foregroundColor(.secondary)
                         }
                         Spacer(minLength: 0)
@@ -109,10 +109,10 @@ struct DuelView: View {
             SongArtwork(song: song, size: 84, radius: 14)
             VStack(alignment: .leading, spacing: 4) {
                 Text(song.title)
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.ui(size: 17, weight: .semibold))
                     .lineLimit(2)
                 Text(song.displayArtist)
-                    .font(.system(size: 14))
+                    .font(.ui(size: 14))
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }
@@ -121,7 +121,7 @@ struct DuelView: View {
                 if snippet.playingID == song.id { snippet.stop() } else { snippet.play(song, seconds: 10) }
             } label: {
                 Image(systemName: snippet.playingID == song.id ? "stop.circle.fill" : "play.circle.fill")
-                    .font(.system(size: 34))
+                    .font(.ui(size: 34))
             }
             .buttonStyle(.plain)
             .foregroundColor(.accentColor)
@@ -195,13 +195,13 @@ struct DuelRankingView: View {
                         ForEach(Array(ranked.prefix(30).enumerated()), id: \.element.id) { offset, song in
                             HStack(spacing: 12) {
                                 Text("\(offset + 1)")
-                                    .font(.system(size: 16, weight: .bold))
+                                    .font(.ui(size: 16, weight: .bold))
                                     .foregroundColor(offset < 3 ? .accentColor : .secondary)
                                     .frame(width: 26)
                                 SongArtwork(song: song, size: 44, radius: 8)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(song.title).font(.system(size: 15, weight: .medium)).lineLimit(1)
-                                    Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                                    Text(song.title).font(.ui(size: 15, weight: .medium)).lineLimit(1)
+                                    Text(song.displayArtist).font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
                                 Text("\(Int(store.rating(song.id).rounded()))")
@@ -292,14 +292,14 @@ struct BlindTestView: View {
     private var intro: some View {
         VStack(spacing: 18) {
             Image(systemName: "ear.fill")
-                .font(.system(size: 54))
+                .font(.ui(size: 54))
                 .foregroundColor(.accentColor)
                 .padding(.top, 30)
             Text(L("Blind test sur votre bibliothèque"))
-                .font(.system(size: 24, weight: .bold))
+                .font(.ui(size: 24, weight: .bold))
                 .multilineTextAlignment(.center)
             Text(L("Dix extraits au hasard dans vos morceaux. Retrouvez le bon titre parmi quatre."))
-                .font(.system(size: 14))
+                .font(.ui(size: 14))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
@@ -312,14 +312,14 @@ struct BlindTestView: View {
             .padding(.horizontal)
             if pool.count < 4 {
                 Text(L("Il faut au moins quatre morceaux pour jouer."))
-                    .font(.system(size: 13))
+                    .font(.ui(size: 13))
                     .foregroundColor(.orange)
             }
             Button {
                 start()
             } label: {
                 Label(L("Commencer"), systemImage: "play.fill")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.ui(size: 17, weight: .semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
@@ -335,14 +335,14 @@ struct BlindTestView: View {
         return VStack(spacing: 16) {
             HStack {
                 Text(L("Question {n} sur {total}", ["n": "\(index + 1)", "total": "\(questions.count)"]))
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.ui(size: 14, weight: .semibold))
                 Spacer()
                 Label("\(score)", systemImage: "star.fill")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.ui(size: 14, weight: .bold))
                     .foregroundColor(.yellow)
                 if streak > 1 {
                     Label("\(streak)", systemImage: "flame.fill")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.ui(size: 14, weight: .bold))
                         .foregroundColor(.orange)
                 }
             }
@@ -351,16 +351,16 @@ struct BlindTestView: View {
                 if let answer = answer {
                     VStack(spacing: 8) {
                         SongArtwork(song: current.song, size: 130, radius: 18)
-                        Text(current.song.title).font(.system(size: 17, weight: .bold)).lineLimit(2).multilineTextAlignment(.center)
-                        Text(current.song.displayArtist).font(.system(size: 14)).foregroundColor(.secondary)
+                        Text(current.song.title).font(.ui(size: 17, weight: .bold)).lineLimit(2).multilineTextAlignment(.center)
+                        Text(current.song.displayArtist).font(.ui(size: 14)).foregroundColor(.secondary)
                         Text(answer.id == current.song.id ? L("Bonne réponse !") : L("Raté…"))
-                            .font(.system(size: 15, weight: .bold))
+                            .font(.ui(size: 15, weight: .bold))
                             .foregroundColor(answer.id == current.song.id ? .green : .red)
                     }
                 } else {
                     VStack(spacing: 10) {
                         Image(systemName: "waveform")
-                            .font(.system(size: 64))
+                            .font(.ui(size: 64))
                             .foregroundColor(.accentColor)
                             .scaleEffect(pulse ? 1.12 : 0.92)
                             .animation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: pulse)
@@ -380,8 +380,8 @@ struct BlindTestView: View {
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(option.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                            Text(option.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                            Text(option.title).font(.ui(size: 15, weight: .semibold)).lineLimit(1)
+                            Text(option.displayArtist).font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
                         }
                         Spacer()
                         if answer != nil {
@@ -404,7 +404,7 @@ struct BlindTestView: View {
                     advance()
                 } label: {
                     Text(index + 1 >= questions.count ? L("Voir le résultat") : L("Suivant"))
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.ui(size: 16, weight: .semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
@@ -420,34 +420,34 @@ struct BlindTestView: View {
         ScrollView {
             VStack(spacing: 14) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 52))
+                    .font(.ui(size: 52))
                     .foregroundColor(.yellow)
                     .padding(.top, 20)
                 Text(L("{score} sur {total}", ["score": "\(correctCount)", "total": "\(questions.count)"]))
-                    .font(.system(size: 34, weight: .bold))
+                    .font(.ui(size: 34, weight: .bold))
                 Text(verdict)
-                    .font(.system(size: 15))
+                    .font(.ui(size: 15))
                     .foregroundColor(.secondary)
                 HStack(spacing: 24) {
                     VStack {
-                        Text("\(score)").font(.system(size: 22, weight: .bold))
-                        Text(L("points")).font(.system(size: 12)).foregroundColor(.secondary)
+                        Text("\(score)").font(.ui(size: 22, weight: .bold))
+                        Text(L("points")).font(.ui(size: 12)).foregroundColor(.secondary)
                     }
                     VStack {
-                        Text("\(bestStreak)").font(.system(size: 22, weight: .bold))
-                        Text(L("meilleure série")).font(.system(size: 12)).foregroundColor(.secondary)
+                        Text("\(bestStreak)").font(.ui(size: 22, weight: .bold))
+                        Text(L("meilleure série")).font(.ui(size: 12)).foregroundColor(.secondary)
                     }
                 }
                 if !missed.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(L("À réécouter"))
-                            .font(.system(size: 17, weight: .bold))
+                            .font(.ui(size: 17, weight: .bold))
                         ForEach(missed) { song in
                             HStack(spacing: 10) {
                                 SongArtwork(song: song, size: 40, radius: 8)
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(song.title).font(.system(size: 14, weight: .medium)).lineLimit(1)
-                                    Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                                    Text(song.title).font(.ui(size: 14, weight: .medium)).lineLimit(1)
+                                    Text(song.displayArtist).font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
                             }
@@ -460,7 +460,7 @@ struct BlindTestView: View {
                     start()
                 } label: {
                     Label(L("Rejouer"), systemImage: "arrow.clockwise")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.ui(size: 16, weight: .semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
@@ -548,42 +548,42 @@ private struct RecapCard: View {
                 Image(systemName: "music.note.list")
                 Text(L("Mon récap Music")).fontWeight(.bold)
                 Spacer()
-                Text(data.title).font(.system(size: 13, weight: .semibold)).opacity(0.85)
+                Text(data.title).font(.ui(size: 13, weight: .semibold)).opacity(0.85)
             }
-            .font(.system(size: 17))
+            .font(.ui(size: 17))
             VStack(alignment: .leading, spacing: 2) {
                 Text(formatted(data.minutes))
-                    .font(.system(size: 54, weight: .heavy))
-                Text(L("d'écoute")).font(.system(size: 15, weight: .medium)).opacity(0.85)
+                    .font(.ui(size: 54, weight: .heavy))
+                Text(L("d'écoute")).font(.ui(size: 15, weight: .medium)).opacity(0.85)
             }
             HStack(spacing: 28) {
                 VStack(alignment: .leading) {
-                    Text("\(data.plays)").font(.system(size: 24, weight: .bold))
-                    Text(L("écoutes")).font(.system(size: 12)).opacity(0.85)
+                    Text("\(data.plays)").font(.ui(size: 24, weight: .bold))
+                    Text(L("écoutes")).font(.ui(size: 12)).opacity(0.85)
                 }
                 VStack(alignment: .leading) {
-                    Text("\(data.streak)").font(.system(size: 24, weight: .bold))
-                    Text(data.streak > 1 ? L("jours de suite") : L("jour de suite")).font(.system(size: 12)).opacity(0.85)
+                    Text("\(data.streak)").font(.ui(size: 24, weight: .bold))
+                    Text(data.streak > 1 ? L("jours de suite") : L("jour de suite")).font(.ui(size: 12)).opacity(0.85)
                 }
             }
             if let artist = data.topArtist {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Artiste n°1")).font(.system(size: 12)).opacity(0.85)
-                    Text(artist).font(.system(size: 22, weight: .bold)).lineLimit(1)
+                    Text(L("Artiste n°1")).font(.ui(size: 12)).opacity(0.85)
+                    Text(artist).font(.ui(size: 22, weight: .bold)).lineLimit(1)
                 }
             }
             if !data.topSongs.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(L("Mes titres")).font(.system(size: 12)).opacity(0.85)
+                    Text(L("Mes titres")).font(.ui(size: 12)).opacity(0.85)
                     ForEach(Array(data.topSongs.enumerated()), id: \.offset) { offset, song in
                         HStack(spacing: 10) {
                             Text("\(offset + 1)")
-                                .font(.system(size: 14, weight: .heavy))
+                                .font(.ui(size: 14, weight: .heavy))
                                 .frame(width: 26, height: 26)
                                 .background(Circle().fill(Color.white.opacity(0.25)))
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(song.0).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                                Text(song.1).font(.system(size: 12)).opacity(0.8).lineLimit(1)
+                                Text(song.0).font(.ui(size: 15, weight: .semibold)).lineLimit(1)
+                                Text(song.1).font(.ui(size: 12)).opacity(0.8).lineLimit(1)
                             }
                         }
                     }
@@ -645,7 +645,7 @@ struct RecapView: View {
                         ShareLink(item: Image(uiImage: image),
                                   preview: SharePreview(L("Mon récap Music"), image: Image(uiImage: image))) {
                             Label(L("Partager mon récap"), systemImage: "square.and.arrow.up")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.ui(size: 16, weight: .semibold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 4)
                         }

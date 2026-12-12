@@ -11,7 +11,7 @@ struct EqualizerView: View {
                 VStack(alignment: .leading, spacing: 22) {
                     Toggle(isOn: Binding(get: { player.eqEnabled }, set: { player.setEqualizer(enabled: $0) })) {
                         Label(L("Égaliseur"), systemImage: "slider.vertical.3")
-                            .font(.system(size: 17, weight: .semibold))
+                            .font(.ui(size: 17, weight: .semibold))
                     }
                     .padding(.horizontal, 20)
 
@@ -24,7 +24,7 @@ struct EqualizerView: View {
                                     }
                                 } label: {
                                     Text(L(preset.name))
-                                        .font(.system(size: 14, weight: .semibold))
+                                        .font(.ui(size: 14, weight: .semibold))
                                         .foregroundColor(player.eqPreset == preset.id ? .white : .primary)
                                         .padding(.horizontal, 14)
                                         .frame(height: 34)
@@ -48,7 +48,7 @@ struct EqualizerView: View {
                                                range: -12...12)
                                     .frame(height: 210)
                                 Text(frequencyText(AudioEngine.bandFrequencies[band]))
-                                    .font(.system(size: 10, weight: .bold))
+                                    .font(.ui(size: 10, weight: .bold))
                             }
                             .frame(maxWidth: .infinity)
                         }
@@ -67,7 +67,7 @@ struct EqualizerView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Label(L("Vitesse"), systemImage: "speedometer")
-                                .font(.system(size: 17, weight: .semibold))
+                                .font(.ui(size: 17, weight: .semibold))
                             Spacer()
                             Text(Fmt.rate(player.rate))
                                 .font(.system(size: 16, weight: .bold).monospacedDigit())
@@ -77,7 +77,7 @@ struct EqualizerView: View {
                                               set: { player.setRate(Float(($0 * 20).rounded() / 20)) }),
                                in: 0.5...2)
                         Text(L("La voix garde sa hauteur normale quelle que soit la vitesse."))
-                            .font(.system(size: 12))
+                            .font(.ui(size: 12))
                             .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, 20)

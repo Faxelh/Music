@@ -141,7 +141,7 @@ struct SettingsView: View {
                     ZStack(alignment: .bottomTrailing) {
                         ProfileAvatar(size: 76)
                         Image(systemName: "camera.fill")
-                            .font(.system(size: 12, weight: .bold))
+                            .font(.ui(size: 12, weight: .bold))
                             .foregroundColor(.white)
                             .frame(width: 26, height: 26)
                             .background(Circle().fill(Color.accentColor))
@@ -150,10 +150,10 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 6) {
                     TextField(L("Votre prénom"), text: $appearance.userName)
-                        .font(.system(size: 20, weight: .bold))
+                        .font(.ui(size: 20, weight: .bold))
                         .textInputAutocapitalization(.words)
                     Text(library.storageText())
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.secondary)
                 }
             }
@@ -176,7 +176,7 @@ struct SettingsView: View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("Couleur"))
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.ui(size: 15, weight: .medium))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(Appearance.accents, id: \.self) { hex in
@@ -228,7 +228,7 @@ struct SettingsView: View {
             }
             Picker(selection: $appFont) {
                 ForEach(AppFont.allCases) { font in
-                    Text(font.name).font(.system(.body, design: font.design)).tag(font.rawValue)
+                    Text(font.name).font(font.sample()).tag(font.rawValue)
                 }
             } label: {
                 SettingsLabel(title: L("Police"), icon: "textformat", color: .pink)
@@ -305,7 +305,7 @@ struct SettingsView: View {
             }
             .foregroundColor(.primary)
             if let message = backupMessage {
-                Text(message).font(.footnote).foregroundStyle(.secondary)
+                Text(message).font(.ui(.footnote)).foregroundStyle(.secondary)
             }
         } header: {
             Text(L("Sauvegarde"))
@@ -340,11 +340,11 @@ struct SettingsView: View {
                     ProgressView(value: analysis.progress)
                     HStack {
                         Text(L("Analyse en cours… {count} morceau(x) restant(s)", ["count": "\(analysis.remaining)"]))
-                            .font(.system(size: 12))
+                            .font(.ui(size: 12))
                             .foregroundColor(.secondary)
                         Spacer()
                         Button(L("Arrêter")) { analysis.cancel() }
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.ui(size: 12, weight: .semibold))
                     }
                 }
             } else {
@@ -475,7 +475,7 @@ struct BackgroundPicker: View {
                 .padding(.bottom, 20)
             }
             Text(L("Choisissez « Ma photo » pour mettre une de vos photos en fond du lecteur, avec un lent effet de zoom."))
-                .font(.system(size: 13))
+                .font(.ui(size: 13))
                 .foregroundColor(.secondary)
                 .padding(.horizontal, 24)
         }
@@ -503,7 +503,7 @@ struct BackgroundPicker: View {
                         Image(uiImage: image).resizable().scaledToFill()
                     } else {
                         LinearGradient(colors: [.gray, .black], startPoint: .top, endPoint: .bottom)
-                        Image(systemName: "plus.circle.fill").font(.system(size: 30)).foregroundColor(.white)
+                        Image(systemName: "plus.circle.fill").font(.ui(size: 30)).foregroundColor(.white)
                     }
                 case .gradient:
                     RainbowBackdrop(colors: colors, animated: appearance.animations)
@@ -519,7 +519,7 @@ struct BackgroundPicker: View {
                     .stroke(Color.accentColor, lineWidth: appearance.background == style ? 4 : 0)
             )
             Label(style.name, systemImage: style.icon)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.ui(size: 14, weight: .semibold))
         }
     }
 }

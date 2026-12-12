@@ -378,7 +378,7 @@ object PlayerConnection {
         val c = controller ?: return
         if (c.mediaItemCount > 0 || !MusicRepository.loaded) return
         val p = prefs()
-        val songs = p.getString("ids", "")!!.split(',').mapNotNull { it.toLongOrNull() }
+        val songs = p.getString("ids", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }
             .mapNotNull { MusicRepository.song(it) }
         if (songs.isEmpty()) return
         val start = p.getInt("index", 0).coerceIn(songs.indices)

@@ -51,7 +51,7 @@ object AudioFx {
         enabled = p.getBoolean("eqEnabled", false)
         bass = p.getInt("bass", 0)
         preset = p.getInt("preset", -1)
-        levels = p.getString("levels", "")!!.split(',').mapNotNull { it.toIntOrNull() }
+        levels = p.getString("levels", "").orEmpty().split(',').mapNotNull { it.toIntOrNull() }
     }
 
     private fun prefs() = appContext.getSharedPreferences("audiofx", Context.MODE_PRIVATE)

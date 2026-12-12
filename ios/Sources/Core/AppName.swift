@@ -192,7 +192,7 @@ struct AppNameView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
                     Text(clean)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.ui(size: 13, weight: .medium))
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity)
@@ -233,7 +233,7 @@ struct AppNameView: View {
                     step(2, L("Ouvrez Réglages › Profil téléchargé (en haut) › Installer."))
                     step(3, L("L'icône « {name} » apparaît sur l'écran d'accueil. Appuyez longuement sur l'ancienne icône › Retirer de l'écran d'accueil (l'app reste dans la bibliothèque d'apps).", ["name": clean]))
                 }
-                .font(.system(size: 13))
+                .font(.ui(size: 13))
                 .foregroundColor(.secondary)
                 .padding(.vertical, 4)
             } header: {
@@ -260,7 +260,7 @@ struct AppNameView: View {
     private func step(_ number: Int, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text("\(number)")
-                .font(.system(size: 12, weight: .bold))
+                .font(.ui(size: 12, weight: .bold))
                 .foregroundColor(.white)
                 .frame(width: 20, height: 20)
                 .background(Circle().fill(Color.accentColor))

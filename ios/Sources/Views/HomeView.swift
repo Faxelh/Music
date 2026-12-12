@@ -52,7 +52,7 @@ struct HomeView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Lang.locale)).uppercased())
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.ui(size: 12, weight: .bold))
                     .foregroundColor(.secondary)
                 Text(appearance.greeting)
                     .font(.system(size: CGFloat(homeTitleSize), weight: .heavy, design: .rounded))
@@ -64,7 +64,7 @@ struct HomeView: View {
                 searching = true
             } label: {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 18, weight: .bold))
+                    .font(.ui(size: 18, weight: .bold))
                     .foregroundColor(.primary)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(Color(.tertiarySystemFill)))
@@ -105,18 +105,18 @@ struct HomeView: View {
                 .padding(18)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("MIX DU JOUR"))
-                        .font(.system(size: 12, weight: .heavy))
+                        .font(.ui(size: 12, weight: .heavy))
                         .opacity(0.85)
                     Text(L("Lecture aléatoire"))
                         .font(.system(size: 26, weight: .heavy, design: .rounded))
                     Text(L("{count} morceaux rien que pour vous", ["count": "\(library.songs.count)"]))
-                        .font(.system(size: 14, weight: .medium))
+                        .font(.ui(size: 14, weight: .medium))
                         .opacity(0.85)
                     HStack(spacing: 6) {
                         Image(systemName: "play.fill")
                         Text(L("Écouter"))
                     }
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.ui(size: 15, weight: .bold))
                     .foregroundColor(.black)
                     .padding(.horizontal, 16)
                     .frame(height: 38)
@@ -237,16 +237,16 @@ struct HomeView: View {
                 NavigationLink(value: route) {
                     HStack(spacing: 4) {
                         Text(text)
-                            .font(.system(size: 22, weight: .bold))
+                            .font(.ui(size: 22, weight: .bold))
                             .foregroundColor(.primary)
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 15, weight: .bold))
+                            .font(.ui(size: 15, weight: .bold))
                             .foregroundColor(.secondary)
                     }
                 }
                 .buttonStyle(.plain)
             } else {
-                Text(text).font(.system(size: 22, weight: .bold))
+                Text(text).font(.ui(size: 22, weight: .bold))
             }
         }
         .padding(.horizontal, 16)

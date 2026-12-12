@@ -333,4 +333,13 @@
     <string name="font_mono">Máquina de escribir</string>
     <string name="font_cursive">Manuscrita</string>
     <string name="floating_bubble">Burbuja flotante fuera de la app</string>
+    <string name="font_light">Fina</string>
+    <string name="font_thin">Muy fina</string>
+    <string name="font_medium">Media</string>
+    <string name="font_black">Negra</string>
+    <string name="font_condensed_light">Estrecha fina</string>
+    <string name="font_condensed_medium">Estrecha media</string>
+    <string name="font_smallcaps">Versalitas</string>
+    <string name="font_casual">Informal</string>
+    <string name="font_serif_mono">Serif máquina de escribir</string>
 </resources>

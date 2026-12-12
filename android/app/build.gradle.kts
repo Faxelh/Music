@@ -14,7 +14,7 @@ android {
         targetSdk = 34
         // Numéro de version = numéro de la compilation GitHub (minutes depuis 1970) :
         // chaque APK est plus récent que le précédent, l'app sait proposer la mise à jour.
-        versionCode = (System.getenv("APP_BUILD") ?: "1").toInt()
+        versionCode = System.getenv("APP_BUILD")?.toInt() ?: (System.currentTimeMillis() / 60000).toInt()
         versionName = System.getenv("APP_VERSION") ?: "2026.1.0"
     }
 
@@ -29,6 +29,11 @@ android {
     }
 
     buildTypes {
+        // Android Studio (Run) : même clé que les versions publiées, pour installer
+        // par-dessus l'app déjà présente sans la désinstaller ni perdre ses données.
+        debug {
+            signingConfig = signingConfigs.getByName("music")
+        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("music")

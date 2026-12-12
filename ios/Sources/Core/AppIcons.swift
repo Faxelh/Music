@@ -59,7 +59,7 @@ struct AppIconView: View {
             .padding(.top, 18)
 
             Text(L("Touchez une icône pour la mettre sur l'écran d'accueil. iOS affiche une confirmation."))
-                .font(.footnote)
+                .font(.ui(.footnote))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 28)
@@ -94,14 +94,14 @@ struct AppIconView: View {
                     )
                 if picked {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 22))
+                        .font(.ui(size: 22))
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(Color.white, accent)
                         .offset(x: 6, y: 6)
                 }
             }
             Text(L(option.name))
-                .font(.caption)
+                .font(.ui(.caption))
                 .foregroundColor(label)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)

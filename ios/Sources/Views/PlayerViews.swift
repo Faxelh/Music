@@ -49,7 +49,7 @@ struct MiniPlayer: View {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
             } label: {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.ui(size: 11, weight: .bold))
                     .foregroundColor(.white)
                     .frame(width: 26, height: 26)
                     .background(Color.accentColor, in: Circle())
@@ -84,10 +84,10 @@ struct MiniPlayer: View {
                         .matchedGeometryEffect(id: "artwork", in: namespace)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(song.title)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.ui(size: 15, weight: .semibold))
                             .lineLimit(1)
                         Text(song.displayArtist)
-                            .font(.system(size: 12))
+                            .font(.ui(size: 12))
                             .foregroundColor(.secondary)
                             .lineLimit(1)
                     }
@@ -98,7 +98,7 @@ struct MiniPlayer: View {
                         player.toggle()
                     } label: {
                         Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 22))
+                            .font(.ui(size: 22))
                             .foregroundColor(.primary)
                             .frame(width: 40, height: 40)
                             .contentTransition(.interpolate)
@@ -108,7 +108,7 @@ struct MiniPlayer: View {
                         player.next()
                     } label: {
                         Image(systemName: "forward.fill")
-                            .font(.system(size: 19))
+                            .font(.ui(size: 19))
                             .foregroundColor(.primary)
                             .frame(width: 36, height: 40)
                     }
@@ -298,7 +298,7 @@ struct NowPlayingView: View {
             HStack {
                 Button(action: close) {
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.ui(size: 18, weight: .bold))
                         .frame(width: 42, height: 42)
                         .background(Circle().fill(Color.white.opacity(0.14)))
                 }
@@ -306,11 +306,11 @@ struct NowPlayingView: View {
                 Spacer()
                 VStack(spacing: 1) {
                     Text(L("Lecture en cours").uppercased())
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.ui(size: 11, weight: .bold))
                         .opacity(0.7)
                     Text(L("{index} sur {count}", ["index": "\(player.index + 1)", "count": "\(player.queue.count)"])
                          + (song.album.map { " · " + $0 } ?? ""))
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.ui(size: 13, weight: .semibold))
                         .lineLimit(1)
                 }
                 Spacer()
@@ -372,7 +372,7 @@ struct NowPlayingView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.ui(size: 18, weight: .bold))
                         .frame(width: 42, height: 42)
                         .background(Circle().fill(Color.white.opacity(0.14)))
                 }
@@ -397,7 +397,7 @@ struct NowPlayingView: View {
                                                 removal: .opacity))
                         .overlay {
                             Image(systemName: "heart.fill")
-                                .font(.system(size: min(110, cover * 0.4)))
+                                .font(.ui(size: min(110, cover * 0.4)))
                                 .foregroundColor(.white)
                                 .shadow(color: appearance.accent.opacity(0.9), radius: 24)
                                 .scaleEffect(heartBurst ? 1 : 0.2)
@@ -465,10 +465,10 @@ struct NowPlayingView: View {
                 .matchedGeometryEffect(id: "artwork", in: namespace)
             VStack(alignment: .leading, spacing: 2) {
                 Text(song.title)
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.ui(size: 16, weight: .bold))
                     .lineLimit(1)
                 Text(song.displayArtist)
-                    .font(.system(size: 14))
+                    .font(.ui(size: 14))
                     .opacity(0.7)
                     .lineLimit(1)
             }
@@ -486,13 +486,13 @@ struct NowPlayingView: View {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(song.title)
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.ui(size: 22, weight: .bold))
                         .lineLimit(1)
                         .id("title" + song.id)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
                     Text(song.displayArtist)
-                        .font(.system(size: 17))
+                        .font(.ui(size: 17))
                         .opacity(0.7)
                         .lineLimit(1)
                 }
@@ -503,7 +503,7 @@ struct NowPlayingView: View {
                     heartBounce.toggle()
                 } label: {
                     Image(systemName: library.isFavorite(song) ? "heart.fill" : "heart")
-                        .font(.system(size: 26, weight: .semibold))
+                        .font(.ui(size: 26, weight: .semibold))
                         .foregroundColor(library.isFavorite(song) ? appearance.accent : .white)
                         .symbolEffectBounce(trigger: heartBounce)
                 }
@@ -566,7 +566,7 @@ struct NowPlayingView: View {
                 withAnimation { player.toggleShuffle() }
             } label: {
                 Image(systemName: "shuffle")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.ui(size: 20, weight: .semibold))
                     .foregroundColor(player.shuffle ? appearance.accent : Color.white.opacity(0.75))
                     .frame(width: 44, height: 44)
             }
@@ -576,7 +576,7 @@ struct NowPlayingView: View {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { player.previous() }
             } label: {
                 Image(systemName: "backward.fill")
-                    .font(.system(size: 32))
+                    .font(.ui(size: 32))
                     .frame(width: 60, height: 60)
             }
             .buttonStyle(BounceButtonStyle())
@@ -590,7 +590,7 @@ struct NowPlayingView: View {
                         .frame(width: 78, height: 78)
                         .shadow(color: appearance.accent.opacity(player.isPlaying ? 0.6 : 0), radius: 18)
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 34))
+                        .font(.ui(size: 34))
                         .foregroundColor(.black)
                         .offset(x: player.isPlaying ? 0 : 3)
                         .contentTransition(.interpolate)
@@ -603,7 +603,7 @@ struct NowPlayingView: View {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { player.next() }
             } label: {
                 Image(systemName: "forward.fill")
-                    .font(.system(size: 32))
+                    .font(.ui(size: 32))
                     .frame(width: 60, height: 60)
             }
             .buttonStyle(BounceButtonStyle())
@@ -612,7 +612,7 @@ struct NowPlayingView: View {
                 player.cycleRepeat()
             } label: {
                 Image(systemName: player.repeatMode == .one ? "repeat.1" : "repeat")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.ui(size: 20, weight: .semibold))
                     .foregroundColor(player.repeatMode == .off ? Color.white.opacity(0.75) : appearance.accent)
                     .frame(width: 44, height: 44)
             }
@@ -651,7 +651,7 @@ struct NowPlayingView: View {
             } label: {
                 let active = player.sleepEnd != nil || player.sleepAtEnd
                 Image(systemName: active ? "moon.zzz.fill" : "moon.zzz")
-                    .font(.system(size: 19))
+                    .font(.ui(size: 19))
                     .foregroundColor(active ? appearance.accent : Color.white.opacity(0.75))
                     .frame(width: 44, height: 44)
             }
@@ -660,7 +660,7 @@ struct NowPlayingView: View {
                 showTuning = true
             } label: {
                 Text(Fmt.rate(player.rate))
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.ui(size: 15, weight: .bold))
                     .foregroundColor(player.rate == 1 && player.semitones == 0 ? Color.white.opacity(0.75) : appearance.accent)
                     .frame(width: 48, height: 44)
             }
@@ -670,7 +670,7 @@ struct NowPlayingView: View {
                 showEqualizer = true
             } label: {
                 Image(systemName: "slider.vertical.3")
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.ui(size: 19, weight: .semibold))
                     .foregroundColor(player.eqEnabled ? appearance.accent : Color.white.opacity(0.75))
                     .frame(width: 44, height: 44)
             }
@@ -730,15 +730,15 @@ struct NowPlayingView: View {
                     SongArtwork(song: next, size: 38, radius: 7)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(L("À suivre").uppercased())
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.ui(size: 10, weight: .bold))
                             .opacity(0.6)
                         Text(next.title)
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(.ui(size: 14, weight: .semibold))
                             .lineLimit(1)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "forward.end.fill")
-                        .font(.system(size: 14))
+                        .font(.ui(size: 14))
                         .opacity(0.7)
                 }
                 .padding(.horizontal, 10)
@@ -756,7 +756,7 @@ struct NowPlayingView: View {
             }
         } label: {
             Image(systemName: icon)
-                .font(.system(size: 19, weight: .semibold))
+                .font(.ui(size: 19, weight: .semibold))
                 .foregroundColor(panel == target ? .black : Color.white.opacity(0.75))
                 .frame(width: 40, height: 40)
                 .background(Circle().fill(panel == target ? Color.white : Color.clear))
@@ -810,12 +810,12 @@ struct UpNextView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text(L("À suivre"))
-                    .font(.system(size: 18, weight: .bold))
+                    .font(.ui(size: 18, weight: .bold))
                 Spacer()
                 Button(editing ? L("OK") : L("Modifier")) {
                     withAnimation { editing.toggle() }
                 }
-                .font(.system(size: 15, weight: .semibold))
+                .font(.ui(size: 15, weight: .semibold))
             }
             .padding(.horizontal, 24)
             List {
@@ -824,10 +824,10 @@ struct UpNextView: View {
                         SongArtwork(song: song, size: 42, radius: 6)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(song.title)
-                                .font(.system(size: 15, weight: offset == player.index ? .bold : .regular))
+                                .font(.ui(size: 15, weight: offset == player.index ? .bold : .regular))
                                 .lineLimit(1)
                             Text(song.displayArtist)
-                                .font(.system(size: 12))
+                                .font(.ui(size: 12))
                                 .opacity(0.6)
                                 .lineLimit(1)
                         }

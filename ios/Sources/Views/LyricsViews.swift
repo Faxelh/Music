@@ -90,7 +90,7 @@ struct LiveLyricsView: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L("Paroles non synchronisées · touchez « Synchroniser » pour les caler sur la musique."))
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.ui(size: 12, weight: .medium))
                     .opacity(0.6)
                 Text(lyrics.plainText)
                     .font(.system(size: appearance.lyricsSize * 0.8, weight: .bold, design: .rounded))
@@ -108,10 +108,10 @@ struct LiveLyricsView: View {
         VStack(spacing: 14) {
             Spacer()
             Image(systemName: "quote.bubble")
-                .font(.system(size: 44))
+                .font(.ui(size: 44))
                 .opacity(0.7)
             Text(store.searching ? L("Recherche des paroles…") : L("Pas encore de paroles pour ce titre"))
-                .font(.system(size: 18, weight: .bold))
+                .font(.ui(size: 18, weight: .bold))
                 .multilineTextAlignment(.center)
             if store.searching {
                 ProgressView().tint(.white)
@@ -155,9 +155,9 @@ struct LyricsEditorView: View {
                     HStack(spacing: 12) {
                         SongArtwork(song: song, size: 56, radius: 8)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(song.title).font(.system(size: 16, weight: .semibold))
-                            Text(song.displayArtist).font(.system(size: 14)).foregroundColor(.secondary)
-                            Text(sourceText).font(.system(size: 12)).foregroundColor(.accentColor)
+                            Text(song.title).font(.ui(size: 16, weight: .semibold))
+                            Text(song.displayArtist).font(.ui(size: 14)).foregroundColor(.secondary)
+                            Text(sourceText).font(.ui(size: 12)).foregroundColor(.accentColor)
                         }
                     }
                 }
@@ -185,11 +185,11 @@ struct LyricsEditorView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(result.track).foregroundColor(.primary).lineLimit(1)
                                     Text([result.artist, Fmt.duration(result.duration)].filter { !$0.isEmpty }.joined(separator: " · "))
-                                        .font(.system(size: 13)).foregroundColor(.secondary).lineLimit(1)
+                                        .font(.ui(size: 13)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
                                 Text(result.hasSynced ? L("Synchronisées") : L("Texte"))
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .font(.ui(size: 12, weight: .semibold))
                                     .foregroundColor(result.hasSynced ? .green : .secondary)
                             }
                         }
@@ -209,7 +209,7 @@ struct LyricsEditorView: View {
                             ProgressView(value: store.generationProgress)
                             HStack {
                                 Text(L("Écoute du morceau… {percent} %", ["percent": "\(Int(store.generationProgress * 100))"]))
-                                    .font(.system(size: 13))
+                                    .font(.ui(size: 13))
                                 Spacer()
                                 Button(L("Annuler")) { store.cancelGeneration() }
                             }
@@ -295,7 +295,7 @@ struct LyricsEditorView: View {
             .safeAreaInset(edge: .bottom) {
                 if let message = message {
                     Text(message)
-                        .font(.system(size: 14, weight: .medium))
+                        .font(.ui(size: 14, weight: .medium))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(Capsule().fill(.regularMaterial))
@@ -366,7 +366,7 @@ struct LyricsSyncView: View {
                                     .font(.system(size: 12, design: .monospaced))
                                     .foregroundColor(.secondary)
                                 Text(line.isEmpty ? "♪" : line)
-                                    .font(.system(size: offset == cursor ? 20 : 16, weight: offset == cursor ? .bold : .regular))
+                                    .font(.ui(size: offset == cursor ? 20 : 16, weight: offset == cursor ? .bold : .regular))
                                     .foregroundColor(offset == cursor ? .accentColor : .primary)
                             }
                             .id(offset)
@@ -406,7 +406,7 @@ struct LyricsSyncView: View {
                         cursor += 1
                     } label: {
                         Text(cursor < lines.count ? L("Ligne suivante") : L("Terminé"))
-                            .font(.system(size: 20, weight: .bold))
+                            .font(.ui(size: 20, weight: .bold))
                             .frame(height: 70)
                     }
                     .buttonStyle(PrimaryButtonStyle())

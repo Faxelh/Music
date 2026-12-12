@@ -333,4 +333,13 @@
     <string name="font_mono">Schreibmaschine</string>
     <string name="font_cursive">Handschrift</string>
     <string name="floating_bubble">Schwebende Blase außerhalb der App</string>
+    <string name="font_light">Leicht</string>
+    <string name="font_thin">Dünn</string>
+    <string name="font_medium">Mittel</string>
+    <string name="font_black">Fett</string>
+    <string name="font_condensed_light">Schmal leicht</string>
+    <string name="font_condensed_medium">Schmal mittel</string>
+    <string name="font_smallcaps">Kapitälchen</string>
+    <string name="font_casual">Locker</string>
+    <string name="font_serif_mono">Serif-Schreibmaschine</string>
 </resources>

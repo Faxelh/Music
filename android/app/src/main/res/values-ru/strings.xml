@@ -335,4 +335,13 @@
     <string name="font_mono">Пишущая машинка</string>
     <string name="font_cursive">Рукописный</string>
     <string name="floating_bubble">Плавающий пузырь вне приложения</string>
+    <string name="font_light">Тонкий</string>
+    <string name="font_thin">Сверхтонкий</string>
+    <string name="font_medium">Средний</string>
+    <string name="font_black">Жирный</string>
+    <string name="font_condensed_light">Узкий тонкий</string>
+    <string name="font_condensed_medium">Узкий средний</string>
+    <string name="font_smallcaps">Капитель</string>
+    <string name="font_casual">Непринуждённый</string>
+    <string name="font_serif_mono">Пишущая машинка с засечками</string>
 </resources>

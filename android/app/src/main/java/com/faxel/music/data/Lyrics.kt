@@ -229,7 +229,7 @@ object LyricsStore {
     }
 
     fun use(result: OnlineLyrics, song: Song) {
-        val text = if (result.hasSynced) result.synced!! else result.plain ?: return
+        val text = (if (result.hasSynced) result.synced else result.plain) ?: return
         val lines = LyricsParser.parse(text)
         if (lines.isNotEmpty()) save(Lyrics(lines, "online"), song)
     }

@@ -15,9 +15,9 @@ struct MoodsSection: View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Ambiances"))
-                    .font(.system(size: 22, weight: .bold))
+                    .font(.ui(size: 22, weight: .bold))
                 Text(L("Rangées par tempo et par énergie, mesurés sur votre iPhone"))
-                    .font(.system(size: 13))
+                    .font(.ui(size: 13))
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal, 16)
@@ -79,10 +79,10 @@ struct MoodsSection: View {
     private var analysisCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(L("Music peut écouter vos morceaux pour en mesurer le tempo et l'énergie, puis les ranger par ambiance."))
-                .font(.system(size: 14))
+                .font(.ui(size: 14))
                 .foregroundColor(.secondary)
             Text(L("Tout se passe sur votre iPhone : aucun morceau n'est envoyé sur Internet."))
-                .font(.system(size: 12))
+                .font(.ui(size: 12))
                 .foregroundColor(.secondary)
             if analysis.running {
                 progressLine
@@ -91,7 +91,7 @@ struct MoodsSection: View {
                     analysis.analyzeAll(library.songs)
                 } label: {
                     Label(L("Analyser ma bibliothèque"), systemImage: "waveform.badge.magnifyingglass")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.ui(size: 16, weight: .semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
@@ -109,11 +109,11 @@ struct MoodsSection: View {
             ProgressView(value: analysis.progress)
             HStack {
                 Text(L("Analyse en cours… {count} morceau(x) restant(s)", ["count": "\(analysis.remaining)"]))
-                    .font(.system(size: 12))
+                    .font(.ui(size: 12))
                     .foregroundColor(.secondary)
                 Spacer()
                 Button(L("Arrêter")) { analysis.cancel() }
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.ui(size: 12, weight: .semibold))
             }
         }
         .padding(.horizontal, 16)
@@ -134,12 +134,12 @@ struct MoodsSection: View {
         } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: "sparkles")
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.ui(size: 20, weight: .bold))
                 Spacer(minLength: 0)
                 Text(L("Pour maintenant"))
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.ui(size: 17, weight: .bold))
                 Text(mood.name)
-                    .font(.system(size: 12))
+                    .font(.ui(size: 12))
                     .opacity(0.9)
                     .lineLimit(2)
             }
@@ -167,13 +167,13 @@ struct MoodsSection: View {
         } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: ascending ? "chart.line.uptrend.xyaxis" : "moon.zzz.fill")
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.ui(size: 20, weight: .bold))
                 Spacer(minLength: 0)
                 Text(ascending ? L("Montée en puissance") : L("Endormissement"))
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.ui(size: 17, weight: .bold))
                 Text(ascending ? L("Le tempo monte, titre après titre")
                                : L("Le tempo redescend, puis pause au bout d'une heure"))
-                    .font(.system(size: 12))
+                    .font(.ui(size: 12))
                     .opacity(0.9)
                     .lineLimit(3)
             }
@@ -198,12 +198,12 @@ struct MoodsSection: View {
         } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: "metronome.fill")
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.ui(size: 20, weight: .bold))
                 Spacer(minLength: 0)
                 Text(L("Par tempo"))
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.ui(size: 17, weight: .bold))
                 Text(L("Du plus lent au plus rapide"))
-                    .font(.system(size: 12))
+                    .font(.ui(size: 12))
                     .opacity(0.9)
                     .lineLimit(2)
             }
@@ -221,13 +221,13 @@ struct MoodsSection: View {
         let list = songs(for: mood)
         return VStack(alignment: .leading, spacing: 4) {
             Image(systemName: mood.icon)
-                .font(.system(size: 20, weight: .bold))
+                .font(.ui(size: 20, weight: .bold))
             Spacer(minLength: 0)
             Text(mood.name)
-                .font(.system(size: 17, weight: .bold))
+                .font(.ui(size: 17, weight: .bold))
                 .lineLimit(1)
             Text(list.isEmpty ? mood.subtitle : L("{count} titre(s)", ["count": "\(list.count)"]))
-                .font(.system(size: 12))
+                .font(.ui(size: 12))
                 .opacity(0.9)
                 .lineLimit(2)
         }
@@ -282,8 +282,8 @@ struct MoodDetailView: View {
                         HStack(spacing: 12) {
                             SongArtwork(song: song, size: 44, radius: 8)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(song.title).font(.system(size: 15, weight: .medium)).lineLimit(1)
-                                Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                                Text(song.title).font(.ui(size: 15, weight: .medium)).lineLimit(1)
+                                Text(song.displayArtist).font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
                             }
                             Spacer()
                             if let traits = analysis.measured(for: song), traits.bpm > 0 {
@@ -358,8 +358,8 @@ struct TempoView: View {
                             HStack(spacing: 12) {
                                 SongArtwork(song: song, size: 40, radius: 8)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(song.title).font(.system(size: 15)).lineLimit(1)
-                                    Text(song.displayArtist).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                                    Text(song.title).font(.ui(size: 15)).lineLimit(1)
+                                    Text(song.displayArtist).font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
                                 Text("\(Int((analysis.measured(for: song)?.bpm ?? 0).rounded()))")

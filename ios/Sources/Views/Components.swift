@@ -130,7 +130,7 @@ struct ProfileAvatar: View {
                         .foregroundColor(.white)
                 } else {
                     Image(systemName: "person.fill")
-                        .font(.system(size: size * 0.45))
+                        .font(.ui(size: size * 0.45))
                         .foregroundColor(.white)
                 }
             }
@@ -215,17 +215,17 @@ struct SongRow: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(song.title)
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.ui(size: 16, weight: .medium))
                     .foregroundColor(isCurrent ? Color.accentColor : Color.primary)
                     .lineLimit(1)
                 HStack(spacing: 4) {
                     if library.isFavorite(song) {
                         Image(systemName: "heart.fill")
-                            .font(.system(size: 10))
+                            .font(.ui(size: 10))
                             .foregroundColor(.accentColor)
                     }
                     Text(song.album.map { song.displayArtist + " · " + $0 } ?? song.displayArtist)
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
@@ -235,7 +235,7 @@ struct SongRow: View {
                 SongMenu(song: song)
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.ui(size: 17, weight: .semibold))
                     .foregroundColor(.secondary)
                     .frame(width: 34, height: 40)
                     .contentShape(Rectangle())
@@ -369,12 +369,12 @@ struct CoverTile<Cover: View>: View {
                 .clipShape(RoundedRectangle(cornerRadius: round ? size / 2 : 12, style: .continuous))
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
             Text(title)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.ui(size: 14, weight: .semibold))
                 .foregroundColor(.primary)
                 .lineLimit(1)
             if !subtitle.isEmpty {
                 Text(subtitle)
-                    .font(.system(size: 13))
+                    .font(.ui(size: 13))
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }
@@ -414,7 +414,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .semibold))
+            .font(.ui(size: 16, weight: .semibold))
             .foregroundColor(filled ? .white : .accentColor)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
@@ -445,14 +445,14 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 42))
+                .font(.ui(size: 42))
                 .foregroundColor(.secondary)
             Text(title)
-                .font(.system(size: 17, weight: .semibold))
+                .font(.ui(size: 17, weight: .semibold))
                 .multilineTextAlignment(.center)
             if !subtitle.isEmpty {
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(.ui(size: 14))
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -468,7 +468,7 @@ struct CircleIcon: View {
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: 15, weight: .bold))
+            .font(.ui(size: 15, weight: .bold))
             .foregroundColor(.accentColor)
             .frame(width: 32, height: 32)
             .background(Circle().fill(Color(.tertiarySystemFill)))
@@ -485,7 +485,7 @@ struct SettingsLabel: View {
             Text(title)
         } icon: {
             Image(systemName: icon)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.ui(size: 14, weight: .semibold))
                 .foregroundColor(.white)
                 .frame(width: 29, height: 29)
                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(color))
@@ -510,9 +510,9 @@ struct ToastBanner: View {
         HStack(spacing: 10) {
             Image(systemName: icon.0)
                 .foregroundColor(icon.1)
-                .font(.system(size: 18))
+                .font(.ui(size: 18))
             Text(toast.text)
-                .font(.system(size: 15, weight: .medium))
+                .font(.ui(size: 15, weight: .medium))
                 .foregroundColor(.primary)
                 .lineLimit(3)
             Spacer(minLength: 0)
@@ -546,7 +546,7 @@ struct PlaylistPicker: View {
                             .submitLabel(.done)
                             .onSubmit(create)
                         Button(L("Créer"), action: create)
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.ui(size: 16, weight: .semibold))
                     }
                 }
                 if !library.playlists.isEmpty {

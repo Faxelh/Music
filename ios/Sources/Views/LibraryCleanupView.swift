@@ -105,13 +105,13 @@ struct LibraryCleanupView: View {
             ForEach(group) { song in
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(song.folder).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                        Text(song.folder).font(.ui(size: 13, weight: .medium)).lineLimit(1)
                         Text(ByteCountFormatter.string(fromByteCount: Int64(song.size), countStyle: .file))
-                            .font(.system(size: 11)).foregroundColor(.secondary)
+                            .font(.ui(size: 11)).foregroundColor(.secondary)
                     }
                     Spacer()
                     if song.id == keep.id {
-                        Text(L("Gardée")).font(.system(size: 11, weight: .bold)).foregroundColor(.green)
+                        Text(L("Gardée")).font(.ui(size: 11, weight: .bold)).foregroundColor(.green)
                     }
                 }
             }
@@ -122,9 +122,9 @@ struct LibraryCleanupView: View {
             }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(keep.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
+                Text(keep.title).font(.ui(size: 15, weight: .semibold)).lineLimit(1)
                 Text(L("{count} copies · {artist}", ["count": "\(group.count)", "artist": keep.displayArtist]))
-                    .font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                    .font(.ui(size: 12)).foregroundColor(.secondary).lineLimit(1)
             }
         }
     }

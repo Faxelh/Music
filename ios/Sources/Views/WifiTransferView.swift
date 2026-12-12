@@ -14,7 +14,7 @@ struct WifiTransferView: View {
                             .fill(Color.accentColor.opacity(0.15))
                             .frame(width: 120, height: 120)
                         Image(systemName: transfer.running ? "wifi" : "wifi.slash")
-                            .font(.system(size: 48, weight: .semibold))
+                            .font(.ui(size: 48, weight: .semibold))
                             .foregroundColor(.accentColor)
                             .symbolEffectPulse(transfer.running)
                     }
@@ -23,7 +23,7 @@ struct WifiTransferView: View {
                     if let address = transfer.address, transfer.running {
                         VStack(spacing: 8) {
                             Text(L("Sur l'ordinateur (même Wi-Fi), ouvrez le navigateur et tapez :"))
-                                .font(.system(size: 15))
+                                .font(.ui(size: 15))
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)
                             Text(address)
@@ -39,7 +39,7 @@ struct WifiTransferView: View {
                                 AppState.shared.show(L("Adresse copiée."), .ok)
                             } label: {
                                 Label(L("Copier l'adresse"), systemImage: "doc.on.doc")
-                                    .font(.system(size: 14, weight: .semibold))
+                                    .font(.ui(size: 14, weight: .semibold))
                             }
                         }
                     } else if transfer.address == nil && transfer.running {
@@ -65,7 +65,7 @@ struct WifiTransferView: View {
                         HStack(spacing: 10) {
                             ProgressView()
                             Text(L("Réception : {name}", ["name": current]))
-                                .font(.system(size: 14))
+                                .font(.ui(size: 14))
                                 .lineLimit(1)
                         }
                     }
@@ -73,7 +73,7 @@ struct WifiTransferView: View {
                         Label(L("{count} fichier(s) reçu(s)", ["count": "\(transfer.receivedCount)"]),
                               systemImage: "checkmark.circle.fill")
                             .foregroundColor(.green)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.ui(size: 15, weight: .semibold))
                     }
                 }
                 .padding(.horizontal, 20)
@@ -100,12 +100,12 @@ struct WifiTransferView: View {
     private func step(_ number: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text(number)
-                .font(.system(size: 14, weight: .bold))
+                .font(.ui(size: 14, weight: .bold))
                 .foregroundColor(.white)
                 .frame(width: 26, height: 26)
                 .background(Circle().fill(Color.accentColor))
             Text(text)
-                .font(.system(size: 15))
+                .font(.ui(size: 15))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

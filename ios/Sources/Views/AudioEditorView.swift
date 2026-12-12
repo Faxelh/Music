@@ -87,9 +87,9 @@ struct AudioEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(song.title).font(.headline)
+                    Text(song.title).font(.ui(.headline))
                     Text(L("L'original reste intact. Le résultat est un nouveau fichier M4A."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.ui(.footnote)).foregroundStyle(.secondary)
                 }
                 Section(L("Montage")) {
                     Picker(L("Montage"), selection: $operation) {
@@ -113,7 +113,7 @@ struct AudioEditorView: View {
                         Text(L("Fin"))
                     }
                     Text(L("Durée du résultat : {time}", ["time": clock(max(0, resultLength))]))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.ui(.footnote)).foregroundStyle(.secondary)
                 }
                 Section {
                     Button { togglePreview() } label: {
@@ -130,7 +130,7 @@ struct AudioEditorView: View {
                         }
                         .disabled(resultLength < 0.25)
                     }
-                    if let error { Text(error).foregroundStyle(.red).font(.footnote) }
+                    if let error { Text(error).foregroundStyle(.red).font(.ui(.footnote)) }
                 }
             }
             .navigationTitle(L("Couper l'audio"))

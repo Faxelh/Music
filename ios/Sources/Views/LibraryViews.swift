@@ -66,7 +66,7 @@ struct LibraryView: View {
                     }
                 } header: {
                     Text(L("Ajoutés récemment"))
-                        .font(.system(size: 21, weight: .bold))
+                        .font(.ui(size: 21, weight: .bold))
                         .foregroundColor(.primary)
                         .textCase(nil)
                 }
@@ -126,11 +126,11 @@ struct LibraryView: View {
         NavigationLink(value: route) {
             HStack(spacing: 14) {
                 Image(systemName: icon)
-                    .font(.system(size: 19))
+                    .font(.ui(size: 19))
                     .foregroundColor(.accentColor)
                     .frame(width: 28)
                 Text(title)
-                    .font(.system(size: 19))
+                    .font(.ui(size: 19))
                 Spacer()
                 if let count = count, count > 0 {
                     Text("\(count)").foregroundColor(.secondary)
@@ -148,7 +148,7 @@ struct AddMusicCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Label(L("Ajoutez votre musique"), systemImage: "music.note.house.fill")
-                .font(.system(size: 18, weight: .bold))
+                .font(.ui(size: 18, weight: .bold))
                 .foregroundColor(.accentColor)
             tip("desktopcomputer", L("Avec 3uTools (ou iTunes / Finder) : Apps › Music › Documents, glissez vos fichiers MP3, M4A, FLAC, WAV… Ils apparaissent ici tout seuls."))
             tip("folder", L("Avec l'app Fichiers : copiez-les dans « Sur mon iPhone › Music », ou touchez « Importer »."))
@@ -171,7 +171,7 @@ struct AddMusicCard: View {
                 .foregroundColor(.accentColor)
                 .frame(width: 22)
             Text(text)
-                .font(.system(size: 14))
+                .font(.ui(size: 14))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -382,8 +382,8 @@ struct ArtistsView: View {
                         Artwork(url: artist.artwork.flatMap { library.artworkURL($0) }, seed: artist.id,
                                 icon: "music.mic", size: 56, radius: 28)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(artist.name).font(.system(size: 17, weight: .medium))
-                            Text(artist.subtitle).font(.system(size: 13)).foregroundColor(.secondary)
+                            Text(artist.name).font(.ui(size: 17, weight: .medium))
+                            Text(artist.subtitle).font(.ui(size: 13)).foregroundColor(.secondary)
                         }
                     }
                 }
@@ -434,12 +434,12 @@ struct FoldersView: View {
                 NavigationLink(value: LibraryRoute.folder(folder)) {
                     HStack(spacing: 12) {
                         Image(systemName: "folder.fill")
-                            .font(.system(size: 22))
+                            .font(.ui(size: 22))
                             .foregroundColor(.accentColor)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(folder).font(.system(size: 16))
+                            Text(folder).font(.ui(size: 16))
                             Text(L("{count} titre(s)", ["count": "\(library.songs.filter { $0.folder == folder }.count)"]))
-                                .font(.system(size: 13))
+                                .font(.ui(size: 13))
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -466,15 +466,15 @@ struct CollectionHeader<Cover: View>: View {
                 .clipShape(RoundedRectangle(cornerRadius: round ? 115 : 16, style: .continuous))
                 .shadow(color: .black.opacity(0.25), radius: 18, y: 8)
             Text(title)
-                .font(.system(size: 23, weight: .bold))
+                .font(.ui(size: 23, weight: .bold))
                 .multilineTextAlignment(.center)
             if !subtitle.isEmpty {
                 Text(subtitle)
-                    .font(.system(size: 18))
+                    .font(.ui(size: 18))
                     .foregroundColor(.accentColor)
             }
             Text(detail)
-                .font(.system(size: 13))
+                .font(.ui(size: 13))
                 .foregroundColor(.secondary)
             PlayShuffleButtons(songs: songs)
                 .padding(.top, 6)
@@ -547,7 +547,7 @@ struct ArtistView: View {
                     }
                     .listRowSeparator(.hidden)
                 } header: {
-                    Text(L("Albums")).font(.system(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
+                    Text(L("Albums")).font(.ui(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
                 }
             }
             Section {
@@ -557,7 +557,7 @@ struct ArtistView: View {
                     }
                 }
             } header: {
-                Text(L("Morceaux")).font(.system(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
+                Text(L("Morceaux")).font(.ui(size: 20, weight: .bold)).foregroundColor(.primary).textCase(nil)
             }
         }
         .listStyle(.plain)
@@ -581,7 +581,7 @@ struct PlaylistsView: View {
             } label: {
                 HStack(spacing: 14) {
                     Image(systemName: "plus")
-                        .font(.system(size: 22, weight: .semibold))
+                        .font(.ui(size: 22, weight: .semibold))
                         .foregroundColor(.accentColor)
                         .frame(width: 60, height: 60)
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color(.tertiarySystemFill)))
@@ -594,9 +594,9 @@ struct PlaylistsView: View {
                     HStack(spacing: 14) {
                         PlaylistArtwork(playlist: playlist, size: 60, radius: 10)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(playlist.name).font(.system(size: 17, weight: .medium))
+                            Text(playlist.name).font(.ui(size: 17, weight: .medium))
                             Text(L("{count} titre(s)", ["count": "\(library.songs(in: playlist).count)"]))
-                                .font(.system(size: 13))
+                                .font(.ui(size: 13))
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -739,11 +739,11 @@ struct SongPicker: View {
                         SongArtwork(song: song, size: 44, radius: 6)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(song.title).foregroundColor(.primary).lineLimit(1)
-                            Text(song.displayArtist).font(.system(size: 13)).foregroundColor(.secondary).lineLimit(1)
+                            Text(song.displayArtist).font(.ui(size: 13)).foregroundColor(.secondary).lineLimit(1)
                         }
                         Spacer()
                         Image(systemName: selected.contains(song.id) ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 22))
+                            .font(.ui(size: 22))
                             .foregroundColor(selected.contains(song.id) ? .accentColor : .secondary)
                     }
                 }

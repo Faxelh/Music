@@ -297,7 +297,7 @@ struct CassetteView: View {
                                 .font(.system(size: 14, weight: .heavy, design: .rounded))
                                 .lineLimit(1)
                             Text(song.displayArtist)
-                                .font(.system(size: 11, weight: .medium))
+                                .font(.ui(size: 11, weight: .medium))
                                 .opacity(0.7)
                                 .lineLimit(1)
                         }

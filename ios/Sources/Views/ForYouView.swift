@@ -199,10 +199,10 @@ struct ForYouView: View {
             game = kind
         } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: icon).font(.system(size: 26, weight: .semibold))
+                Image(systemName: icon).font(.ui(size: 26, weight: .semibold))
                 Spacer(minLength: 0)
-                Text(title).font(.system(size: 17, weight: .bold)).lineLimit(1)
-                Text(subtitle).font(.system(size: 12)).opacity(0.9).lineLimit(3).multilineTextAlignment(.leading)
+                Text(title).font(.ui(size: 17, weight: .bold)).lineLimit(1)
+                Text(subtitle).font(.ui(size: 12)).opacity(0.9).lineLimit(3).multilineTextAlignment(.leading)
             }
             .foregroundColor(.white)
             .padding(14)
@@ -219,7 +219,7 @@ struct ForYouView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Pour vous").uppercased())
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.ui(size: 12, weight: .bold))
                     .foregroundColor(.secondary)
                 Text(L("Découvrir"))
                     .font(.system(size: 32, weight: .heavy, design: .rounded))
@@ -229,7 +229,7 @@ struct ForYouView: View {
                 shuffleAll()
             } label: {
                 Image(systemName: "shuffle")
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.ui(size: 17, weight: .bold))
                     .foregroundColor(.white)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(Color.accentColor))
@@ -250,7 +250,7 @@ struct ForYouView: View {
                 Text(L("Morceaux, artistes, albums"))
                 Spacer()
             }
-            .font(.system(size: 16))
+            .font(.ui(size: 16))
             .foregroundColor(.secondary)
             .padding(.horizontal, 12)
             .frame(height: 42)
@@ -285,20 +285,20 @@ struct ForYouView: View {
         ZStack(alignment: .bottomLeading) {
             LinearGradient(colors: mix.colors, startPoint: .topLeading, endPoint: .bottomTrailing)
             Image(systemName: mix.icon)
-                .font(.system(size: 54, weight: .bold))
+                .font(.ui(size: 54, weight: .bold))
                 .foregroundColor(.white.opacity(0.18))
                 .rotationEffect(.degrees(-12))
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                 .offset(x: 10, y: -4)
             VStack(alignment: .leading, spacing: 3) {
                 Image(systemName: mix.icon)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.ui(size: 17, weight: .bold))
                 Spacer(minLength: 0)
                 Text(mix.title)
                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                     .lineLimit(1)
                 Text(L("{count} titre(s)", ["count": "\(mix.songs.count)"]))
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.ui(size: 12, weight: .semibold))
                     .opacity(0.85)
             }
             .foregroundColor(.white)
@@ -354,18 +354,18 @@ struct ForYouView: View {
                                         Image(systemName: "dot.radiowaves.left.and.right")
                                         Text(L("RADIO"))
                                     }
-                                    .font(.system(size: 11, weight: .heavy))
+                                    .font(.ui(size: 11, weight: .heavy))
                                     .foregroundColor(.white)
                                     .padding(10)
                                 }
                                 .frame(width: 140, height: 140)
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 Text(song.title)
-                                    .font(.system(size: 14, weight: .semibold))
+                                    .font(.ui(size: 14, weight: .semibold))
                                     .foregroundColor(.primary)
                                     .lineLimit(1)
                                 Text(song.displayArtist)
-                                    .font(.system(size: 13))
+                                    .font(.ui(size: 13))
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
                             }
@@ -395,7 +395,7 @@ struct ForYouView: View {
                         .font(.system(size: 20, weight: .heavy, design: .rounded))
                         .lineLimit(2)
                     Text(artist.subtitle)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.ui(size: 13, weight: .medium))
                         .opacity(0.8)
                         .lineLimit(1)
                     HStack(spacing: 8) {
@@ -403,7 +403,7 @@ struct ForYouView: View {
                             play(artist.songs, shuffled: true)
                         } label: {
                             Label(L("Écouter"), systemImage: "play.fill")
-                                .font(.system(size: 14, weight: .bold))
+                                .font(.ui(size: 14, weight: .bold))
                                 .foregroundColor(.black)
                                 .padding(.horizontal, 14)
                                 .frame(height: 34)
@@ -412,7 +412,7 @@ struct ForYouView: View {
                         .buttonStyle(BounceButtonStyle())
                         NavigationLink(value: LibraryRoute.artist(artist.id)) {
                             Text(L("Voir"))
-                                .font(.system(size: 14, weight: .bold))
+                                .font(.ui(size: 14, weight: .bold))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 14)
                                 .frame(height: 34)
@@ -450,21 +450,21 @@ struct ForYouView: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(album.name)
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.ui(size: 18, weight: .bold))
                         .lineLimit(2)
                     Text(album.subtitle)
-                        .font(.system(size: 14))
+                        .font(.ui(size: 14))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                     Text(L("{count} titre(s)", ["count": "\(album.songs.count)"]) + " · "
                          + Fmt.clock(album.songs.reduce(0) { $0 + $1.duration }))
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.secondary)
                     Button {
                         play(album.songs, shuffled: false)
                     } label: {
                         Label(L("Lecture"), systemImage: "play.fill")
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.ui(size: 14, weight: .bold))
                             .foregroundColor(.white)
                             .padding(.horizontal, 14)
                             .frame(height: 32)
@@ -503,7 +503,7 @@ struct ForYouView: View {
                                 .fill(offset == week.count - 1 ? Color.accentColor : Color.accentColor.opacity(0.45))
                                 .frame(height: max(4, CGFloat(entry.minutes / peak) * 70))
                             Text(entry.day.formatted(.dateTime.weekday(.narrow).locale(Lang.locale)))
-                                .font(.system(size: 11, weight: .semibold))
+                                .font(.ui(size: 11, weight: .semibold))
                                 .foregroundColor(.secondary)
                         }
                         .frame(maxWidth: .infinity)
@@ -519,7 +519,7 @@ struct ForYouView: View {
                             Spacer()
                             Text(artist).fontWeight(.semibold).lineLimit(1)
                         }
-                        .font(.system(size: 14))
+                        .font(.ui(size: 14))
                     }
                     if let song = data.topSong {
                         Button {
@@ -536,13 +536,13 @@ struct ForYouView: View {
                                     .foregroundColor(.accentColor)
                                     .fontWeight(.bold)
                             }
-                            .font(.system(size: 14))
+                            .font(.ui(size: 14))
                         }
                         .buttonStyle(.plain)
                     }
                 } else if weekMinutes < 1 {
                     Text(L("Écoutez un peu de musique : vos statistiques se rempliront ici."))
-                        .font(.system(size: 13))
+                        .font(.ui(size: 13))
                         .foregroundColor(.secondary)
                 }
             }
@@ -558,7 +558,7 @@ struct ForYouView: View {
                 .font(.system(size: 24, weight: .heavy, design: .rounded))
                 .foregroundColor(.accentColor)
             Text(label)
-                .font(.system(size: 12, weight: .medium))
+                .font(.ui(size: 12, weight: .medium))
                 .foregroundColor(.secondary)
         }
     }
@@ -584,7 +584,7 @@ struct ForYouView: View {
                                 Text(mix.title)
                                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                                 Text(mix.subtitle)
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .font(.ui(size: 12, weight: .semibold))
                                     .opacity(0.85)
                             }
                             .foregroundColor(.white)
@@ -621,7 +621,7 @@ struct ForYouView: View {
                                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                                     .lineLimit(2)
                                 Text(mix.subtitle)
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .font(.ui(size: 12, weight: .semibold))
                                     .opacity(0.85)
                             }
                             .foregroundColor(.white)
@@ -643,9 +643,9 @@ struct ForYouView: View {
 
     private func sectionTitle(_ text: String, detail: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(text).font(.system(size: 22, weight: .bold))
+            Text(text).font(.ui(size: 22, weight: .bold))
             if let detail = detail {
-                Text(detail).font(.system(size: 13)).foregroundColor(.secondary)
+                Text(detail).font(.ui(size: 13)).foregroundColor(.secondary)
             }
         }
         .padding(.horizontal, 16)
