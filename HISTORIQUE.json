@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T13:59:42Z",
+    "titre": "contextMenu avec preview dédié",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Grille « Ajoutés récemment » (dans une List) : .contextMenu { SongMenu } preview: { pochette + titre }, à la place de contentShape qui ne suffisait pas."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:51:44Z",
     "titre": "Nouveauté n°9 : coupe-silence",
     "items": [

@@ -54,8 +54,18 @@ struct LibraryView: View {
                                 .buttonStyle(.plain)
                                 // Dans une liste, iOS soulève toute la ligne (la grille entière) :
                                 // la forme d'aperçu limite l'effet au seul morceau touché.
-                                .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                .contextMenu { SongMenu(song: song) }
+                                // Aperçu dédié : dans une liste, iOS soulèverait sinon toute la grille.
+                                .contextMenu {
+                                    SongMenu(song: song)
+                                } preview: {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        SongArtwork(song: song, size: 260, radius: 16)
+                                        Text(song.title).font(.system(size: 16, weight: .semibold)).lineLimit(2)
+                                        Text(song.displayArtist).font(.system(size: 13)).foregroundColor(.secondary)
+                                    }
+                                    .padding(14)
+                                    .frame(width: 288)
+                                }
                             }
                         }
                         .padding(.vertical, 6)

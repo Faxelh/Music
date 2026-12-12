@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T13:59:42Z",
+    "titre": "Appui long corrigé",
+    "titre_en": "Long press fixed",
+    "titre_es": "Pulsación larga corregida",
+    "titre_de": "Langes Drücken korrigiert",
+    "titre_ru": "Исправлено долгое нажатие",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Appui long dans « Ajoutés récemment » : seul l'élément touché s'affiche en grand au-dessus du menu, au lieu de toute la grille.",
+        "en": "Long press in “Recently added”: only the touched item appears enlarged above the menu, instead of the whole grid.",
+        "es": "Pulsación larga en «Añadidos recientemente»: solo el elemento tocado aparece ampliado sobre el menú, en lugar de toda la cuadrícula.",
+        "de": "Langes Drücken in „Zuletzt hinzugefügt“: Nur das berührte Element erscheint vergrößert über dem Menü statt des ganzen Rasters.",
+        "ru": "Долгое нажатие в «Недавно добавленных»: над меню крупно показывается только выбранный элемент, а не вся сетка."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:51:44Z",
     "titre": "Sauter les silences",
     "titre_en": "Skip silences",
