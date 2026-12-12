@@ -37,6 +37,7 @@ struct MoodsSection: View {
                                 tile(mood)
                             }
                             .buttonStyle(BounceButtonStyle())
+                            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                             .contextMenu {
                                 Button {
                                     detail = mood

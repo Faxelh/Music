@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T10:20:06Z",
+    "titre": "Appui long plus précis",
+    "titre_en": "More precise long press",
+    "titre_es": "Pulsación larga más precisa",
+    "titre_de": "Präziseres langes Drücken",
+    "titre_ru": "Точнее долгое нажатие",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "En maintenant le doigt sur un élément, seul cet élément ressort pour afficher son menu, au lieu de toute la page qui rétrécissait.",
+        "en": "When you hold your finger on an item, only that item lifts to show its menu, instead of the whole page shrinking.",
+        "es": "Al mantener el dedo sobre un elemento, solo ese elemento se destaca para mostrar su menú, en lugar de encogerse toda la página.",
+        "de": "Wenn Sie den Finger auf einem Element halten, hebt sich nur dieses Element mit seinem Menü ab, statt dass die ganze Seite schrumpft.",
+        "ru": "При долгом нажатии выделяется только этот элемент с его меню, а не уменьшается вся страница."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T10:05:09Z",
     "titre": "Nouveaux visualiseurs",
     "titre_en": "New visualizers",

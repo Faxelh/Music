@@ -227,6 +227,7 @@ struct HomeView: View {
             }
         }
         .buttonStyle(BounceButtonStyle())
+        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
         .contextMenu { SongMenu(song: song) }
     }
 

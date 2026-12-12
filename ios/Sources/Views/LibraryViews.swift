@@ -52,6 +52,9 @@ struct LibraryView: View {
                                     .aspectRatio(0.78, contentMode: .fit)
                                 }
                                 .buttonStyle(.plain)
+                                // Dans une liste, iOS soulève toute la ligne (la grille entière) :
+                                // la forme d'aperçu limite l'effet au seul morceau touché.
+                                .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                                 .contextMenu { SongMenu(song: song) }
                             }
                         }

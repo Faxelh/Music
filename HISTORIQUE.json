@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T10:20:06Z",
+    "titre": "Aperçu de menu contextuel limité à la cellule",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": ".contentShape(.contextMenuPreview, RoundedRectangle(12)) devant chaque .contextMenu : la grille « Ajoutés récemment » est dans une List, iOS soulevait toute la ligne."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T10:05:09Z",
     "titre": "Visualiseurs aurora/orbit (iOS), rainbow/aurora/line (Android)",
     "items": [

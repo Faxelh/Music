@@ -273,6 +273,7 @@ struct ForYouView: View {
                         mixTile(mix)
                     }
                     .buttonStyle(BounceButtonStyle())
+                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .contextMenu { mixMenu(mix) }
                 }
             }
@@ -595,6 +596,7 @@ struct ForYouView: View {
                             )
                         }
                         .buttonStyle(BounceButtonStyle())
+                        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .contextMenu { mixMenu(mix) }
                     }
                 }
@@ -629,6 +631,7 @@ struct ForYouView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                     .buttonStyle(BounceButtonStyle())
+                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .contextMenu { mixMenu(mix) }
                 }
             }
