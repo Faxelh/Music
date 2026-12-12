@@ -50,7 +50,10 @@ struct ChangeEntry: Decodable, Identifiable, Hashable {
 
     /// Lignes qui concernent l'iPhone.
     var lines: [String] {
-        items.filter { $0.plateforme == nil || $0.plateforme == "ios" }.map { $0.text }
+        items.filter { item in
+            let p = (item.plateforme ?? "").lowercased()
+            return p != "android"
+        }.map { $0.text }
     }
 
     var dayText: String {
@@ -62,7 +65,7 @@ struct ChangeEntry: Decodable, Identifiable, Hashable {
 /// (ce qu'apporte une nouvelle version, avant de l'installer).
 enum Changelog {
     static var remoteURL: URL? {
-        URL(string: "https://raw.githubusercontent.com/\(Updater.repo)/main/HISTORIQUE.json")
+        URL(string: "https://raw.githubusercontent.com/\(Updater.repo)/main/ios/Resources/historique.json")
     }
 
     static let bundled: [ChangeEntry] = {

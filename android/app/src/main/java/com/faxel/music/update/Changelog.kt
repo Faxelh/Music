@@ -100,8 +100,8 @@ object Changelog {
                 val items = obj.optJSONArray("items") ?: continue
                 val lines = (0 until items.length()).mapNotNull { j ->
                     val item = items.getJSONObject(j)
-                    val platform = item.optString("plateforme", "")
-                    if (platform.isEmpty() || platform == "android") localized(item, "texte") else null
+                    val platform = item.optString("plateforme", "").lowercase()
+                    if (platform != "ios") localized(item, "texte") else null
                 }.filter { it.isNotBlank() }
                 if (lines.isEmpty()) continue
                 val time = try { format.parse(date)?.time ?: 0L } catch (e: Exception) { 0L }
@@ -124,7 +124,7 @@ object Changelog {
 
     suspend fun remote(): List<ChangeEntry> = withContext(Dispatchers.IO) {
         try {
-            val c = URL("https://raw.githubusercontent.com/${Updater.REPO}/main/HISTORIQUE.json").openConnection() as HttpURLConnection
+            val c = URL("https://raw.githubusercontent.com/${Updater.REPO}/main/android/app/src/main/assets/historique.json").openConnection() as HttpURLConnection
             c.connectTimeout = 15_000
             c.readTimeout = 15_000
             c.useCaches = false

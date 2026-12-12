@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-12T21:03:12Z",
+    "titre": "Historique : filtre de plateforme et source distante corrigés",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Le filtre ne gardait que plateforme == nil/\"ios\" (resp. \"android\") : les valeurs \"tous\", \"iOS\", \"Android\" étaient écartées. Filtre insensible à la casse, JSON normalisé, entrées regroupées par jour."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "remote() lisait HISTORIQUE.json (journal technique) : il lit désormais le historique.json de la plateforme."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T20:48:07Z",
     "titre": "Police de l'app, bulle flottante Android",
     "items": [
