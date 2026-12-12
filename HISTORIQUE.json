@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T00:20:00Z",
+    "titre": "Sources / fenêtre ronde",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "FloatingPlayer : image carrée 360×360, pochette en cercle avec anneau dégradé."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T23:50:00Z",
     "titre": "Fenêtre flottante iPhone (PiP)",
     "items": [

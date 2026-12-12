@@ -9,6 +9,14 @@
     "items": [
       {
         "plateforme": "ios",
+        "texte": "Fenêtre flottante : la pochette s'affiche en cercle, comme la bulle de l'app, dans la plus petite fenêtre qu'iOS autorise.",
+        "en": "Floating window: the cover shows as a circle, like the app's bubble, in the smallest window iOS allows.",
+        "es": "Ventana flotante: la portada aparece en un círculo, como la burbuja de la app, en la ventana más pequeña que iOS permite.",
+        "de": "Schwebendes Fenster: Das Cover erscheint als Kreis wie die Blase der App, im kleinsten Fenster, das iOS erlaubt.",
+        "ru": "Плавающее окно: обложка показана кругом, как пузырь в приложении, в самом маленьком окне, которое разрешает iOS."
+      },
+      {
+        "plateforme": "ios",
         "texte": "Fenêtre flottante : quand vous quittez Music pendant la lecture, une petite fenêtre avec la pochette, le titre et lecture/pause reste au-dessus des autres apps. Vous pouvez la déplacer, la glisser sur le bord ou la fermer. Réglable dans les Réglages, et à ouvrir depuis le menu du lecteur.",
         "en": "Floating window: when you leave Music while it plays, a small window with the cover, title and play/pause stays above other apps. You can move it, tuck it on the edge or close it. Adjustable in Settings, and can be opened from the player menu.",
         "es": "Ventana flotante: al salir de Music mientras suena, una pequeña ventana con la portada, el título y reproducir/pausa queda sobre las demás apps. Puedes moverla, esconderla en el borde o cerrarla. Se ajusta en Ajustes y se abre desde el menú del reproductor.",

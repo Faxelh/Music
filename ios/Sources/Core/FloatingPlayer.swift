@@ -5,7 +5,7 @@ import UIKit
 
 /// Fenêtre flottante de Music hors de l'application (image dans l'image d'iOS).
 /// iOS ne laisse aucune app dessiner par-dessus les autres : la seule fenêtre flottante permise
-/// est celle de l'image dans l'image. Music y affiche la pochette, le titre et l'artiste ;
+/// est celle de l'image dans l'image. Music y affiche la pochette en cercle ;
 /// la fenêtre offre lecture/pause et ±15 s, se déplace, se réduit sur le bord et se ferme.
 final class FloatingPlayer: NSObject {
     static let shared = FloatingPlayer()
@@ -123,54 +123,40 @@ final class FloatingPlayer: NSObject {
         displayLayer.enqueue(sample)
     }
 
-    /// Carte 16:9 : pochette à gauche, titre et artiste à droite.
+    /// Image carrée : la pochette en cercle, comme la bulle de l'app (iOS choisit la taille
+    /// de la fenêtre d'après la forme de l'image : une image carrée donne la plus petite fenêtre).
     private static func card(for song: Song) -> UIImage {
-        let size = CGSize(width: 640, height: 360)
+        let size = CGSize(width: 360, height: 360)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: size, format: format).image { context in
-            let artwork = LibraryStore.shared.artworkURL(song).flatMap { UIImage(contentsOfFile: $0.path) }
             let rect = CGRect(origin: .zero, size: size)
-            // Fond : la pochette floutée et assombrie, sinon un dégradé.
-            if let artwork {
-                artwork.draw(in: rect.insetBy(dx: -80, dy: -200), blendMode: .normal, alpha: 1)
-                UIColor.black.withAlphaComponent(0.62).setFill()
-                context.fill(rect)
-            } else {
-                let colors = [UIColor(red: 0.95, green: 0.2, blue: 0.45, alpha: 1).cgColor,
-                              UIColor(red: 0.35, green: 0.2, blue: 0.85, alpha: 1).cgColor] as CFArray
-                if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
-                    context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height), options: [])
-                }
-            }
-            let cover = CGRect(x: 30, y: 40, width: 280, height: 280)
-            let path = UIBezierPath(roundedRect: cover, cornerRadius: 26)
+            UIColor.black.setFill()
+            context.fill(rect)
+            let artwork = LibraryStore.shared.artworkURL(song).flatMap { UIImage(contentsOfFile: $0.path) }
+            let ring = rect.insetBy(dx: 14, dy: 14)
+            // Anneau de couleur autour de la pochette.
+            let colors = [UIColor(red: 0.95, green: 0.2, blue: 0.45, alpha: 1).cgColor,
+                          UIColor(red: 0.2, green: 0.8, blue: 0.75, alpha: 1).cgColor,
+                          UIColor(red: 0.35, green: 0.2, blue: 0.85, alpha: 1).cgColor] as CFArray
             context.cgContext.saveGState()
-            path.addClip()
+            UIBezierPath(ovalIn: ring).addClip()
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.5, 1]) {
+                context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height), options: [])
+            }
+            context.cgContext.restoreGState()
+            let cover = ring.insetBy(dx: 12, dy: 12)
+            context.cgContext.saveGState()
+            UIBezierPath(ovalIn: cover).addClip()
             if let artwork {
                 artwork.draw(in: cover)
             } else {
-                UIColor.white.withAlphaComponent(0.15).setFill()
+                UIColor(white: 0.18, alpha: 1).setFill()
                 context.fill(cover)
                 let note = UIImage(systemName: "music.note")?.withTintColor(.white, renderingMode: .alwaysOriginal)
-                note?.draw(in: cover.insetBy(dx: 80, dy: 80))
+                note?.draw(in: cover.insetBy(dx: 95, dy: 95))
             }
             context.cgContext.restoreGState()
-
-            let paragraph = NSMutableParagraphStyle()
-            paragraph.lineBreakMode = .byTruncatingTail
-            let title = NSAttributedString(string: song.title, attributes: [
-                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
-                .foregroundColor: UIColor.white,
-                .paragraphStyle: paragraph,
-            ])
-            let artist = NSAttributedString(string: song.artist ?? "", attributes: [
-                .font: UIFont.systemFont(ofSize: 26, weight: .medium),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.75),
-                .paragraphStyle: paragraph,
-            ])
-            title.draw(with: CGRect(x: 336, y: 110, width: 280, height: 90), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
-            artist.draw(with: CGRect(x: 336, y: 210, width: 280, height: 40), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
         }
     }
 
