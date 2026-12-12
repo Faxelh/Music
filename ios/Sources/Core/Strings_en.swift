@@ -606,4 +606,6 @@ let EN: [String: String] = [
     "Machine à écrire": "Typewriter",
     "Aperçu du texte": "Text preview",
     "Taille du texte": "Text size",
+    "Fenêtre flottante": "Floating window",
+    "Fenêtre flottante hors de l'app": "Floating window outside the app",
 ]

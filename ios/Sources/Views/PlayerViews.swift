@@ -343,6 +343,11 @@ struct NowPlayingView: View {
                             Label(L("Mode voiture"), systemImage: "car.fill")
                         }
                         Button {
+                            FloatingPlayer.shared.start()
+                        } label: {
+                            Label(L("Fenêtre flottante"), systemImage: "pip.enter")
+                        }
+                        Button {
                             infoSong = song
                         } label: {
                             Label(L("Informations"), systemImage: "info.circle")

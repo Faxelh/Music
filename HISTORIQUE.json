@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T23:50:00Z",
+    "titre": "Fenêtre flottante iPhone (PiP)",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "FloatingPlayer : AVPictureInPictureController avec AVSampleBufferDisplayLayer (carte 640×360 pochette + titre), démarrage automatique en arrière-plan si lecture, lecture/pause et ±15 s, restauration ouvre le lecteur. Réglage floatingWindow (défaut oui), entrée dans le menu du lecteur."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T22:30:00Z",
     "titre": "Taille du texte, curseurs à partir de 10, guide SideStore",
     "items": [

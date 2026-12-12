@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @AppStorage("appFont") private var appFont = AppFont.standard.rawValue
     @AppStorage("skipSilence") private var skipSilence = true
+    @AppStorage("floatingWindow") private var floatingWindow = true
     @ObservedObject private var analysis = AudioAnalysis.shared
     @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
     @State private var autoQueue = AutoQueue.enabled
@@ -336,6 +337,10 @@ struct SettingsView: View {
             Toggle(isOn: $skipSilence) {
                 SettingsLabel(title: L("Sauter les silences (début et fin)"), icon: "forward.end.alt.fill", color: .mint)
             }
+            Toggle(isOn: $floatingWindow) {
+                SettingsLabel(title: L("Fenêtre flottante hors de l'app"), icon: "pip", color: .pink)
+            }
+            .onChange(of: floatingWindow) { _ in FloatingPlayer.shared.applySetting() }
             if analysis.running {
                 VStack(alignment: .leading, spacing: 6) {
                     ProgressView(value: analysis.progress)

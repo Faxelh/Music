@@ -605,4 +605,6 @@ let ES: [String: String] = [
     "Machine à écrire": "Máquina de escribir",
     "Aperçu du texte": "Vista previa del texto",
     "Taille du texte": "Tamaño del texto",
+    "Fenêtre flottante": "Ventana flotante",
+    "Fenêtre flottante hors de l'app": "Ventana flotante fuera de la app",
 ]

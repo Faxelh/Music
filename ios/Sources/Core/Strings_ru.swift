@@ -605,4 +605,6 @@ let RU: [String: String] = [
     "Machine à écrire": "Пишущая машинка",
     "Aperçu du texte": "Предпросмотр текста",
     "Taille du texte": "Размер текста",
+    "Fenêtre flottante": "Плавающее окно",
+    "Fenêtre flottante hors de l'app": "Плавающее окно вне приложения",
 ]

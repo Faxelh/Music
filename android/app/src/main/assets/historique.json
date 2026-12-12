@@ -8,6 +8,14 @@
     "titre_ru": "Новое 12 декабря",
     "items": [
       {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : quand vous quittez Music pendant la lecture, une petite fenêtre avec la pochette, le titre et lecture/pause reste au-dessus des autres apps. Vous pouvez la déplacer, la glisser sur le bord ou la fermer. Réglable dans les Réglages, et à ouvrir depuis le menu du lecteur.",
+        "en": "Floating window: when you leave Music while it plays, a small window with the cover, title and play/pause stays above other apps. You can move it, tuck it on the edge or close it. Adjustable in Settings, and can be opened from the player menu.",
+        "es": "Ventana flotante: al salir de Music mientras suena, una pequeña ventana con la portada, el título y reproducir/pausa queda sobre las demás apps. Puedes moverla, esconderla en el borde o cerrarla. Se ajusta en Ajustes y se abre desde el menú del reproductor.",
+        "de": "Schwebendes Fenster: Wenn Sie Music während der Wiedergabe verlassen, bleibt ein kleines Fenster mit Cover, Titel und Wiedergabe/Pause über anderen Apps. Sie können es verschieben, an den Rand schieben oder schließen. In den Einstellungen anpassbar und über das Player-Menü zu öffnen.",
+        "ru": "Плавающее окно: если выйти из Music во время воспроизведения, маленькое окно с обложкой, названием и кнопкой воспроизведения/паузы остаётся поверх других приложений. Его можно перемещать, прятать у края или закрыть. Настраивается в Настройках и открывается из меню плеера."
+      },
+      {
         "plateforme": "tous",
         "texte": "Taille du texte réglable pour toute l'application (de 80 % à 140 %), en plus du choix de la police.",
         "en": "Adjustable text size for the whole app (80% to 140%), in addition to the font choice.",

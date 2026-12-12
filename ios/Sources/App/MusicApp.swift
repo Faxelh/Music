@@ -40,6 +40,8 @@ struct MusicApp: App {
                 .onAppear {
                     // Une icône choisie dans une version précédente peut ne plus exister ici.
                     AppIconOption.repairIfNeeded()
+                    // Fenêtre flottante (image dans l'image) : installée une fois la fenêtre prête.
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { FloatingPlayer.shared.install() }
                     player.onMessage = { text in AppState.shared.show(text, .warn) }
                     if library.loaded { player.restore(from: library) }
                     if MPMediaLibrary.authorizationStatus() == .notDetermined {
