@@ -55,7 +55,7 @@ data class NewVersion(val number: Int, val title: String, val apkUrl: String, va
 }
 
 /**
- * Mises à jour depuis GitHub, comme Elara : chaque compilation publie l'APK dans une Release.
+ * Mises à jour depuis GitHub : chaque compilation publie l'APK dans une Release.
  * L'app compare ce numéro au sien, télécharge l'APK et ouvre l'installateur d'Android.
  */
 object Updater {

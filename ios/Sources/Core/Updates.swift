@@ -12,7 +12,7 @@ struct AvailableVersion: Identifiable, Equatable {
     var id: Int { number }
 }
 
-/// Mises à jour (comme Elara) : chaque compilation GitHub publie l'IPA dans « Releases ».
+/// Mises à jour : chaque compilation GitHub publie l'IPA dans « Releases ».
 /// L'app compare ce numéro au sien et propose la mise à jour : avec SideStore / AltStore
 /// elle s'installe directement, sinon on télécharge l'IPA pour Sideloadly.
 final class Updater: ObservableObject {
