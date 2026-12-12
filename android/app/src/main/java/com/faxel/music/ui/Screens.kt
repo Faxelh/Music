@@ -103,7 +103,7 @@ fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
                     val titleSize = Settings.homeTitleSize.value
                     Text(
                         if (name.isBlank()) greeting else "$greeting, $name",
-                        color = Color.White,
+                        color = Ink,
                         fontSize = (if (name.length > 12) titleSize * 0.8f else titleSize).sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
@@ -112,8 +112,8 @@ fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
                 }
                 IconButton(
                     onClick = { nav.open(Route.Search) },
-                    modifier = Modifier.size(44.dp).clip(CircleShape).background(Color(0xFF1C1C21)),
-                ) { Icon(Icons.Rounded.Search, null, tint = Color.White) }
+                    modifier = Modifier.size(44.dp).clip(CircleShape).background(Surface2),
+                ) { Icon(Icons.Rounded.Search, null, tint = Ink) }
             }
         }
         if (songs.isEmpty()) {
@@ -175,7 +175,7 @@ private fun BigButton(text: String, icon: ImageVector, modifier: Modifier, onCli
         onClick = onClick,
         modifier = modifier.height(50.dp),
         shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1C1C21), contentColor = MaterialTheme.colorScheme.primary),
+        colors = ButtonDefaults.buttonColors(containerColor = Surface2, contentColor = MaterialTheme.colorScheme.primary),
     ) {
         Icon(icon, null)
         Spacer(Modifier.width(6.dp))
@@ -206,7 +206,7 @@ private fun SongCarousel(songs: List<Song>) {
             Column(Modifier.width(130.dp).clickable { PlayerConnection.play(songs, index) }) {
                 Artwork(song, 130.dp, RoundedCornerShape(12.dp))
                 Spacer(Modifier.height(6.dp))
-                Text(song.title, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(song.title, color = Ink, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(song.displayArtist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -218,7 +218,7 @@ fun AlbumCard(album: Album, size: Int, onClick: () -> Unit) {
     Column(Modifier.width(size.dp).clickable(onClick = onClick)) {
         Artwork(album.songs.first(), size.dp, RoundedCornerShape(12.dp))
         Spacer(Modifier.height(6.dp))
-        Text(album.title, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(album.title, color = Ink, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(album.artist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -231,7 +231,7 @@ fun LibraryScreen(nav: Navigator) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             Text(
-                stringResource(R.string.tab_library), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold,
+                stringResource(R.string.tab_library), color = Ink, fontSize = 30.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
             )
         }
@@ -259,7 +259,7 @@ fun LibraryScreen(nav: Navigator) {
                 Artwork(first, 52.dp)
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text(list.name, color = Color.White, fontSize = 16.sp)
+                    Text(list.name, color = Ink, fontSize = 16.sp)
                     Text(pluralStringResource(R.plurals.songs_count, list.songIds.size, list.songIds.size), color = Color.Gray, fontSize = 13.sp)
                 }
             }
@@ -280,11 +280,11 @@ private fun LibraryLink(icon: ImageVector, title: String, count: Int?, onClick: 
     ) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(16.dp))
-        Text(title, color = Color.White, fontSize = 18.sp, modifier = Modifier.weight(1f))
+        Text(title, color = Ink, fontSize = 18.sp, modifier = Modifier.weight(1f))
         if (count != null) Text("$count", color = Color.Gray, fontSize = 15.sp)
         Text("  ›", color = Color.Gray, fontSize = 20.sp)
     }
-    HorizontalDivider(Modifier.padding(start = 58.dp), color = Color.White.copy(alpha = 0.06f))
+    HorizontalDivider(Modifier.padding(start = 58.dp), color = Ink.copy(alpha = 0.06f))
 }
 
 // MARK: Pages intérieures
@@ -300,7 +300,7 @@ private fun PageHeader(title: String, nav: Navigator, actions: @Composable () ->
         IconButton(onClick = { nav.back() }) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = MaterialTheme.colorScheme.primary)
         }
-        Text(title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(title, color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         actions()
     }
 }
@@ -425,7 +425,7 @@ private fun CollectionPage(title: String, subtitle: String, songs: List<Song>, n
             Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Artwork(songs.firstOrNull(), 220.dp, RoundedCornerShape(16.dp))
                 Spacer(Modifier.height(12.dp))
-                Text(title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                Text(title, color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 2)
                 if (subtitle.isNotBlank()) Text(subtitle, color = MaterialTheme.colorScheme.primary, fontSize = 16.sp)
                 val minutes = songs.sumOf { it.duration } / 60000
                 Text(pluralStringResource(R.plurals.songs_count, songs.size, songs.size) + " · $minutes min", color = Color.Gray, fontSize = 13.sp)
@@ -476,7 +476,7 @@ private fun AlbumsPage(nav: Navigator) {
             Column(Modifier.clickable { nav.open(Route.AlbumDetail(album.id)) }) {
                 Artwork(album.songs.first(), 170.dp, RoundedCornerShape(12.dp), Modifier.fillMaxWidth())
                 Spacer(Modifier.height(6.dp))
-                Text(album.title, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(album.title, color = Ink, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(album.artist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -495,7 +495,7 @@ private fun ArtistsPage(nav: Navigator) {
                 Artwork(artist.songs.first(), 52.dp, CircleShape)
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text(artist.name, color = Color.White, fontSize = 16.sp)
+                    Text(artist.name, color = Ink, fontSize = 16.sp)
                     Text(pluralStringResource(R.plurals.songs_count, artist.songs.size, artist.songs.size), color = Color.Gray, fontSize = 13.sp)
                 }
             }
@@ -516,7 +516,7 @@ private fun FoldersPage(nav: Navigator) {
                 Icon(Icons.Rounded.Folder, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp))
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text(name.ifBlank { "/" }, color = Color.White, fontSize = 16.sp)
+                    Text(name.ifBlank { "/" }, color = Ink, fontSize = 16.sp)
                     Text(pluralStringResource(R.plurals.songs_count, songs.size, songs.size), color = Color.Gray, fontSize = 13.sp)
                 }
             }
@@ -542,7 +542,7 @@ private fun PlaylistsPage(nav: Navigator) {
                 Artwork(MusicRepository.playlistSongs(list).firstOrNull(), 52.dp)
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text(list.name, color = Color.White, fontSize = 16.sp)
+                    Text(list.name, color = Ink, fontSize = 16.sp)
                     Text(pluralStringResource(R.plurals.songs_count, list.songIds.size, list.songIds.size), color = Color.Gray, fontSize = 13.sp)
                 }
             }
@@ -623,7 +623,7 @@ private fun SongPickerDialog(exclude: Set<Long>, onDismiss: () -> Unit, onDone: 
                         ) {
                             Artwork(song, 40.dp)
                             Spacer(Modifier.width(10.dp))
-                            Text(song.title, color = if (selected) MaterialTheme.colorScheme.primary else Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                            Text(song.title, color = if (selected) MaterialTheme.colorScheme.primary else Ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                             if (selected) Text("✓", color = MaterialTheme.colorScheme.primary)
                         }
                     }
@@ -653,7 +653,7 @@ fun SearchScreen(nav: Navigator) {
                     IconButton(onClick = { nav.back() }) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = MaterialTheme.colorScheme.primary)
                     }
-                    Text(stringResource(R.string.tab_search), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.tab_search), color = Ink, fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(10.dp))
                 OutlinedTextField(
@@ -664,7 +664,7 @@ fun SearchScreen(nav: Navigator) {
                         if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, null) }
                     },
                     shape = RoundedCornerShape(14.dp),
-                    colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Color(0xFF1C1C21), focusedContainerColor = Color(0xFF1C1C21)),
+                    colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Surface2, focusedContainerColor = Surface2),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -681,7 +681,7 @@ fun SearchScreen(nav: Navigator) {
                 ) {
                     Artwork(artist.songs.first(), 48.dp, CircleShape)
                     Spacer(Modifier.width(12.dp))
-                    Text(artist.name, color = Color.White, fontSize = 16.sp)
+                    Text(artist.name, color = Ink, fontSize = 16.sp)
                 }
             }
         }

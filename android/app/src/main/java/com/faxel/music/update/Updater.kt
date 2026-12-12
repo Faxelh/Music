@@ -1,5 +1,8 @@
 package com.faxel.music.update
 
+import com.faxel.music.ui.Ink
+import com.faxel.music.ui.Surface1
+import com.faxel.music.ui.Surface2
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -273,7 +276,7 @@ fun UpdateSettingsRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.upd_check), color = Color.White, fontSize = 16.sp)
+            Text(stringResource(R.string.upd_check), color = Ink, fontSize = 16.sp)
             Text(
                 stringResource(R.string.upd_installed, Updater.currentVersion),
                 color = Color.Gray, fontSize = 13.sp,

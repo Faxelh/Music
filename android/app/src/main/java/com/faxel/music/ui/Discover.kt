@@ -126,19 +126,19 @@ fun DiscoverScreen(nav: Navigator) {
             Row(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.for_you).uppercase(), color = Color.Gray, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text(stringResource(R.string.tab_discover), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.tab_discover), color = Ink, fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 }
                 Box(
                     Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary)
                         .clickable(enabled = songs.isNotEmpty()) { PlayerConnection.play(songs, shuffled = true) },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Rounded.Shuffle, null, tint = Color.White) }
+                ) { Icon(Icons.Rounded.Shuffle, null, tint = Ink) }
             }
         }
         item {
             Row(
                 Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(44.dp).clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF1C1C21)).clickable { nav.open(Route.Search) }.padding(horizontal = 12.dp),
+                    .background(Surface2).clickable { nav.open(Route.Search) }.padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Rounded.Search, null, tint = Color.Gray)
@@ -405,7 +405,7 @@ private fun RadioTile(song: Song) {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(song.title, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(song.title, color = Ink, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(song.displayArtist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -438,7 +438,7 @@ private fun StatsCard() {
     Column {
     SectionTitle(stringResource(R.string.your_listening), Modifier.padding(top = 10.dp))
     Column(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFF1C1C21)).padding(16.dp),
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Surface2).padding(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Stat(formatMinutes(weekMinutes), stringResource(R.string.this_week))
@@ -459,17 +459,17 @@ private fun StatsCard() {
             }
         }
         if (topArtist != null || top != null) {
-            HorizontalDivider(Modifier.padding(vertical = 10.dp), color = Color.White.copy(alpha = 0.1f))
+            HorizontalDivider(Modifier.padding(vertical = 10.dp), color = Ink.copy(alpha = 0.1f))
             topArtist?.let {
                 Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
                     Text(stringResource(R.string.top_artist), color = Color.Gray, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                    Text(it, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             top?.let { song ->
                 Row(Modifier.fillMaxWidth().clickable { PlayerConnection.play(MusicRepository.mostPlayed) }.padding(vertical = 3.dp)) {
                     Text(stringResource(R.string.top_song), color = Color.Gray, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                    Text(song.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
+                    Text(song.title, color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     Text("  ×${counts[song.id] ?: 0}", color = primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }

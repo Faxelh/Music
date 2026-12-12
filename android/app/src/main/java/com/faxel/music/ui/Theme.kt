@@ -27,10 +27,46 @@ val artworkPalettes = listOf(
 
 fun paletteFor(seed: Long): List<Color> = artworkPalettes[((seed % artworkPalettes.size + artworkPalettes.size) % artworkPalettes.size).toInt()]
 
+/** Mode clair ou sombre (Réglages › Thème), mis à jour par MusicTheme. */
+var isLightTheme by androidx.compose.runtime.mutableStateOf(false)
+
+/** Texte principal, fond, surfaces : suivent le thème clair ou sombre. */
+val Ink: Color get() = if (isLightTheme) Color(0xFF111116) else Color.White
+val Bg: Color get() = if (isLightTheme) Color(0xFFF4F4F8) else Color.Black
+val Surface1: Color get() = if (isLightTheme) Color(0xFFFFFFFF) else Color(0xFF16161A)
+val Surface2: Color get() = if (isLightTheme) Color(0xFFEDEDF2) else Color(0xFF1C1C21)
+
 @Composable
 fun MusicTheme(content: @Composable () -> Unit) {
     val main = accent
-    val scheme = darkColorScheme(
+    val light = when (com.faxel.music.data.Settings.theme.value) {
+        "light" -> true
+        "system" -> !androidx.compose.foundation.isSystemInDarkTheme()
+        else -> false
+    }
+    if (isLightTheme != light) isLightTheme = light
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) {
+        androidx.compose.runtime.SideEffect {
+            val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+            val bars = androidx.core.view.WindowCompat.getInsetsController(window, view)
+            bars.isAppearanceLightStatusBars = light
+            bars.isAppearanceLightNavigationBars = light
+        }
+    }
+    val scheme = if (light) androidx.compose.material3.lightColorScheme(
+        primary = main,
+        secondary = main,
+        tertiary = main,
+        background = Bg,
+        surface = Surface1,
+        surfaceVariant = Surface2,
+        surfaceContainer = Surface1,
+        surfaceContainerHigh = Surface2,
+        onBackground = Ink,
+        onSurface = Ink,
+        onPrimary = Color.White,
+    ) else darkColorScheme(
         primary = main,
         secondary = main,
         tertiary = main,

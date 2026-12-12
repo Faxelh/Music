@@ -1,5 +1,8 @@
 package com.faxel.music.update
 
+import com.faxel.music.ui.Ink
+import com.faxel.music.ui.Surface1
+import com.faxel.music.ui.Surface2
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -145,7 +148,7 @@ object Changelog {
 /** Une mise à jour et ses correctifs. */
 @Composable
 fun ChangeBlock(entry: ChangeEntry, dark: Boolean = true) {
-    val text = if (dark) Color.White else Color.Unspecified
+    val text = if (dark) Ink else Color.Unspecified
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         if (entry.title.isNotBlank()) Text(entry.title, color = text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Text(Changelog.day(entry), color = Color.Gray, fontSize = 12.sp)
@@ -174,11 +177,11 @@ fun ChangelogDialog(onDismiss: () -> Unit) {
             .filter { up -> installed.none { it.date == up.date } }
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = Color(0xFF111114)) {
+        Surface(Modifier.fillMaxSize(), color = com.faxel.music.ui.Bg) {
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.changelog_title), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.changelog_title), color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         Text(
                             AppName.get(context) + " " + Updater.currentVersion,
                             color = Color.Gray, fontSize = 13.sp,
@@ -219,7 +222,7 @@ fun ChangelogRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.changelog_title), color = Color.White, fontSize = 16.sp)
+            Text(stringResource(R.string.changelog_title), color = Ink, fontSize = 16.sp)
             Text(stringResource(R.string.changelog_sub), color = Color.Gray, fontSize = 13.sp)
         }
     }
@@ -231,9 +234,9 @@ fun ChangelogRow() {
 fun WhatsNewDialog(entries: List<ChangeEntry>, onRename: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = Color(0xFF111114)) {
+        Surface(Modifier.fillMaxSize(), color = com.faxel.music.ui.Bg) {
             Column(Modifier.fillMaxSize().padding(20.dp)) {
-                Text(stringResource(R.string.appname_updated_title), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.appname_updated_title), color = Ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                 Text(AppName.get(context) + " " + Updater.currentVersion, color = Color.Gray, fontSize = 14.sp)
                 LazyColumn(Modifier.weight(1f).padding(top = 8.dp)) {
                     entries.forEach { entry -> item { ChangeBlock(entry) } }

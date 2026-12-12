@@ -131,7 +131,7 @@ fun SongRow(
         Column(Modifier.weight(1f)) {
             Text(
                 song.title,
-                color = if (playing) MaterialTheme.colorScheme.primary else Color.White,
+                color = if (playing) MaterialTheme.colorScheme.primary else Ink,
                 fontWeight = if (playing) FontWeight.Bold else FontWeight.Medium,
                 fontSize = 16.sp,
                 maxLines = 1,
@@ -271,7 +271,7 @@ fun EmptyState(title: String, subtitle: String = "", modifier: Modifier = Modifi
     ) {
         Icon(Icons.Rounded.MusicNote, null, tint = Color.Gray, modifier = Modifier.size(48.dp))
         Spacer(Modifier.size(12.dp))
-        Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+        Text(title, color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
         if (subtitle.isNotBlank()) {
             Spacer(Modifier.size(6.dp))
             Text(subtitle, color = Color.Gray, fontSize = 14.sp)
@@ -283,7 +283,7 @@ fun EmptyState(title: String, subtitle: String = "", modifier: Modifier = Modifi
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        color = Color.White,
+        color = Ink,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         modifier = modifier.padding(horizontal = 16.dp, vertical = 10.dp),

@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T01:30:00Z",
+    "titre": "Thème clair Android, sources musique, 2e langue Android, PiP",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Thème : isLightTheme + Ink/Bg/Surface1/Surface2 en getters, lightColorScheme, barres système. Cinevo : IPodLibrary (MPMediaQuery, export m4a en cache à la 1re lecture), MediaStore Audio sur Android, deuxième langue Android (SRT parsé, affiché en haut). Music : timebase PiP."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T00:20:00Z",
     "titre": "Sources / fenêtre ronde",
     "items": [

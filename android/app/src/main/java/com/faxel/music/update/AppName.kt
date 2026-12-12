@@ -1,5 +1,8 @@
 package com.faxel.music.update
 
+import com.faxel.music.ui.Ink
+import com.faxel.music.ui.Surface1
+import com.faxel.music.ui.Surface2
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -100,7 +103,7 @@ fun AppNameRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.appname_title), color = Color.White, fontSize = 16.sp)
+            Text(stringResource(R.string.appname_title), color = Ink, fontSize = 16.sp)
             Text(current, color = Color.Gray, fontSize = 13.sp)
         }
     }

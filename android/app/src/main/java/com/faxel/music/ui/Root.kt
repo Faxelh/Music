@@ -155,9 +155,9 @@ fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
         if (playerOpen) playerOpen = false else nav.back()
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Box(Modifier.fillMaxSize().background(Bg)) {
         Scaffold(
-            containerColor = Color.Black,
+            containerColor = Bg,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
                 Column(Modifier.background(Color(0xF20D0D10))) {
@@ -229,7 +229,7 @@ private fun PermissionGate(onAsk: () -> Unit) {
     ) {
         Artwork(null, 96.dp, RoundedCornerShape(24.dp))
         Spacer(Modifier.height(20.dp))
-        Text(stringResource(R.string.permission_title), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.permission_title), color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.permission_text), color = Color.Gray, fontSize = 15.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
@@ -283,23 +283,23 @@ private fun MiniPlayer(onOpen: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 8.dp, vertical = 6.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF1C1C21))
+            .background(Surface2)
             .clickable(onClick = onOpen),
     ) {
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Artwork(song, 44.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(song.title, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(song.title, color = Ink, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (song.displayArtist.isNotBlank()) {
                     Text(song.displayArtist, color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             IconButton(onClick = { PlayerConnection.toggle() }) {
-                Icon(if (PlayerConnection.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                Icon(if (PlayerConnection.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null, tint = Ink, modifier = Modifier.size(32.dp))
             }
             IconButton(onClick = { PlayerConnection.next() }) {
-                Icon(Icons.Rounded.SkipNext, null, tint = Color.White, modifier = Modifier.size(28.dp))
+                Icon(Icons.Rounded.SkipNext, null, tint = Ink, modifier = Modifier.size(28.dp))
             }
             IconButton(onClick = { com.faxel.music.data.Settings.miniCollapsed.value = true }) {
                 Icon(Icons.Rounded.Remove, str(R.string.mini_bubble), tint = Color.Gray, modifier = Modifier.size(22.dp))
@@ -309,7 +309,7 @@ private fun MiniPlayer(onOpen: () -> Unit) {
             progress = { if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f },
             modifier = Modifier.fillMaxWidth().height(2.dp),
             color = MaterialTheme.colorScheme.primary,
-            trackColor = Color.White.copy(alpha = 0.1f),
+            trackColor = Ink.copy(alpha = 0.1f),
         )
     }
 }

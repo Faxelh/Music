@@ -210,7 +210,7 @@ fun SelectionBar(count: Int, total: Int, onAll: (Boolean) -> Unit, onDone: () ->
                 val tint = when {
                     !action.enabled -> Color.Gray.copy(alpha = 0.5f)
                     action.destructive -> Color(0xFFFF5252)
-                    else -> Color.White
+                    else -> Ink
                 }
                 Column(
                     Modifier.weight(1f).clip(RoundedCornerShape(12.dp))

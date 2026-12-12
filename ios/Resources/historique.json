@@ -8,6 +8,22 @@
     "titre_ru": "Новое 12 декабря",
     "items": [
       {
+        "plateforme": "android",
+        "texte": "Android : mode clair, mode sombre ou comme le téléphone (Réglages › Thème).",
+        "en": "Android: light mode, dark mode or same as the phone (Settings › Theme).",
+        "es": "Android: modo claro, oscuro o como el teléfono (Ajustes › Tema).",
+        "de": "Android: heller Modus, dunkler Modus oder wie das Telefon (Einstellungen › Design).",
+        "ru": "Android: светлая, тёмная тема или как в телефоне (Настройки › Тема)."
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : vrai bouton pause et progression du morceau, au lieu de « En direct ».",
+        "en": "Floating window: a real pause button and song progress, instead of “Live”.",
+        "es": "Ventana flotante: botón de pausa real y progreso de la canción, en lugar de «En directo».",
+        "de": "Schwebendes Fenster: echte Pause-Taste und Fortschritt des Titels statt „Live“.",
+        "ru": "Плавающее окно: настоящая кнопка паузы и прогресс песни вместо «В эфире»."
+      },
+      {
         "plateforme": "ios",
         "texte": "Fenêtre flottante : la pochette s'affiche en cercle, comme la bulle de l'app, dans la plus petite fenêtre qu'iOS autorise.",
         "en": "Floating window: the cover shows as a circle, like the app's bubble, in the smallest window iOS allows.",

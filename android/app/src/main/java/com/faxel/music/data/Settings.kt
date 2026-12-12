@@ -57,6 +57,7 @@ object Settings {
     val accent = StringPref("accent", "FF2D60")
     val coverStyle = StringPref("coverStyle", "square")
     val appFont = StringPref("appFont", "default")
+    val theme = StringPref("theme", "dark")
     val background = StringPref("background", "aurora")
     val visualizer = StringPref("visualizer", "bars")
     val animations = BoolPref("animations", true)
@@ -80,7 +81,7 @@ object Settings {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-        listOf(userName, accent, appFont, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
+        listOf(userName, accent, appFont, theme, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
         listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
         homeTitleSize.load(prefs)

@@ -344,4 +344,8 @@
     <string name="font_serif_mono">Serif-Schreibmaschine</string>
     <string name="text_size">Textgröße</string>
     <string name="size_reset">Standardgröße wiederherstellen</string>
+    <string name="theme_title">Design</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_system">Wie das Telefon</string>
 </resources>

@@ -21,6 +21,9 @@ final class FloatingPlayer: NSObject {
     private var refresh: Timer?
     private var frame: CVPixelBuffer?
     private var renderedKey = ""
+    /// Horloge de la fenêtre : suit la position du morceau, pour afficher la progression
+    /// et un vrai bouton pause (au lieu de « En direct » et d'un bouton stop).
+    private var timebase: CMTimebase?
 
     private var engine: AudioEngine { AudioEngine.shared }
 
@@ -38,6 +41,12 @@ final class FloatingPlayer: NSObject {
         displayLayer.frame = view.bounds
         displayLayer.videoGravity = .resizeAspect
         view.layer.addSublayer(displayLayer)
+        var clock: CMTimebase?
+        CMTimebaseCreateWithSourceClock(allocator: kCFAllocatorDefault, sourceClock: CMClockGetHostTimeClock(), timebaseOut: &clock)
+        if let clock {
+            displayLayer.controlTimebase = clock
+            timebase = clock
+        }
         window.insertSubview(view, at: 0)
         host = view
 
@@ -59,6 +68,12 @@ final class FloatingPlayer: NSObject {
         engine.$queue
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.update() }
+            .store(in: &bag)
+        // Un saut dans le morceau (barre du lecteur, ±15 s) recale la fenêtre.
+        engine.clock.$duration
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.syncClock() }
             .store(in: &bag)
         update()
     }
@@ -93,11 +108,22 @@ final class FloatingPlayer: NSObject {
                 frame = Self.pixelBuffer(from: Self.card(for: song))
             }
         }
+        syncClock()
         enqueue()
-        controller?.invalidatePlaybackState()
         // L'image est renvoyée régulièrement : sans nouvelle image, iOS peut l'effacer.
         refresh?.invalidate()
-        refresh = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in self?.enqueue() }
+        refresh = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            self?.syncClock()
+            self?.enqueue()
+        }
+    }
+
+    /// Recale l'horloge de la fenêtre sur la position et l'état du lecteur.
+    func syncClock() {
+        guard let timebase else { return }
+        CMTimebaseSetTime(timebase, time: CMTime(seconds: engine.clock.currentTime, preferredTimescale: 600))
+        CMTimebaseSetRate(timebase, rate: engine.isPlaying ? Double(engine.rate) : 0)
+        controller?.invalidatePlaybackState()
     }
 
     private func enqueue() {
@@ -107,7 +133,7 @@ final class FloatingPlayer: NSObject {
         CMVideoFormatDescriptionCreateForImageBuffer(allocator: kCFAllocatorDefault, imageBuffer: frame, formatDescriptionOut: &format)
         guard let format else { return }
         var timing = CMSampleTimingInfo(duration: .invalid,
-                                        presentationTimeStamp: CMClockGetTime(CMClockGetHostTimeClock()),
+                                        presentationTimeStamp: timebase.map { CMTimebaseGetTime($0) } ?? CMClockGetTime(CMClockGetHostTimeClock()),
                                         decodeTimeStamp: .invalid)
         var sample: CMSampleBuffer?
         CMSampleBufferCreateReadyWithImageBuffer(allocator: kCFAllocatorDefault, imageBuffer: frame,
@@ -189,13 +215,15 @@ extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
     func pictureInPictureController(_ controller: AVPictureInPictureController, setPlaying playing: Bool) {
         DispatchQueue.main.async {
             if playing { self.engine.resume() } else { self.engine.pause() }
-            controller.invalidatePlaybackState()
+            self.syncClock()
         }
     }
 
     func pictureInPictureControllerTimeRangeForPlayback(_ controller: AVPictureInPictureController) -> CMTimeRange {
-        // Pas de barre de progression : la fenêtre se comporte comme un direct (lecture/pause seulement).
-        CMTimeRange(start: .negativeInfinity, duration: .positiveInfinity)
+        // Durée réelle du morceau : la fenêtre montre la progression et un bouton pause.
+        let duration = engine.clock.duration
+        guard duration > 0 else { return CMTimeRange(start: .negativeInfinity, duration: .positiveInfinity) }
+        return CMTimeRange(start: .zero, duration: CMTime(seconds: duration, preferredTimescale: 600))
     }
 
     func pictureInPictureControllerIsPlaybackPaused(_ controller: AVPictureInPictureController) -> Bool {
@@ -209,6 +237,7 @@ extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
         DispatchQueue.main.async {
             let target = max(0, self.engine.clock.currentTime + skipInterval.seconds)
             self.engine.seek(to: target)
+            self.syncClock()
             completionHandler()
         }
     }

@@ -122,7 +122,7 @@ fun SettingsScreen() {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
             Text(
-                stringResource(R.string.tab_settings), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold,
+                stringResource(R.string.tab_settings), color = Ink, fontSize = 30.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
             )
         }
@@ -164,7 +164,7 @@ fun SettingsScreen() {
         item { Group(stringResource(R.string.appearance)) }
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Text(stringResource(R.string.accent_color), color = Color.White, fontSize = 16.sp)
+                Text(stringResource(R.string.accent_color), color = Ink, fontSize = 16.sp)
                 Spacer(Modifier.size(10.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(Settings.accents) { hex ->
@@ -174,12 +174,19 @@ fun SettingsScreen() {
                                 .size(38.dp)
                                 .clip(CircleShape)
                                 .background(colorFromHex(hex))
-                                .border(if (selected) 3.dp else 0.dp, Color.White, CircleShape)
+                                .border(if (selected) 3.dp else 0.dp, Ink, CircleShape)
                                 .clickable { Settings.accent.value = hex },
                         )
                     }
                 }
             }
+        }
+        item {
+            ChoiceRow(
+                stringResource(R.string.theme_title),
+                listOf("dark" to R.string.theme_dark, "light" to R.string.theme_light, "system" to R.string.theme_system),
+                Settings.theme.value,
+            ) { Settings.theme.value = it }
         }
         item { ChoiceRow(stringResource(R.string.font_title), fontStyles, Settings.appFont.value) { Settings.appFont.value = it } }
         item {
@@ -204,14 +211,14 @@ fun SettingsScreen() {
         item { SwitchRow(stringResource(R.string.lyrics_auto), Settings.lyricsAuto.value) { Settings.lyricsAuto.value = it } }
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Text(stringResource(R.string.lyrics_size) + " : ${Settings.lyricsSize.value.toInt()}", color = Color.White, fontSize = 16.sp)
+                Text(stringResource(R.string.lyrics_size) + " : ${Settings.lyricsSize.value.toInt()}", color = Ink, fontSize = 16.sp)
                 Slider(Settings.lyricsSize.value, { Settings.lyricsSize.value = it }, valueRange = 10f..40f)
             }
         }
 
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Text(stringResource(R.string.home_title_size) + " : ${Settings.homeTitleSize.value.toInt()}", color = Color.White, fontSize = 16.sp)
+                Text(stringResource(R.string.home_title_size) + " : ${Settings.homeTitleSize.value.toInt()}", color = Ink, fontSize = 16.sp)
                 Slider(Settings.homeTitleSize.value, { Settings.homeTitleSize.value = it }, valueRange = 10f..40f)
             }
         }
@@ -263,7 +270,7 @@ private fun SettingRow(title: String, value: String, onClick: () -> Unit) {
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, color = Color.White, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        Text(title, color = Ink, fontSize = 16.sp, modifier = Modifier.weight(1f))
         Text(value, color = Color.Gray, fontSize = 15.sp)
         Spacer(Modifier.width(6.dp))
         Text("›", color = Color.Gray, fontSize = 20.sp)
@@ -276,7 +283,7 @@ private fun SwitchRow(title: String, value: Boolean, onChange: (Boolean) -> Unit
         Modifier.fillMaxWidth().clickable { onChange(!value) }.padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, color = Color.White, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        Text(title, color = Ink, fontSize = 16.sp, modifier = Modifier.weight(1f))
         Switch(value, onChange)
     }
 }
@@ -378,8 +385,8 @@ fun SizeSlider(
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(title, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
-            Text(label(value), color = Color.White.copy(alpha = 0.6f), fontSize = 15.sp)
+            Text(title, color = Ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
+            Text(label(value), color = Ink.copy(alpha = 0.6f), fontSize = 15.sp)
         }
         Slider(value = value.coerceIn(range.start, range.endInclusive), onValueChange = onChange, valueRange = range)
         if (kotlin.math.abs(value - default) > 0.01f) {
