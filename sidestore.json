@@ -1,0 +1,9 @@
+{
+  "name": "Music",
+  "bundleIdentifier": "com.faxel.music",
+  "developerName": "Faxel Kwadio",
+  "subtitle": "Votre musique, avec des ambiances, des paroles et un son soigné",
+  "tintColor": "7C5CFF",
+  "category": "entertainment",
+  "description": "Music lit votre propre musique (fichiers importés, envoyés par Wi-Fi depuis l'ordinateur, ou l'app Musique de l'iPhone) avec un lecteur soigné et des outils que les autres lecteurs n'ont pas.\n\nÉCOUTER\n• Pochettes animées, fonds d'ambiance et visualiseurs (barres, rubans de lumière, orbite…).\n• Volume égalisé entre les morceaux, fondu enchaîné, silences sautés au début et à la fin.\n• Égaliseur, vitesse et tonalité, boucle A–B, minuterie de sommeil, mode voiture.\n\nDÉCOUVRIR\n• Analyse de la bibliothèque : tempo, énergie, ambiances (Calme, Concentration, Sport, Fête, Nuit).\n• Suite automatique : quand la file se termine, Music enchaîne un morceau proche.\n• Récapitulatif d'écoute, jeux musicaux et morceaux les plus écoutés.\n\nPAROLES\n• Paroles synchronisées, génération automatique à partir du chant, mode karaoké.\n\nRANGER\n• Playlists, dossiers, favoris, import depuis Fichiers, transfert Wi-Fi, sauvegarde et restauration.\n\nTout se fait sur votre iPhone, sans compte et sans publicité."
+}
