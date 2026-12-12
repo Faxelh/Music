@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T13:51:44Z",
+    "titre": "Nouveauté n°9 : coupe-silence",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "iOS : AudioEngine.audibleRange() (8 s début / 12 s fin, seuil 0,004, copie AVAudioFile), départ au premier son, fin anticipée via silenceEnd dans l'horloge (sauf boucle A–B et répétition d'un titre). Android : ExoPlayer.skipSilenceEnabled + Settings.skipSilence."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:37:11Z",
     "titre": "Nouveauté n°8 : mode voiture",
     "items": [

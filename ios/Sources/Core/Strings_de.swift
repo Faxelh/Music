@@ -597,4 +597,5 @@ let DE: [String: String] = [
     "Orbite": "Umlaufbahn",
     "Mode voiture": "Automodus",
     "Glissez pour changer de morceau, touchez pour mettre en pause.": "Wischen zum Titelwechsel, tippen zum Pausieren.",
+    "Sauter les silences (début et fin)": "Stille überspringen (Anfang und Ende)",
 ]

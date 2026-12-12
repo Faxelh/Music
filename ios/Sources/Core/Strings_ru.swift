@@ -597,4 +597,5 @@ let RU: [String: String] = [
     "Orbite": "Орбита",
     "Mode voiture": "Режим автомобиля",
     "Glissez pour changer de morceau, touchez pour mettre en pause.": "Проведите, чтобы сменить трек, коснитесь для паузы.",
+    "Sauter les silences (début et fin)": "Пропускать тишину (начало и конец)",
 ]

@@ -327,4 +327,5 @@
     <string name="vis_line">Ligne lumineuse</string>
     <string name="car_mode">Mode voiture</string>
     <string name="car_hint">Glissez pour changer de morceau, touchez pour mettre en pause.</string>
+    <string name="skip_silence">Sauter les silences</string>
 </resources>

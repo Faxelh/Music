@@ -325,4 +325,5 @@
     <string name="vis_line">Glowing line</string>
     <string name="car_mode">Car mode</string>
     <string name="car_hint">Swipe to change track, tap to pause.</string>
+    <string name="skip_silence">Skip silences</string>
 </resources>

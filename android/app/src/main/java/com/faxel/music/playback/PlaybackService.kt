@@ -1,5 +1,7 @@
 package com.faxel.music.playback
 
+import com.faxel.music.data.Settings
+
 import android.app.PendingIntent
 import android.content.Intent
 import androidx.media3.common.AudioAttributes
@@ -29,6 +31,8 @@ class PlaybackService : MediaSessionService() {
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
         player = exo
+        // Coupe-silence intégré à ExoPlayer : les blancs sont sautés pendant la lecture.
+        exo.skipSilenceEnabled = Settings.skipSilence.value
         AudioFx.attach(exo.audioSessionId)
         exo.addListener(object : Player.Listener {
             override fun onAudioSessionIdChanged(audioSessionId: Int) {

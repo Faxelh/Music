@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T13:51:44Z",
+    "titre": "Sauter les silences",
+    "titre_en": "Skip silences",
+    "titre_es": "Saltar silencios",
+    "titre_de": "Stille überspringen",
+    "titre_ru": "Пропуск тишины",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Les blancs au début et à la fin des morceaux sont sautés : la musique démarre tout de suite et le morceau suivant arrive sans attente. Réglage « Sauter les silences » pour le désactiver.",
+        "en": "Blank parts at the start and end of tracks are skipped: the music starts straight away and the next track comes without waiting. Turn it off with the “Skip silences” setting.",
+        "es": "Se saltan los silencios al principio y al final de las canciones: la música empieza enseguida y la siguiente canción llega sin espera. Se desactiva con el ajuste «Saltar silencios».",
+        "de": "Stille am Anfang und Ende der Titel wird übersprungen: Die Musik startet sofort und der nächste Titel kommt ohne Wartezeit. Mit der Einstellung „Stille überspringen“ abschaltbar.",
+        "ru": "Тишина в начале и в конце треков пропускается: музыка начинается сразу, следующий трек идёт без паузы. Отключается настройкой «Пропускать тишину»."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:37:11Z",
     "titre": "Mode voiture",
     "titre_en": "Car mode",

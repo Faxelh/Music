@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 /// Réglages : profil, apparence, lecteur, paroles, son, bibliothèque.
 struct SettingsView: View {
+    @AppStorage("skipSilence") private var skipSilence = true
     @ObservedObject private var analysis = AudioAnalysis.shared
     @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
     @State private var autoQueue = AutoQueue.enabled
@@ -321,6 +322,9 @@ struct SettingsView: View {
                         .foregroundColor(.secondary)
                 }
                 Slider(value: Binding(get: { player.crossfade }, set: { player.setCrossfade($0) }), in: 0...12, step: 1)
+            }
+            Toggle(isOn: $skipSilence) {
+                SettingsLabel(title: L("Sauter les silences (début et fin)"), icon: "forward.end.alt.fill", color: .mint)
             }
             if analysis.running {
                 VStack(alignment: .leading, spacing: 6) {

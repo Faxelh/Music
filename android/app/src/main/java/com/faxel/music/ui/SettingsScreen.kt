@@ -115,6 +115,10 @@ fun SettingsScreen() {
             SwitchRow(stringResource(R.string.normalize_volume), Settings.normalizeVolume.value) {
                 Settings.normalizeVolume.value = it
             }
+            SwitchRow(stringResource(R.string.skip_silence), Settings.skipSilence.value) {
+                Settings.skipSilence.value = it
+                com.faxel.music.playback.PlaybackService.player?.skipSilenceEnabled = it
+            }
             SettingRow(
                 stringResource(R.string.analyze_library),
                 if (AudioAnalysis.running) "${(AudioAnalysis.progress * 100).toInt()} %" else "${AudioAnalysis.traits.size}",

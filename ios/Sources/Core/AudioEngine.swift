@@ -111,6 +111,60 @@ final class AudioEngine: NSObject, ObservableObject {
     private var file: AVAudioFile?
     private var connectedFormat: AVAudioFormat?
     private var startFrame: AVAudioFramePosition = 0
+    /// Coupe-silence : fin du son utile du morceau (0 = jusqu'au bout).
+    private var silenceEnd: Double = 0
+
+    /// Réglage « Sauter les silences » (début et fin des morceaux).
+    static var skipSilence: Bool {
+        UserDefaults.standard.object(forKey: "skipSilence") as? Bool ?? true
+    }
+
+    /// Début et fin du son utile, en secondes : on lit au plus les 8 premières et les
+    /// 12 dernières secondes, dans une copie du fichier (sans toucher à la lecture).
+    private static func audibleRange(of url: URL) -> (start: Double, end: Double)? {
+        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        let format = file.processingFormat
+        let rate = format.sampleRate
+        let total = file.length
+        guard total > AVAudioFramePosition(rate * 20) else { return nil }
+        let chunk: AVAudioFrameCount = 4096
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: chunk) else { return nil }
+        let threshold: Float = 0.004   // environ −48 dB
+
+        func loud(_ buffer: AVAudioPCMBuffer) -> Int? {
+            guard let data = buffer.floatChannelData else { return nil }
+            let frames = Int(buffer.frameLength)
+            for i in 0..<frames {
+                for c in 0..<Int(format.channelCount) where abs(data[c][i]) > threshold { return i }
+            }
+            return nil
+        }
+        // Début : premier échantillon audible dans les 8 premières secondes.
+        var start = 0.0
+        file.framePosition = 0
+        let headLimit = AVAudioFramePosition(rate * 8)
+        while file.framePosition < headLimit {
+            let at = file.framePosition
+            guard (try? file.read(into: buffer, frameCount: chunk)) != nil, buffer.frameLength > 0 else { break }
+            if let index = loud(buffer) {
+                start = Double(at + AVAudioFramePosition(index)) / rate
+                break
+            }
+            start = Double(file.framePosition) / rate
+        }
+        // Fin : dernier passage audible dans les 12 dernières secondes.
+        var end = Double(total) / rate
+        file.framePosition = max(0, total - AVAudioFramePosition(rate * 12))
+        var lastLoud: AVAudioFramePosition = -1
+        while file.framePosition < total {
+            let at = file.framePosition
+            guard (try? file.read(into: buffer, frameCount: chunk)) != nil, buffer.frameLength > 0 else { break }
+            if loud(buffer) != nil { lastLoud = at + AVAudioFramePosition(buffer.frameLength) }
+        }
+        if lastLoud > 0 { end = Double(lastLoud) / rate + 0.3 }
+        // Pas plus de 8 s retirées au début : au-delà, c'est une intro calme voulue.
+        return (min(start, 8), max(end, start + 10))
+    }
     private var pausedTime: Double = 0
     private var generation = 0
     private var original: [Song] = []
@@ -600,6 +654,12 @@ final class AudioEngine: NSObject, ObservableObject {
         }
         duration = Double(opened.length) / format.sampleRate
         applyTrackGain(for: song)
+        // Coupe-silence : on démarre au premier son, on passe au suivant après le dernier.
+        silenceEnd = 0
+        if AudioEngine.skipSilence, let range = AudioEngine.audibleRange(of: song.url) {
+            if time < 0.05, range.start > 0.4 { time = max(0, range.start - 0.1) }
+            if range.end < duration - 1.5 { silenceEnd = range.end }
+        }
         let begin = min(max(0, time), max(0, duration - 0.5))
         schedule(from: AVAudioFramePosition(begin * format.sampleRate))
         pausedTime = begin
@@ -753,6 +813,13 @@ final class AudioEngine: NSObject, ObservableObject {
             // Fin du morceau détectée par la position (au cas où iOS n'envoie pas le rappel).
             if self.duration > 1, self.currentTime >= self.duration - 0.05, self.node.isPlaying {
                 AudioLog.add("Fin du morceau n°\(self.index + 1) (position)")
+                self.finished()
+                return
+            }
+            // Coupe-silence : le reste du morceau n'est que du silence.
+            if self.silenceEnd > 0, self.currentTime >= self.silenceEnd, self.node.isPlaying,
+               self.loopA == nil, self.repeatMode != .one {
+                AudioLog.add("Fin du morceau n°\(self.index + 1) (silence)")
                 self.finished()
                 return
             }

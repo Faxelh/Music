@@ -325,4 +325,5 @@
     <string name="vis_line">Leuchtlinie</string>
     <string name="car_mode">Automodus</string>
     <string name="car_hint">Wischen zum Titelwechsel, tippen zum Pausieren.</string>
+    <string name="skip_silence">Stille überspringen</string>
 </resources>

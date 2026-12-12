@@ -325,4 +325,5 @@
     <string name="vis_line">Línea luminosa</string>
     <string name="car_mode">Modo coche</string>
     <string name="car_hint">Desliza para cambiar de canción, toca para pausar.</string>
+    <string name="skip_silence">Saltar silencios</string>
 </resources>

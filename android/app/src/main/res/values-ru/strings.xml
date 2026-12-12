@@ -327,4 +327,5 @@
     <string name="vis_line">Светящаяся линия</string>
     <string name="car_mode">Режим автомобиля</string>
     <string name="car_hint">Проведите, чтобы сменить трек, коснитесь для паузы.</string>
+    <string name="skip_silence">Пропускать тишину</string>
 </resources>
