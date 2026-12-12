@@ -323,4 +323,6 @@
     <string name="vis_rainbow">Arcoíris</string>
     <string name="vis_aurora">Cintas de luz</string>
     <string name="vis_line">Línea luminosa</string>
+    <string name="car_mode">Modo coche</string>
+    <string name="car_hint">Desliza para cambiar de canción, toca para pausar.</string>
 </resources>

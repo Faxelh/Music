@@ -596,4 +596,6 @@ let EN: [String: String] = [
     "Rétablir la taille par défaut": "Reset to the default size",
     "Rubans de lumière": "Light ribbons",
     "Orbite": "Orbit",
+    "Mode voiture": "Car mode",
+    "Glissez pour changer de morceau, touchez pour mettre en pause.": "Swipe to change track, tap to pause.",
 ]

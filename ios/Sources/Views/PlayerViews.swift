@@ -186,6 +186,7 @@ struct NowPlayingView: View {
     @State private var heartBurst = false
     @State private var showTuning = false
     @State private var showKaraoke = false
+    @State private var showCar = false
     @State private var infoSong: Song?
 
     var body: some View {
@@ -256,6 +257,10 @@ struct NowPlayingView: View {
             PlaybackTuningView()
                 .environmentObject(player)
                 .presentationDetents([.height(430)])
+        }
+        .fullScreenCover(isPresented: $showCar) {
+            CarModeView()
+                .environmentObject(player)
         }
         .fullScreenCover(isPresented: $showKaraoke) {
             KaraokeView()
@@ -331,6 +336,11 @@ struct NowPlayingView: View {
                             showKaraoke = true
                         } label: {
                             Label(L("Mode karaoké"), systemImage: "music.mic")
+                        }
+                        Button {
+                            showCar = true
+                        } label: {
+                            Label(L("Mode voiture"), systemImage: "car.fill")
                         }
                         Button {
                             infoSong = song

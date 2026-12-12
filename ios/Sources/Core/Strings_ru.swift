@@ -595,4 +595,6 @@ let RU: [String: String] = [
     "Rétablir la taille par défaut": "Вернуть размер по умолчанию",
     "Rubans de lumière": "Световые ленты",
     "Orbite": "Орбита",
+    "Mode voiture": "Режим автомобиля",
+    "Glissez pour changer de morceau, touchez pour mettre en pause.": "Проведите, чтобы сменить трек, коснитесь для паузы.",
 ]

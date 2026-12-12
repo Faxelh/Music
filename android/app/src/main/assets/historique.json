@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T13:37:11Z",
+    "titre": "Mode voiture",
+    "titre_en": "Car mode",
+    "titre_es": "Modo coche",
+    "titre_de": "Automodus",
+    "titre_ru": "Режим автомобиля",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nouveau mode voiture, dans le menu « … » du lecteur : écran sombre, très gros boutons, glisser pour changer de morceau, toucher pour mettre en pause, et annonce du titre à voix haute (désactivable). L'écran reste allumé.",
+        "en": "New car mode, in the player's “…” menu: dark screen, very large buttons, swipe to change track, tap to pause, and the title read aloud (can be turned off). The screen stays on.",
+        "es": "Nuevo modo coche, en el menú «…» del reproductor: pantalla oscura, botones muy grandes, deslizar para cambiar de canción, tocar para pausar y anuncio del título en voz alta (desactivable). La pantalla queda encendida.",
+        "de": "Neuer Automodus im „…“-Menü des Players: dunkler Bildschirm, sehr große Tasten, Wischen zum Titelwechsel, Tippen zum Pausieren und Ansage des Titels (abschaltbar). Der Bildschirm bleibt an.",
+        "ru": "Новый режим автомобиля в меню «…» плеера: тёмный экран, очень большие кнопки, свайп для смены трека, касание для паузы и озвучивание названия (можно выключить). Экран не гаснет."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T11:09:52Z",
     "titre": "Un seul panneau sur l'écran verrouillé",
     "titre_en": "A single panel on the lock screen",

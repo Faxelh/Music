@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T13:37:11Z",
+    "titre": "Nouveauté n°8 : mode voiture",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "iOS : CarModeView (fullScreenCover, DragGesture ±80, AVSpeechSynthesizer en @State, isIdleTimerDisabled). Android : CarModeScreen (Dialog plein écran, detectHorizontalDragGestures ±120, TextToSpeech, keepScreenOn), entrées dans les menus du lecteur."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T11:09:52Z",
     "titre": "Suppression de l'extension MusicWidget (Activité en direct)",
     "items": [

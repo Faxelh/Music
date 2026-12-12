@@ -127,6 +127,7 @@ fun PlayerScreen(onClose: () -> Unit) {
     var showSpeed by remember { mutableStateOf(false) }
     var showLyricsSearch by remember { mutableStateOf(false) }
     var showInfo by remember { mutableStateOf(false) }
+    var showCar by remember { mutableStateOf(false) }
     val (position, duration) = rememberPosition()
 
     LaunchedEffect(song.id) { LyricsStore.load(song, Settings.lyricsAuto.value) }
@@ -149,6 +150,7 @@ fun PlayerScreen(onClose: () -> Unit) {
                     onLyricsSearch = { showLyricsSearch = true },
                     onTuning = { showSpeed = true },
                     onInfo = { showInfo = true },
+                    onCar = { showCar = true },
                 )
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     if (showLyrics) {
@@ -194,6 +196,7 @@ fun PlayerScreen(onClose: () -> Unit) {
     if (showSleep) SleepSheet(onDismiss = { showSleep = false })
     if (showSpeed) SpeedSheet(onDismiss = { showSpeed = false })
     if (showInfo) InfoSheet(song, onDismiss = { showInfo = false })
+    if (showCar) CarModeScreen(onClose = { showCar = false })
     if (showLyricsSearch) LyricsSearchSheet(song, onDismiss = { showLyricsSearch = false })
 }
 
@@ -300,7 +303,7 @@ private fun PlayerBackground(song: Song) {
 // MARK: En-tête
 
 @Composable
-private fun PlayerHeader(song: Song, onClose: () -> Unit, onLyricsSearch: () -> Unit, onTuning: () -> Unit, onInfo: () -> Unit) {
+private fun PlayerHeader(song: Song, onClose: () -> Unit, onLyricsSearch: () -> Unit, onTuning: () -> Unit, onInfo: () -> Unit, onCar: () -> Unit = {}) {
     var menu by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         CircleButton(Icons.Rounded.KeyboardArrowDown, onClose)
@@ -332,6 +335,7 @@ private fun PlayerHeader(song: Song, onClose: () -> Unit, onLyricsSearch: () -> 
                 )
                 DropdownMenuItem(text = { Text(stringResource(R.string.speed_pitch)) }, onClick = { menu = false; onTuning() })
                 DropdownMenuItem(text = { Text(stringResource(R.string.info)) }, onClick = { menu = false; onInfo() })
+                DropdownMenuItem(text = { Text(stringResource(R.string.car_mode)) }, onClick = { menu = false; onCar() })
                 HorizontalDivider()
                 MenuGroup(stringResource(R.string.cover_style), coverStyles, Settings.coverStyle.value) { Settings.coverStyle.value = it }
                 HorizontalDivider()
