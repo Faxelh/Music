@@ -95,7 +95,8 @@ Développeur autodidacte, je crée des applications utiles pour mon quotidien et
 ## 🚀 Mes projets
 | Projet | Description |
 |---|---|
-| [**Cinevo**](https://github.com/Faxelh/Cinevo) | Application iPhone et Android : navigateur avec téléchargement intégré, lecteur vidéo/audio, bibliothèque |
+| [**Elara**](https://github.com/Faxelh/elara) | Application iPhone : lecteur vidéo/audio, dossier privé, compression, transfert Wi‑Fi |
+| [**Faxel**](https://github.com/Faxelh/Faxel) | Application iPhone et Android : navigateur avec téléchargement intégré, lecteur vidéo/audio, bibliothèque |
 
 ## 🛠️ Technologies
 ![Swift](https://img.shields.io/badge/Swift-FA7343?style=flat&logo=swift&logoColor=white)

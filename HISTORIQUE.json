@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T19:57:58Z",
+    "titre": "Grille récente : Menu(primaryAction:) au lieu de contextMenu",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "contextMenu dans une ligne de List : aperçu toujours de la première cellule. Remplacé par Menu { SongMenu } label: { CoverTile } primaryAction: { lecture }."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:59:42Z",
     "titre": "contextMenu avec preview dédié",
     "items": [

@@ -41,8 +41,11 @@ struct LibraryView: View {
                         LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)],
                                   alignment: .leading, spacing: 18) {
                             ForEach(Array(recent.enumerated()), id: \.element.id) { index, song in
-                                Button {
-                                    player.play(recent, start: index)
+                                // Menu plutôt que menu contextuel : dans une liste, iOS prenait toute la
+                                // grille comme aperçu (et toujours le premier morceau). Toucher = lire,
+                                // maintenir = le menu de CE morceau.
+                                Menu {
+                                    SongMenu(song: song)
                                 } label: {
                                     GeometryReader { geometry in
                                         CoverTile(title: song.title, subtitle: song.displayArtist, size: geometry.size.width) {
@@ -50,22 +53,12 @@ struct LibraryView: View {
                                         }
                                     }
                                     .aspectRatio(0.78, contentMode: .fit)
+                                } primaryAction: {
+                                    player.play(recent, start: index)
                                 }
+                                .menuStyle(.button)
                                 .buttonStyle(.plain)
-                                // Dans une liste, iOS soulève toute la ligne (la grille entière) :
-                                // la forme d'aperçu limite l'effet au seul morceau touché.
-                                // Aperçu dédié : dans une liste, iOS soulèverait sinon toute la grille.
-                                .contextMenu {
-                                    SongMenu(song: song)
-                                } preview: {
-                                    VStack(alignment: .leading, spacing: 8) {
-                                        SongArtwork(song: song, size: 260, radius: 16)
-                                        Text(song.title).font(.system(size: 16, weight: .semibold)).lineLimit(2)
-                                        Text(song.displayArtist).font(.system(size: 13)).foregroundColor(.secondary)
-                                    }
-                                    .padding(14)
-                                    .frame(width: 288)
-                                }
+                                .tint(.primary)
                             }
                         }
                         .padding(.vertical, 6)

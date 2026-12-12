@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T19:57:58Z",
+    "titre": "Menu du bon morceau dans « Ajoutés récemment »",
+    "titre_en": "The right track's menu in “Recently added”",
+    "titre_es": "El menú de la canción correcta en «Añadidos recientemente»",
+    "titre_de": "Das Menü des richtigen Titels unter „Zuletzt hinzugefügt“",
+    "titre_ru": "Меню нужного трека в «Недавно добавленных»",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "« Ajoutés récemment » : maintenir un élément ouvre maintenant le menu de cet élément-là, juste à côté de lui. Avant, l'aperçu montrait toujours le premier élément de la grille.",
+        "en": "“Recently added”: holding an item now opens the menu for that very item, right next to it. Before, the preview always showed the first item of the grid.",
+        "es": "«Añadidos recientemente»: mantener pulsado un elemento abre ahora el menú de ese elemento, justo a su lado. Antes, la vista previa mostraba siempre el primer elemento de la cuadrícula.",
+        "de": "„Zuletzt hinzugefügt“: Langes Drücken öffnet jetzt das Menü genau dieses Elements direkt daneben. Vorher zeigte die Vorschau immer das erste Element des Rasters.",
+        "ru": "«Недавно добавленные»: долгое нажатие теперь открывает меню именно этого элемента рядом с ним. Раньше предпросмотр всегда показывал первый элемент сетки."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T13:59:42Z",
     "titre": "Appui long corrigé",
     "titre_en": "Long press fixed",
