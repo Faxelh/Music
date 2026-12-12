@@ -55,9 +55,9 @@ struct LocalImage: View {
             image = cached
             return
         }
-        let wanted = url
-        ImageCache.shared.load(wanted) { loaded in
-            if wanted == url { image = loaded }
+        image = nil
+        ImageCache.shared.load(url) { loaded in
+            image = loaded
         }
     }
 }
@@ -78,7 +78,9 @@ struct Artwork: View {
                 .font(.system(size: (size ?? 160) * 0.34, weight: .semibold))
                 .foregroundColor(.white.opacity(0.9))
             if let url = url {
-                LocalImage(url: url, version: library.artworkVersion)
+                // Une vue par image : un chargement en retard ne peut plus afficher
+                // la pochette d'un autre morceau.
+                LocalImage(url: url, version: library.artworkVersion).id(url)
             }
         }
         .frame(width: size, height: size)

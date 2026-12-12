@@ -1,4 +1,5 @@
 import AVFoundation
+import ImageIO
 import MediaPlayer
 import SwiftUI
 import UIKit
@@ -1053,6 +1054,29 @@ final class ImageCache {
     static let shared = ImageCache()
     private let cache = NSCache<NSString, UIImage>()
 
+    private init() {
+        cache.countLimit = 300
+        cache.totalCostLimit = 60 * 1024 * 1024
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification,
+                                               object: nil, queue: .main) { [weak self] _ in
+            self?.cache.removeAllObjects()
+        }
+    }
+
+    /// Image réduite à 800 px au plus : une pochette 3000×3000 ne prend plus 36 Mo en mémoire.
+    private static func thumbnail(_ url: URL) -> UIImage? {
+        let options = [kCGImageSourceShouldCache: false] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, options) else { return nil }
+        let thumb: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: 800,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumb as CFDictionary) else { return nil }
+        return UIImage(cgImage: image)
+    }
+
     func image(_ url: URL) -> UIImage? {
         cache.object(forKey: url.path as NSString)
     }
@@ -1063,10 +1087,10 @@ final class ImageCache {
             return
         }
         DispatchQueue.global(qos: .userInitiated).async {
-            let raw = UIImage(contentsOfFile: url.path)
-            let image = raw?.preparingForDisplay() ?? raw
+            let image = ImageCache.thumbnail(url) ?? UIImage(contentsOfFile: url.path)
             if let image = image {
-                self.cache.setObject(image, forKey: url.path as NSString)
+                let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 1
+                self.cache.setObject(image, forKey: url.path as NSString, cost: cost)
             }
             DispatchQueue.main.async { completion(image) }
         }

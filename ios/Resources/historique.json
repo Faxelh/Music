@@ -1,509 +1,527 @@
 [
- {
-  "date": "2026-12-11T19:30:10Z",
-  "titre": "L'historique suit la langue choisie dans l'app",
-  "titre_en": "The changelog follows the language chosen in the app",
-  "titre_es": "El historial sigue el idioma elegido en la app",
-  "titre_de": "Der Verlauf folgt der in der App gewählten Sprache",
-  "titre_ru": "История следует языку, выбранному в приложении",
-  "items": [
-   {
-    "texte": "Sur Android, les nouveautés suivaient la langue du téléphone et non celle choisie dans l'app : en mettant l'app en allemand, le contenu restait en anglais. Elles suivent désormais le choix fait dans les Réglages.",
-    "en": "On Android, the changelog followed the phone's language rather than the one chosen in the app: setting the app to German left the content in English. It now follows the choice made in Settings.",
-    "es": "En Android, las novedades seguían el idioma del teléfono y no el elegido en la app: al poner la app en alemán, el contenido se quedaba en inglés. Ahora siguen la elección hecha en los Ajustes.",
-    "de": "Unter Android folgten die Neuerungen der Telefonsprache statt der in der App gewählten: bei Deutsch blieb der Inhalt auf Englisch. Jetzt folgen sie der Wahl in den Einstellungen.",
-    "ru": "На Android новости следовали языку телефона, а не выбранному в приложении: при немецком содержимое оставалось английским. Теперь они следуют выбору в настройках.",
-    "plateforme": "android"
-   }
-  ]
- },
- {
-  "date": "2026-12-11T18:53:40Z",
-  "titre": "L'historique parle votre langue",
-  "titre_en": "The changelog speaks your language",
-  "titre_es": "El historial habla tu idioma",
-  "titre_de": "Der Verlauf spricht Ihre Sprache",
-  "titre_ru": "История говорит на вашем языке",
-  "items": [
-   {
-    "texte": "Les nouveautés étaient écrites en français même quand l'app est dans une autre langue. Elles s'affichent désormais dans la langue choisie.",
-    "en": "The changelog entries were written in French even when the app is in another language. They now appear in the chosen language.",
-    "es": "Las novedades estaban escritas en francés aunque la app estuviera en otro idioma. Ahora se muestran en el idioma elegido.",
-    "de": "Die Neuerungen waren auf Französisch geschrieben, auch wenn die App in einer anderen Sprache lief. Jetzt erscheinen sie in der gewählten Sprache.",
-    "ru": "Новости были на французском, даже когда приложение на другом языке. Теперь они отображаются на выбранном языке."
-   },
-   {
-    "texte": "Les entrées les plus récentes sont traduites en anglais, espagnol, allemand et russe. Les plus anciennes restent en français.",
-    "en": "The most recent entries are translated into English, Spanish, German and Russian. Older ones stay in French.",
-    "es": "Las entradas más recientes están traducidas al inglés, español, alemán y ruso. Las más antiguas siguen en francés.",
-    "de": "Die neuesten Einträge sind ins Englische, Spanische, Deutsche und Russische übersetzt. Ältere bleiben auf Französisch.",
-    "ru": "Самые свежие записи переведены на английский, испанский, немецкий и русский. Более старые остаются на французском."
-   }
-  ]
- },
- {
-  "date": "2026-12-11T18:23:12Z",
-  "titre": "Traductions complètes",
-  "items": [
-   {
-    "texte": "Les petites lignes qui restaient en français quand l'app est dans une autre langue sont désormais traduites : messages d'erreur, boutons de la conversion audio, de la compression, du doublage et de la traduction des sous-titres.",
-    "en": "The small lines that stayed in French when the app is in another language are now translated: error messages and the buttons of the library clean-up and the mini player.",
-    "es": "Las líneas pequeñas que quedaban en francés cuando la app está en otro idioma ya están traducidas: mensajes de error y botones de la limpieza de la biblioteca y del mini reproductor.",
-    "de": "Die kleinen Zeilen, die auf Französisch blieben, wenn die App in einer anderen Sprache läuft, sind jetzt übersetzt: Fehlermeldungen sowie die Schaltflächen des Mediathek-Aufräumens und des Mini-Players.",
-    "ru": "Мелкие строки, остававшиеся на французском при другом языке приложения, переведены: сообщения об ошибках и кнопки очистки библиотеки и мини-плеера."
-   },
-   {
-    "texte": "Seuls les noms de langues, les noms de dossiers et deux messages techniques restent tels quels.",
-    "en": "Only language names, folder names and two technical messages stay as they are.",
-    "es": "Solo los nombres de idiomas, los nombres de carpetas y dos mensajes técnicos quedan igual.",
-    "de": "Nur Sprachnamen, Ordnernamen und zwei technische Meldungen bleiben unverändert.",
-    "ru": "Без изменений остаются только названия языков, имена папок и два технических сообщения."
-   }
-  ],
-  "titre_en": "Full translations",
-  "titre_es": "Traducciones completas",
-  "titre_de": "Vollständige Übersetzungen",
-  "titre_ru": "Полные переводы"
- },
- {
-  "date": "2026-12-11T16:33:25Z",
-  "titre": "Écrans allégés et taille du titre réglable",
-  "items": [
-   {
-    "texte": "Les petites lignes d'explication sous les titres et les réglages sont retirées, sur iPhone comme sur Android. Tout est expliqué ici, dans l'historique.",
-    "en": "The small explanation lines under the titles and the settings are removed, on iPhone and on Android. Everything is explained here, in the changelog.",
-    "es": "Las pequeñas líneas de explicación bajo los títulos y los ajustes se han quitado, en iPhone y en Android. Todo se explica aquí, en el historial.",
-    "de": "Die kleinen Erklärzeilen unter den Titeln und den Einstellungen sind entfernt, auf iPhone wie auf Android. Alles wird hier erklärt, im Verlauf.",
-    "ru": "Мелкие пояснения под заголовками и настройками убраны и на iPhone, и на Android. Всё объясняется здесь, в истории."
-   },
-   {
-    "texte": "La taille du titre de l'accueil se règle dans les Réglages, sur les deux plateformes.",
-    "en": "The home title size is set in Settings, on both platforms.",
-    "es": "El tamaño del título del inicio se ajusta en los Ajustes, en ambas plataformas.",
-    "de": "Die Größe des Starttitels wird in den Einstellungen gesetzt, auf beiden Plattformen.",
-    "ru": "Размер заголовка главного экрана задаётся в настройках на обеих платформах."
-   },
-   {
-    "texte": "Sur tablette et en paysage, le contenu reste dans une colonne centrée plutôt qu'étiré.",
-    "en": "On a tablet and in landscape, the content stays in a centred column instead of being stretched.",
-    "es": "En tableta y en horizontal, el contenido se queda en una columna centrada en vez de estirarse.",
-    "de": "Auf dem Tablet und im Querformat bleibt der Inhalt in einer zentrierten Spalte, statt gedehnt zu werden.",
-    "ru": "На планшете и в альбомной ориентации содержимое остаётся в центральной колонке, а не растягивается."
-   }
-  ],
-  "titre_en": "Lighter screens and an adjustable title size",
-  "titre_es": "Pantallas más limpias y tamaño del título ajustable",
-  "titre_de": "Schlankere Bildschirme und einstellbare Titelgröße",
-  "titre_ru": "Более лёгкие экраны и настраиваемый размер заголовка"
- },
- {
-  "date": "2026-12-11T16:17:44Z",
-  "titre": "Écran verrouillé : le bouton suit enfin la musique",
-  "items": [
-   {
-    "texte": "Sur l'écran verrouillé, le bouton du panneau Music montrait l'inverse de la réalité : une pause affichait le signe de lecture, et inversement. Il correspond maintenant exactement au panneau de l'iPhone juste au-dessus.",
-    "en": "On the lock screen, the Music panel button showed the opposite of reality: a pause displayed the play sign, and the other way round. It now matches the iPhone panel just above it exactly.",
-    "es": "En la pantalla bloqueada, el botón del panel de Music mostraba lo contrario de la realidad: una pausa mostraba el signo de reproducción, y al revés. Ahora coincide exactamente con el panel del iPhone justo encima.",
-    "de": "Auf dem Sperrbildschirm zeigte die Taste des Music-Panels das Gegenteil der Wirklichkeit: eine Pause zeigte das Wiedergabezeichen und umgekehrt. Jetzt stimmt sie genau mit dem iPhone-Panel darüber überein.",
-    "ru": "На экране блокировки кнопка панели Music показывала обратное: при паузе отображался значок воспроизведения, и наоборот. Теперь она точно совпадает с панелью iPhone выше."
-   }
-  ],
-  "titre_en": "Lock screen: the button finally follows the music",
-  "titre_es": "Pantalla bloqueada: el botón por fin sigue la música",
-  "titre_de": "Sperrbildschirm: die Taste folgt endlich der Musik",
-  "titre_ru": "Экран блокировки: кнопка наконец следует за музыкой"
- },
- {
-  "date": "2026-12-11T07:02:15Z",
-  "titre": "Corrections",
-  "items": [
-   {
-    "texte": "Le panneau de l'écran verrouillé suit enfin la lecture : le bouton passe en pause en même temps que celui d'iOS, et ne reste plus bloqué.",
-    "plateforme": "iOS",
-    "en": "The lock screen panel finally follows playback: the button switches to pause at the same time as the iOS one, and no longer gets stuck.",
-    "es": "El panel de la pantalla bloqueada por fin sigue la reproducción: el botón pasa a pausa a la vez que el de iOS y ya no se queda bloqueado.",
-    "de": "Das Sperrbildschirm-Panel folgt endlich der Wiedergabe: die Taste wechselt gleichzeitig mit der von iOS auf Pause und bleibt nicht mehr hängen.",
-    "ru": "Панель на экране блокировки наконец следует за воспроизведением: кнопка переключается на паузу одновременно с кнопкой iOS и больше не застревает."
-   },
-   {
-    "texte": "Appui long sur un morceau : le menu était trop long et se faisait couper en bas. Les actions sont rangées en « Ajouter à… » et « Modifier… », l'essentiel reste visible d'un coup.",
-    "plateforme": "iOS",
-    "en": "Long press on a track: the menu was too long and got cut off at the bottom. The actions are grouped into “Add to…” and “Edit…”, and the essentials stay visible at once.",
-    "es": "Pulsación larga sobre una canción: el menú era demasiado largo y se cortaba abajo. Las acciones se agrupan en «Añadir a…» y «Editar…», y lo esencial queda visible de una vez.",
-    "de": "Langes Drücken auf einen Titel: das Menü war zu lang und wurde unten abgeschnitten. Die Aktionen sind in „Hinzufügen zu…“ und „Bearbeiten…“ gruppiert, das Wesentliche bleibt auf einen Blick sichtbar.",
-    "ru": "Долгое нажатие на трек: меню было слишком длинным и обрезалось снизу. Действия сгруппированы в «Добавить в…» и «Изменить…», главное видно сразу."
-   }
-  ],
-  "titre_en": "Fixes",
-  "titre_es": "Correcciones",
-  "titre_de": "Korrekturen",
-  "titre_ru": "Исправления"
- },
- {
-  "date": "2026-12-11T05:38:36Z",
-  "titre": "Des icônes vraiment différentes",
-  "items": [
-   {
-    "texte": "Les 16 icônes sont redessinées, chacune avec son propre dessin : vinyle, casque, cassette, micro, note, double croche, onde, spectre, cœur, égaliseur… au lieu des mêmes barres en seize couleurs.",
-    "en": "The 16 icons are redrawn, each with its own design: vinyl, headphones, cassette, microphone, note, semiquaver, wave, spectrum, heart, equaliser… instead of the same bars in sixteen colours.",
-    "es": "Los 16 iconos se han rediseñado, cada uno con su dibujo: vinilo, auriculares, casete, micrófono, nota, semicorchea, onda, espectro, corazón, ecualizador… en vez de las mismas barras en dieciséis colores.",
-    "de": "Die 16 Symbole sind neu gezeichnet, jedes mit eigenem Motiv: Schallplatte, Kopfhörer, Kassette, Mikrofon, Note, Sechzehntel, Welle, Spektrum, Herz, Equalizer… statt derselben Balken in sechzehn Farben.",
-    "ru": "16 значков перерисованы, у каждого свой рисунок: винил, наушники, кассета, микрофон, нота, шестнадцатая, волна, спектр, сердце, эквалайзер… вместо одинаковых полос в шестнадцати цветах."
-   },
-   {
-    "texte": "Le choix se fait dans Réglages › Icône de l'application, sur iPhone comme sur Android.",
-    "en": "The choice is made in Settings › App icon, on iPhone and on Android.",
-    "es": "La elección se hace en Ajustes › Icono de la aplicación, en iPhone y en Android.",
-    "de": "Die Auswahl erfolgt in Einstellungen › App-Symbol, auf iPhone wie auf Android.",
-    "ru": "Выбор делается в «Настройки › Значок приложения», на iPhone и на Android."
-   }
-  ],
-  "titre_en": "Truly different icons",
-  "titre_es": "Iconos realmente distintos",
-  "titre_de": "Wirklich unterschiedliche Symbole",
-  "titre_ru": "По-настоящему разные значки"
- },
- {
-  "date": "2026-12-11T05:32:09Z",
-  "titre": "Pour maintenant",
-  "items": [
-   {
-    "texte": "Un bouton qui lance ce qui vous va à cette heure-ci : calme au réveil, concentration le matin, énergie l'après-midi, fête le soir, nuit tard. Le choix mêle l'ambiance de l'heure à vos titres les plus écoutés et à vos favoris, donc il vous ressemble.",
-    "en": "A button that plays what suits this hour: calm on waking, focus in the morning, energy in the afternoon, party in the evening, night late on. The choice mixes the mood of the hour with your most played tracks and your favourites, so it sounds like you.",
-    "es": "Un botón que lanza lo que te va a esta hora: calma al despertar, concentración por la mañana, energía por la tarde, fiesta al anochecer, noche a última hora. La elección mezcla el ambiente de la hora con tus canciones más escuchadas y tus favoritos, así que se te parece.",
-    "de": "Eine Taste, die spielt, was zu dieser Stunde passt: ruhig beim Aufwachen, konzentriert am Morgen, energisch am Nachmittag, Party am Abend, Nacht spät. Die Auswahl mischt die Stimmung der Stunde mit Ihren meistgehörten Titeln und Favoriten und klingt daher nach Ihnen.",
-    "ru": "Кнопка, которая включает то, что подходит этому часу: спокойствие утром, сосредоточенность днём, энергия после обеда, вечеринка вечером, ночь поздно. Выбор сочетает настроение часа с вашими самыми слушаемыми треками и избранным, поэтому он похож на вас."
-   }
-  ],
-  "titre_en": "For right now",
-  "titre_es": "Para ahora mismo",
-  "titre_de": "Für jetzt",
-  "titre_ru": "Прямо сейчас"
- },
- {
-  "date": "2026-12-11T05:25:51Z",
-  "titre": "Parcours : Montée en puissance et Endormissement",
-  "items": [
-   {
-    "texte": "Deux nouvelles tuiles dans Découvrir. « Montée en puissance » enchaîne vos morceaux du plus lent au plus rapide, par petits pas, sans cassure entre deux titres, comme le ferait un DJ.",
-    "en": "Two new tiles in Discover. “Build-up” chains your tracks from the slowest to the fastest, in small steps, with no break between two titles, as a DJ would.",
-    "es": "Dos mosaicos nuevos en Descubrir. «Subida» encadena tus canciones de la más lenta a la más rápida, a pequeños pasos, sin cortes entre dos títulos, como haría un DJ.",
-    "de": "Zwei neue Kacheln in Entdecken. „Steigerung“ reiht Ihre Titel vom langsamsten zum schnellsten in kleinen Schritten aneinander, ohne Bruch zwischen zwei Stücken, wie ein DJ es täte.",
-    "ru": "Две новые плитки в «Открытия». «Разгон» выстраивает треки от самого медленного к самому быстрому небольшими шагами, без разрыва между композициями, как сделал бы диджей."
-   },
-   {
-    "texte": "« Endormissement » fait l'inverse : le tempo redescend doucement et la lecture se met en pause au bout d'une heure, en baissant le son avant de s'arrêter.",
-    "en": "“Wind-down” does the opposite: the tempo comes down gently and playback pauses after an hour, lowering the sound before it stops.",
-    "es": "«Adormecimiento» hace lo contrario: el tempo baja suavemente y la reproducción se pausa al cabo de una hora, bajando el sonido antes de parar.",
-    "de": "„Einschlafen“ macht das Gegenteil: das Tempo sinkt sanft, und die Wiedergabe pausiert nach einer Stunde, wobei der Ton vorher leiser wird.",
-    "ru": "«Засыпание» делает обратное: темп плавно снижается, а через час воспроизведение останавливается, приглушая звук перед паузой."
-   }
-  ],
-  "titre_en": "Journeys: Build-up and Wind-down",
-  "titre_es": "Trayectos: Subida y Adormecimiento",
-  "titre_de": "Reisen: Steigerung und Einschlafen",
-  "titre_ru": "Маршруты: разгон и засыпание"
- },
- {
-  "date": "2026-12-11T05:02:28Z",
-  "titre": "Ambiances et volume égalisé sur Android",
-  "items": [
-   {
-    "texte": "Music écoute vos morceaux pour mesurer leur tempo, leur énergie et leur volume, puis les range en Calme, Concentration, Sport, Fête et Nuit. L'analyse se lance depuis Découvrir ou les Réglages, et rien ne sort du téléphone.",
-    "plateforme": "Android",
-    "en": "Music listens to your tracks to measure their tempo, energy and volume, then sorts them into Calm, Focus, Sport, Party and Night. The analysis starts from Discover or Settings, and nothing leaves the phone.",
-    "es": "Music escucha tus canciones para medir su tempo, su energía y su volumen, y luego las ordena en Calma, Concentración, Deporte, Fiesta y Noche. El análisis se lanza desde Descubrir o los Ajustes y nada sale del teléfono.",
-    "de": "Music hört Ihre Titel ab, um Tempo, Energie und Lautstärke zu messen, und ordnet sie dann in Ruhe, Konzentration, Sport, Party und Nacht ein. Die Analyse startet aus Entdecken oder den Einstellungen, und nichts verlässt das Telefon.",
-    "ru": "Music прослушивает треки, измеряя темп, энергию и громкость, и раскладывает их по категориям «Спокойствие», «Концентрация», «Спорт», «Вечеринка» и «Ночь». Анализ запускается из «Открытий» или настроек, и ничто не покидает телефон."
-   },
-   {
-    "texte": "Volume égalisé : tous les morceaux sortent au même niveau, fini la main sur le bouton du volume entre deux titres.",
-    "plateforme": "Android",
-    "en": "Levelled volume: all tracks come out at the same level, no more reaching for the volume button between two titles.",
-    "es": "Volumen igualado: todas las canciones salen al mismo nivel, se acabó tocar el botón de volumen entre dos títulos.",
-    "de": "Angeglichene Lautstärke: alle Titel kommen auf gleichem Pegel, kein Griff mehr zur Lautstärketaste zwischen zwei Stücken.",
-    "ru": "Выровненная громкость: все треки звучат на одном уровне, больше не нужно тянуться к регулятору между композициями."
-   }
-  ],
-  "titre_en": "Moods and levelled volume on Android",
-  "titre_es": "Ambientes y volumen igualado en Android",
-  "titre_de": "Stimmungen und angeglichene Lautstärke auf Android",
-  "titre_ru": "Настроения и выровненная громкость на Android"
- },
- {
-  "date": "2026-12-10T22:17:32Z",
-  "titre": "Écouter autrement",
-  "items": [
-   {
-    "texte": "Ambiances : l'app écoute vos morceaux et mesure leur tempo, leur énergie et leur brillance, puis les range en Calme, Concentration, Sport, Fête et Nuit.",
-    "plateforme": "iOS",
-    "en": "Moods: the app listens to your tracks and measures their tempo, energy and brightness, then sorts them into Calm, Focus, Sport, Party and Night.",
-    "es": "Ambientes: la app escucha tus canciones y mide su tempo, su energía y su brillo, y luego las ordena en Calma, Concentración, Deporte, Fiesta y Noche.",
-    "de": "Stimmungen: die App hört Ihre Titel ab, misst Tempo, Energie und Brillanz und ordnet sie in Ruhe, Konzentration, Sport, Party und Nacht ein.",
-    "ru": "Настроения: приложение слушает треки, измеряет темп, энергию и яркость и раскладывает их по «Спокойствию», «Концентрации», «Спорту», «Вечеринке» и «Ночи»."
-   },
-   {
-    "texte": "Suite automatique : quand la file se termine, la musique continue avec un titre proche du dernier joué, au lieu de s'arrêter.",
-    "en": "Automatic continuation: when the queue ends, the music continues with a track close to the last one played, instead of stopping.",
-    "es": "Continuación automática: cuando la cola termina, la música sigue con una canción parecida a la última, en vez de pararse.",
-    "de": "Automatische Fortsetzung: wenn die Warteschlange endet, läuft die Musik mit einem ähnlichen Titel weiter, statt aufzuhören.",
-    "ru": "Автопродолжение: когда очередь кончается, музыка продолжается треком, близким к последнему, вместо остановки."
-   },
-   {
-    "texte": "Fondu enchaîné réglable entre deux morceaux, et volume égalisé pour que tout sorte au même niveau.",
-    "plateforme": "iOS",
-    "en": "Adjustable crossfade between two tracks, and levelled volume so everything comes out at the same level.",
-    "es": "Fundido encadenado ajustable entre dos canciones y volumen igualado para que todo salga al mismo nivel.",
-    "de": "Einstellbare Überblendung zwischen zwei Titeln und angeglichene Lautstärke, damit alles gleich laut kommt.",
-    "ru": "Настраиваемое перекрёстное затухание между треками и выровненная громкость, чтобы всё звучало одинаково."
-   },
-   {
-    "texte": "Mode karaoké : la voix d'origine est fortement baissée et la tonalité se règle de −6 à +6 demi-tons pour chanter dans votre voix.",
-    "en": "Karaoke mode: the original voice is strongly lowered and the key is adjustable from −6 to +6 semitones so you can sing in your own range.",
-    "es": "Modo karaoke: la voz original se baja mucho y el tono se ajusta de −6 a +6 semitonos para cantar en tu registro.",
-    "de": "Karaoke-Modus: die Originalstimme wird stark abgesenkt und die Tonart von −6 bis +6 Halbtönen eingestellt, damit Sie in Ihrer Lage singen können.",
-    "ru": "Режим караоке: оригинальный голос сильно приглушается, а тональность настраивается от −6 до +6 полутонов, чтобы петь в своём диапазоне."
-   }
-  ],
-  "titre_en": "Listening differently",
-  "titre_es": "Escuchar de otra manera",
-  "titre_de": "Anders hören",
-  "titre_ru": "Слушать иначе"
- },
- {
-  "date": "2026-12-10T12:00:00Z",
-  "titre": "Jouer avec sa bibliothèque",
-  "items": [
-   {
-    "texte": "Duel de morceaux : deux titres, vous choisissez le préféré, et votre top personnel se précise à chaque duel.",
-    "plateforme": "iOS",
-    "en": "Track duel: two titles, you pick the one you prefer, and your personal chart sharpens with every duel.",
-    "es": "Duelo de canciones: dos títulos, eliges el preferido y tu top personal se afina en cada duelo.",
-    "de": "Titel-Duell: zwei Stücke, Sie wählen das liebere, und Ihre persönliche Rangliste wird mit jedem Duell schärfer.",
-    "ru": "Дуэль треков: два названия, вы выбираете любимое, и ваш личный топ уточняется с каждой дуэлью."
-   },
-   {
-    "texte": "Devinez le titre : dix extraits de votre bibliothèque, quatre réponses possibles, trois niveaux de difficulté.",
-    "plateforme": "iOS",
-    "en": "Guess the title: ten excerpts from your library, four possible answers, three difficulty levels.",
-    "es": "Adivina el título: diez fragmentos de tu biblioteca, cuatro respuestas posibles, tres niveles de dificultad.",
-    "de": "Errate den Titel: zehn Ausschnitte aus Ihrer Mediathek, vier mögliche Antworten, drei Schwierigkeitsgrade.",
-    "ru": "Угадай название: десять отрывков из вашей библиотеки, четыре варианта ответа, три уровня сложности."
-   },
-   {
-    "texte": "Mon récap : temps d'écoute, série de jours, artiste n°1 et top 3, à partager.",
-    "plateforme": "iOS",
-    "en": "My recap: listening time, day streak, top artist and top 3, ready to share.",
-    "es": "Mi resumen: tiempo de escucha, racha de días, artista nº 1 y top 3, para compartir.",
-    "de": "Mein Rückblick: Hörzeit, Tagesserie, Künstler Nr. 1 und Top 3, zum Teilen.",
-    "ru": "Мой итог: время прослушивания, серия дней, артист №1 и топ-3, готовые к отправке."
-   }
-  ],
-  "titre_en": "Playing with your library",
-  "titre_es": "Jugar con tu biblioteca",
-  "titre_de": "Mit der Mediathek spielen",
-  "titre_ru": "Играть со своей библиотекой"
- },
- {
-  "date": "2026-12-10T12:00:00Z",
-  "titre": "Paroles",
-  "items": [
-   {
-    "texte": "Collez vos paroles et l'app pose elle-même le minutage de chaque ligne, sans changer un seul mot de votre texte.",
-    "plateforme": "iOS",
-    "en": "Paste your lyrics and the app sets the timing of each line itself, without changing a single word of your text.",
-    "es": "Pega tu letra y la app pone ella misma los tiempos de cada línea, sin cambiar ni una palabra de tu texto.",
-    "de": "Fügen Sie Ihren Text ein, und die App setzt das Timing jeder Zeile selbst, ohne ein einziges Wort zu ändern.",
-    "ru": "Вставьте текст, и приложение само расставит тайминг каждой строки, не изменив ни слова."
-   },
-   {
-    "texte": "Les paroles défilent toutes seules, y compris en mode karaoké.",
-    "en": "The lyrics scroll on their own, karaoke mode included.",
-    "es": "La letra se desplaza sola, también en modo karaoke.",
-    "de": "Der Text läuft von selbst mit, auch im Karaoke-Modus.",
-    "ru": "Текст прокручивается сам, в том числе в режиме караоке."
-   }
-  ],
-  "titre_en": "Lyrics",
-  "titre_es": "Letras",
-  "titre_de": "Liedtexte",
-  "titre_ru": "Тексты песен"
- },
- {
-  "date": "2026-12-10T12:00:00Z",
-  "titre": "Écran verrouillé et commandes",
-  "items": [
-   {
-    "texte": "Panneau Music sur l'écran verrouillé avec Favori, Aléatoire et Répéter, et un bouton qui ne reste plus bloqué quand vous mettez en pause.",
-    "plateforme": "iOS",
-    "en": "A Music panel on the lock screen with Favourite, Shuffle and Repeat, and a button that no longer gets stuck when you pause.",
-    "es": "Panel de Music en la pantalla bloqueada con Favorito, Aleatorio y Repetir, y un botón que ya no se queda bloqueado al pausar.",
-    "de": "Ein Music-Panel auf dem Sperrbildschirm mit Favorit, Zufall und Wiederholen und eine Taste, die beim Pausieren nicht mehr hängen bleibt.",
-    "ru": "Панель Music на экране блокировки с «Избранным», «Перемешать» и «Повтор», и кнопка, которая больше не застревает при паузе."
-   },
-   {
-    "texte": "Les morceaux sans pochette en reçoivent une, dessinée par l'app.",
-    "en": "Tracks with no artwork get one, drawn by the app.",
-    "es": "Las canciones sin carátula reciben una, dibujada por la app.",
-    "de": "Titel ohne Cover bekommen eines, von der App gezeichnet.",
-    "ru": "Трекам без обложки приложение рисует свою."
-   }
-  ],
-  "titre_en": "Lock screen and controls",
-  "titre_es": "Pantalla bloqueada y controles",
-  "titre_de": "Sperrbildschirm und Bedienelemente",
-  "titre_ru": "Экран блокировки и управление"
- },
- {
-  "date": "2026-12-10T12:00:00Z",
-  "titre": "Vos données",
-  "items": [
-   {
-    "texte": "Sauvegarde complète de vos favoris, playlists, écoutes et statistiques dans un fichier, à restaurer sur un autre téléphone.",
-    "en": "A full backup of your favourites, playlists, plays and statistics in one file, to restore on another phone.",
-    "es": "Copia de seguridad completa de tus favoritos, listas, escuchas y estadísticas en un archivo, para restaurar en otro teléfono.",
-    "de": "Vollständige Sicherung Ihrer Favoriten, Playlists, Wiedergaben und Statistiken in einer Datei, zum Wiederherstellen auf einem anderen Telefon.",
-    "ru": "Полная резервная копия избранного, плейлистов, прослушиваний и статистики в одном файле для восстановления на другом телефоне."
-   },
-   {
-    "texte": "Nettoyage de la bibliothèque : doublons et fichiers illisibles repérés et retirés.",
-    "en": "Library clean-up: duplicates and unreadable files spotted and removed.",
-    "es": "Limpieza de la biblioteca: duplicados y archivos ilegibles detectados y retirados.",
-    "de": "Mediathek aufräumen: Duplikate und unlesbare Dateien werden erkannt und entfernt.",
-    "ru": "Очистка библиотеки: дубликаты и нечитаемые файлы находятся и удаляются."
-   }
-  ],
-  "titre_en": "Your data",
-  "titre_es": "Tus datos",
-  "titre_de": "Ihre Daten",
-  "titre_ru": "Ваши данные"
- },
- {
-  "date": "2026-12-10T12:00:00Z",
-  "titre": "Apparence et icônes",
-  "items": [
-   {
-    "texte": "Le choix de l'icône existe aussi sur Android : Réglages › Icône de l'application.",
-    "plateforme": "Android",
-    "en": "The icon choice exists on Android too: Settings › App icon.",
-    "es": "La elección de icono también existe en Android: Ajustes › Icono de la aplicación.",
-    "de": "Die Symbolauswahl gibt es auch auf Android: Einstellungen › App-Symbol.",
-    "ru": "Выбор значка есть и на Android: «Настройки › Значок приложения»."
-   },
-   {
-    "texte": "Dix-sept icônes au choix dans Réglages › Icône de l'application, avec un aperçu de chacune.",
-    "en": "Seventeen icons to choose from in Settings › App icon, with a preview of each.",
-    "es": "Diecisiete iconos a elegir en Ajustes › Icono de la aplicación, con vista previa de cada uno.",
-    "de": "Siebzehn Symbole zur Auswahl in Einstellungen › App-Symbol, mit Vorschau für jedes.",
-    "ru": "Семнадцать значков на выбор в «Настройки › Значок приложения», с предпросмотром каждого."
-   },
-   {
-    "texte": "Bulle flottante du lecteur, et mode clair revu partout.",
-    "en": "A floating player bubble, and light mode revised throughout.",
-    "es": "Burbuja flotante del reproductor y modo claro revisado en todas partes.",
-    "de": "Schwebende Player-Blase und überarbeiteter heller Modus überall.",
-    "ru": "Плавающий пузырь плеера и переработанный светлый режим везде."
-   }
-  ],
-  "titre_en": "Appearance and icons",
-  "titre_es": "Apariencia e iconos",
-  "titre_de": "Erscheinungsbild und Symbole",
-  "titre_ru": "Оформление и значки"
- },
- {
-  "date": "2026-12-09T12:00:00Z",
-  "titre": "Le lecteur",
-  "items": [
-   {
-    "texte": "Reprise exacte à l'endroit où vous aviez arrêté un morceau.",
-    "en": "Exact resume at the point where you stopped a track.",
-    "es": "Reanudación exacta en el punto donde paraste una canción.",
-    "de": "Genaues Fortsetzen an der Stelle, an der Sie einen Titel angehalten haben.",
-    "ru": "Точное возобновление с того места, где вы остановили трек."
-   },
-   {
-    "texte": "Coupe d'un extrait audio, vitesse et tonalité réglables, boucle A–B.",
-    "en": "Cutting an audio excerpt, adjustable speed and key, A–B loop.",
-    "es": "Recorte de un fragmento de audio, velocidad y tono ajustables, bucle A–B.",
-    "de": "Ausschneiden eines Audioausschnitts, einstellbare Geschwindigkeit und Tonart, A–B-Schleife.",
-    "ru": "Вырезка аудиоотрывка, настраиваемые скорость и тональность, петля A–B."
-   }
-  ],
-  "titre_en": "The player",
-  "titre_es": "El reproductor",
-  "titre_de": "Der Player",
-  "titre_ru": "Плеер"
- },
- {
-  "date": "2026-10-15T12:00:00Z",
-  "titre": "Bibliothèque et découverte",
-  "items": [
-   {
-    "texte": "Sélection de plusieurs morceaux pour les envoyer dans Fichiers, les partager, les ajouter à une playlist ou à la file.",
-    "en": "Selecting several tracks to send them to Files, share them, or add them to a playlist or the queue.",
-    "es": "Selección de varias canciones para enviarlas a Archivos, compartirlas o añadirlas a una lista o a la cola.",
-    "de": "Auswahl mehrerer Titel, um sie nach Dateien zu senden, zu teilen oder einer Playlist bzw. der Warteschlange hinzuzufügen.",
-    "ru": "Выбор нескольких треков, чтобы отправить их в «Файлы», поделиться или добавить в плейлист либо очередь."
-   },
-   {
-    "texte": "Onglet Découvrir avec vos plus écoutés et vos statistiques.",
-    "en": "A Discover tab with your most played and your statistics.",
-    "es": "Pestaña Descubrir con tus más escuchados y tus estadísticas.",
-    "de": "Entdecken-Tab mit Ihren meistgehörten Titeln und Ihren Statistiken.",
-    "ru": "Вкладка «Открытия» с самыми слушаемыми треками и статистикой."
-   }
-  ],
-  "titre_en": "Library and discovery",
-  "titre_es": "Biblioteca y descubrimiento",
-  "titre_de": "Mediathek und Entdecken",
-  "titre_ru": "Библиотека и открытия"
- },
- {
-  "date": "2026-10-15T12:00:00Z",
-  "titre": "Mises à jour dans l'application",
-  "items": [
-   {
-    "texte": "L'app signale elle-même une nouvelle version et affiche l'historique des nouveautés.",
-    "en": "The app announces a new version itself and shows the changelog.",
-    "es": "La app avisa ella misma de una nueva versión y muestra el historial de novedades.",
-    "de": "Die App meldet eine neue Version selbst und zeigt den Verlauf der Neuerungen.",
-    "ru": "Приложение само сообщает о новой версии и показывает историю обновлений."
-   },
-   {
-    "texte": "Nom de l'application modifiable.",
-    "en": "The application name can be changed.",
-    "es": "El nombre de la aplicación se puede cambiar.",
-    "de": "Der Name der Anwendung ist änderbar.",
-    "ru": "Имя приложения можно изменить."
-   }
-  ],
-  "titre_en": "Updates inside the application",
-  "titre_es": "Actualizaciones en la aplicación",
-  "titre_de": "Updates in der Anwendung",
-  "titre_ru": "Обновления внутри приложения"
- },
- {
-  "date": "2026-10-10T12:00:00Z",
-  "titre": "Les débuts",
-  "items": [
-   {
-    "texte": "Première version : bibliothèque, lecteur, playlists, favoris et égaliseur.",
-    "en": "First version: library, player, playlists, favourites and equaliser.",
-    "es": "Primera versión: biblioteca, reproductor, listas, favoritos y ecualizador.",
-    "de": "Erste Version: Mediathek, Player, Playlists, Favoriten und Equalizer.",
-    "ru": "Первая версия: библиотека, плеер, плейлисты, избранное и эквалайзер."
-   },
-   {
-    "texte": "Version Android, en plus de l'iPhone.",
-    "en": "Android version, alongside the iPhone one.",
-    "es": "Versión Android, además de la de iPhone.",
-    "de": "Android-Version, zusätzlich zur iPhone-Fassung.",
-    "ru": "Версия для Android в дополнение к iPhone."
-   }
-  ],
-  "titre_en": "The beginnings",
-  "titre_es": "Los inicios",
-  "titre_de": "Die Anfänge",
-  "titre_ru": "Начало"
- }
+  {
+    "date": "2026-12-12T09:20:39Z",
+    "titre": "Pochettes justes et app plus légère",
+    "titre_en": "Correct covers and a lighter app",
+    "titre_es": "Portadas correctas y app más ligera",
+    "titre_de": "Richtige Cover und leichtere App",
+    "titre_ru": "Правильные обложки и более лёгкое приложение",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "En faisant défiler vite, une pochette encore en chargement pouvait s'afficher sur un autre morceau. Chaque morceau garde maintenant sa propre pochette. Les pochettes sont aussi réduites à la taille de l'écran avant d'être gardées en mémoire (une grande pochette prenait jusqu'à 36 Mo), et la mémoire est libérée si l'iPhone en manque.",
+        "en": "When scrolling fast, a cover still loading could show on another song. Each song now keeps its own cover. Covers are also shrunk to screen size before being kept in memory (a large cover took up to 36 MB), and memory is freed when the iPhone runs low.",
+        "es": "Al desplazarse rápido, una portada que aún cargaba podía aparecer en otra canción. Ahora cada canción conserva su propia portada. Las portadas también se reducen al tamaño de la pantalla antes de guardarse en memoria (una portada grande ocupaba hasta 36 MB), y la memoria se libera si el iPhone anda escaso.",
+        "de": "Beim schnellen Scrollen konnte ein noch ladendes Cover bei einem anderen Titel erscheinen. Jeder Titel behält jetzt sein eigenes Cover. Cover werden außerdem vor dem Speichern auf Bildschirmgröße verkleinert (ein großes Cover belegte bis zu 36 MB), und Speicher wird freigegeben, wenn das iPhone knapp wird.",
+        "ru": "При быстрой прокрутке ещё загружавшаяся обложка могла показаться у другого трека. Теперь у каждого трека своя обложка. Обложки также уменьшаются до размера экрана перед сохранением в памяти (большая обложка занимала до 36 МБ), а память освобождается, когда её не хватает."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11T19:30:10Z",
+    "titre": "L'historique suit la langue choisie dans l'app",
+    "titre_en": "The changelog follows the language chosen in the app",
+    "titre_es": "El historial sigue el idioma elegido en la app",
+    "titre_de": "Der Verlauf folgt der in der App gewählten Sprache",
+    "titre_ru": "История следует языку, выбранному в приложении",
+    "items": [
+      {
+        "texte": "Sur Android, les nouveautés suivaient la langue du téléphone et non celle choisie dans l'app : en mettant l'app en allemand, le contenu restait en anglais. Elles suivent désormais le choix fait dans les Réglages.",
+        "en": "On Android, the changelog followed the phone's language rather than the one chosen in the app: setting the app to German left the content in English. It now follows the choice made in Settings.",
+        "es": "En Android, las novedades seguían el idioma del teléfono y no el elegido en la app: al poner la app en alemán, el contenido se quedaba en inglés. Ahora siguen la elección hecha en los Ajustes.",
+        "de": "Unter Android folgten die Neuerungen der Telefonsprache statt der in der App gewählten: bei Deutsch blieb der Inhalt auf Englisch. Jetzt folgen sie der Wahl in den Einstellungen.",
+        "ru": "На Android новости следовали языку телефона, а не выбранному в приложении: при немецком содержимое оставалось английским. Теперь они следуют выбору в настройках.",
+        "plateforme": "android"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11T18:53:40Z",
+    "titre": "L'historique parle votre langue",
+    "titre_en": "The changelog speaks your language",
+    "titre_es": "El historial habla tu idioma",
+    "titre_de": "Der Verlauf spricht Ihre Sprache",
+    "titre_ru": "История говорит на вашем языке",
+    "items": [
+      {
+        "texte": "Les nouveautés étaient écrites en français même quand l'app est dans une autre langue. Elles s'affichent désormais dans la langue choisie.",
+        "en": "The changelog entries were written in French even when the app is in another language. They now appear in the chosen language.",
+        "es": "Las novedades estaban escritas en francés aunque la app estuviera en otro idioma. Ahora se muestran en el idioma elegido.",
+        "de": "Die Neuerungen waren auf Französisch geschrieben, auch wenn die App in einer anderen Sprache lief. Jetzt erscheinen sie in der gewählten Sprache.",
+        "ru": "Новости были на французском, даже когда приложение на другом языке. Теперь они отображаются на выбранном языке."
+      },
+      {
+        "texte": "Les entrées les plus récentes sont traduites en anglais, espagnol, allemand et russe. Les plus anciennes restent en français.",
+        "en": "The most recent entries are translated into English, Spanish, German and Russian. Older ones stay in French.",
+        "es": "Las entradas más recientes están traducidas al inglés, español, alemán y ruso. Las más antiguas siguen en francés.",
+        "de": "Die neuesten Einträge sind ins Englische, Spanische, Deutsche und Russische übersetzt. Ältere bleiben auf Französisch.",
+        "ru": "Самые свежие записи переведены на английский, испанский, немецкий и русский. Более старые остаются на французском."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11T18:23:12Z",
+    "titre": "Traductions complètes",
+    "items": [
+      {
+        "texte": "Les petites lignes qui restaient en français quand l'app est dans une autre langue sont désormais traduites : messages d'erreur, boutons de la conversion audio, de la compression, du doublage et de la traduction des sous-titres.",
+        "en": "The small lines that stayed in French when the app is in another language are now translated: error messages and the buttons of the library clean-up and the mini player.",
+        "es": "Las líneas pequeñas que quedaban en francés cuando la app está en otro idioma ya están traducidas: mensajes de error y botones de la limpieza de la biblioteca y del mini reproductor.",
+        "de": "Die kleinen Zeilen, die auf Französisch blieben, wenn die App in einer anderen Sprache läuft, sind jetzt übersetzt: Fehlermeldungen sowie die Schaltflächen des Mediathek-Aufräumens und des Mini-Players.",
+        "ru": "Мелкие строки, остававшиеся на французском при другом языке приложения, переведены: сообщения об ошибках и кнопки очистки библиотеки и мини-плеера."
+      },
+      {
+        "texte": "Seuls les noms de langues, les noms de dossiers et deux messages techniques restent tels quels.",
+        "en": "Only language names, folder names and two technical messages stay as they are.",
+        "es": "Solo los nombres de idiomas, los nombres de carpetas y dos mensajes técnicos quedan igual.",
+        "de": "Nur Sprachnamen, Ordnernamen und zwei technische Meldungen bleiben unverändert.",
+        "ru": "Без изменений остаются только названия языков, имена папок и два технических сообщения."
+      }
+    ],
+    "titre_en": "Full translations",
+    "titre_es": "Traducciones completas",
+    "titre_de": "Vollständige Übersetzungen",
+    "titre_ru": "Полные переводы"
+  },
+  {
+    "date": "2026-12-11T16:33:25Z",
+    "titre": "Écrans allégés et taille du titre réglable",
+    "items": [
+      {
+        "texte": "Les petites lignes d'explication sous les titres et les réglages sont retirées, sur iPhone comme sur Android. Tout est expliqué ici, dans l'historique.",
+        "en": "The small explanation lines under the titles and the settings are removed, on iPhone and on Android. Everything is explained here, in the changelog.",
+        "es": "Las pequeñas líneas de explicación bajo los títulos y los ajustes se han quitado, en iPhone y en Android. Todo se explica aquí, en el historial.",
+        "de": "Die kleinen Erklärzeilen unter den Titeln und den Einstellungen sind entfernt, auf iPhone wie auf Android. Alles wird hier erklärt, im Verlauf.",
+        "ru": "Мелкие пояснения под заголовками и настройками убраны и на iPhone, и на Android. Всё объясняется здесь, в истории."
+      },
+      {
+        "texte": "La taille du titre de l'accueil se règle dans les Réglages, sur les deux plateformes.",
+        "en": "The home title size is set in Settings, on both platforms.",
+        "es": "El tamaño del título del inicio se ajusta en los Ajustes, en ambas plataformas.",
+        "de": "Die Größe des Starttitels wird in den Einstellungen gesetzt, auf beiden Plattformen.",
+        "ru": "Размер заголовка главного экрана задаётся в настройках на обеих платформах."
+      },
+      {
+        "texte": "Sur tablette et en paysage, le contenu reste dans une colonne centrée plutôt qu'étiré.",
+        "en": "On a tablet and in landscape, the content stays in a centred column instead of being stretched.",
+        "es": "En tableta y en horizontal, el contenido se queda en una columna centrada en vez de estirarse.",
+        "de": "Auf dem Tablet und im Querformat bleibt der Inhalt in einer zentrierten Spalte, statt gedehnt zu werden.",
+        "ru": "На планшете и в альбомной ориентации содержимое остаётся в центральной колонке, а не растягивается."
+      }
+    ],
+    "titre_en": "Lighter screens and an adjustable title size",
+    "titre_es": "Pantallas más limpias y tamaño del título ajustable",
+    "titre_de": "Schlankere Bildschirme und einstellbare Titelgröße",
+    "titre_ru": "Более лёгкие экраны и настраиваемый размер заголовка"
+  },
+  {
+    "date": "2026-12-11T16:17:44Z",
+    "titre": "Écran verrouillé : le bouton suit enfin la musique",
+    "items": [
+      {
+        "texte": "Sur l'écran verrouillé, le bouton du panneau Music montrait l'inverse de la réalité : une pause affichait le signe de lecture, et inversement. Il correspond maintenant exactement au panneau de l'iPhone juste au-dessus.",
+        "en": "On the lock screen, the Music panel button showed the opposite of reality: a pause displayed the play sign, and the other way round. It now matches the iPhone panel just above it exactly.",
+        "es": "En la pantalla bloqueada, el botón del panel de Music mostraba lo contrario de la realidad: una pausa mostraba el signo de reproducción, y al revés. Ahora coincide exactamente con el panel del iPhone justo encima.",
+        "de": "Auf dem Sperrbildschirm zeigte die Taste des Music-Panels das Gegenteil der Wirklichkeit: eine Pause zeigte das Wiedergabezeichen und umgekehrt. Jetzt stimmt sie genau mit dem iPhone-Panel darüber überein.",
+        "ru": "На экране блокировки кнопка панели Music показывала обратное: при паузе отображался значок воспроизведения, и наоборот. Теперь она точно совпадает с панелью iPhone выше."
+      }
+    ],
+    "titre_en": "Lock screen: the button finally follows the music",
+    "titre_es": "Pantalla bloqueada: el botón por fin sigue la música",
+    "titre_de": "Sperrbildschirm: die Taste folgt endlich der Musik",
+    "titre_ru": "Экран блокировки: кнопка наконец следует за музыкой"
+  },
+  {
+    "date": "2026-12-11T07:02:15Z",
+    "titre": "Corrections",
+    "items": [
+      {
+        "texte": "Le panneau de l'écran verrouillé suit enfin la lecture : le bouton passe en pause en même temps que celui d'iOS, et ne reste plus bloqué.",
+        "plateforme": "iOS",
+        "en": "The lock screen panel finally follows playback: the button switches to pause at the same time as the iOS one, and no longer gets stuck.",
+        "es": "El panel de la pantalla bloqueada por fin sigue la reproducción: el botón pasa a pausa a la vez que el de iOS y ya no se queda bloqueado.",
+        "de": "Das Sperrbildschirm-Panel folgt endlich der Wiedergabe: die Taste wechselt gleichzeitig mit der von iOS auf Pause und bleibt nicht mehr hängen.",
+        "ru": "Панель на экране блокировки наконец следует за воспроизведением: кнопка переключается на паузу одновременно с кнопкой iOS и больше не застревает."
+      },
+      {
+        "texte": "Appui long sur un morceau : le menu était trop long et se faisait couper en bas. Les actions sont rangées en « Ajouter à… » et « Modifier… », l'essentiel reste visible d'un coup.",
+        "plateforme": "iOS",
+        "en": "Long press on a track: the menu was too long and got cut off at the bottom. The actions are grouped into “Add to…” and “Edit…”, and the essentials stay visible at once.",
+        "es": "Pulsación larga sobre una canción: el menú era demasiado largo y se cortaba abajo. Las acciones se agrupan en «Añadir a…» y «Editar…», y lo esencial queda visible de una vez.",
+        "de": "Langes Drücken auf einen Titel: das Menü war zu lang und wurde unten abgeschnitten. Die Aktionen sind in „Hinzufügen zu…“ und „Bearbeiten…“ gruppiert, das Wesentliche bleibt auf einen Blick sichtbar.",
+        "ru": "Долгое нажатие на трек: меню было слишком длинным и обрезалось снизу. Действия сгруппированы в «Добавить в…» и «Изменить…», главное видно сразу."
+      }
+    ],
+    "titre_en": "Fixes",
+    "titre_es": "Correcciones",
+    "titre_de": "Korrekturen",
+    "titre_ru": "Исправления"
+  },
+  {
+    "date": "2026-12-11T05:38:36Z",
+    "titre": "Des icônes vraiment différentes",
+    "items": [
+      {
+        "texte": "Les 16 icônes sont redessinées, chacune avec son propre dessin : vinyle, casque, cassette, micro, note, double croche, onde, spectre, cœur, égaliseur… au lieu des mêmes barres en seize couleurs.",
+        "en": "The 16 icons are redrawn, each with its own design: vinyl, headphones, cassette, microphone, note, semiquaver, wave, spectrum, heart, equaliser… instead of the same bars in sixteen colours.",
+        "es": "Los 16 iconos se han rediseñado, cada uno con su dibujo: vinilo, auriculares, casete, micrófono, nota, semicorchea, onda, espectro, corazón, ecualizador… en vez de las mismas barras en dieciséis colores.",
+        "de": "Die 16 Symbole sind neu gezeichnet, jedes mit eigenem Motiv: Schallplatte, Kopfhörer, Kassette, Mikrofon, Note, Sechzehntel, Welle, Spektrum, Herz, Equalizer… statt derselben Balken in sechzehn Farben.",
+        "ru": "16 значков перерисованы, у каждого свой рисунок: винил, наушники, кассета, микрофон, нота, шестнадцатая, волна, спектр, сердце, эквалайзер… вместо одинаковых полос в шестнадцати цветах."
+      },
+      {
+        "texte": "Le choix se fait dans Réglages › Icône de l'application, sur iPhone comme sur Android.",
+        "en": "The choice is made in Settings › App icon, on iPhone and on Android.",
+        "es": "La elección se hace en Ajustes › Icono de la aplicación, en iPhone y en Android.",
+        "de": "Die Auswahl erfolgt in Einstellungen › App-Symbol, auf iPhone wie auf Android.",
+        "ru": "Выбор делается в «Настройки › Значок приложения», на iPhone и на Android."
+      }
+    ],
+    "titre_en": "Truly different icons",
+    "titre_es": "Iconos realmente distintos",
+    "titre_de": "Wirklich unterschiedliche Symbole",
+    "titre_ru": "По-настоящему разные значки"
+  },
+  {
+    "date": "2026-12-11T05:32:09Z",
+    "titre": "Pour maintenant",
+    "items": [
+      {
+        "texte": "Un bouton qui lance ce qui vous va à cette heure-ci : calme au réveil, concentration le matin, énergie l'après-midi, fête le soir, nuit tard. Le choix mêle l'ambiance de l'heure à vos titres les plus écoutés et à vos favoris, donc il vous ressemble.",
+        "en": "A button that plays what suits this hour: calm on waking, focus in the morning, energy in the afternoon, party in the evening, night late on. The choice mixes the mood of the hour with your most played tracks and your favourites, so it sounds like you.",
+        "es": "Un botón que lanza lo que te va a esta hora: calma al despertar, concentración por la mañana, energía por la tarde, fiesta al anochecer, noche a última hora. La elección mezcla el ambiente de la hora con tus canciones más escuchadas y tus favoritos, así que se te parece.",
+        "de": "Eine Taste, die spielt, was zu dieser Stunde passt: ruhig beim Aufwachen, konzentriert am Morgen, energisch am Nachmittag, Party am Abend, Nacht spät. Die Auswahl mischt die Stimmung der Stunde mit Ihren meistgehörten Titeln und Favoriten und klingt daher nach Ihnen.",
+        "ru": "Кнопка, которая включает то, что подходит этому часу: спокойствие утром, сосредоточенность днём, энергия после обеда, вечеринка вечером, ночь поздно. Выбор сочетает настроение часа с вашими самыми слушаемыми треками и избранным, поэтому он похож на вас."
+      }
+    ],
+    "titre_en": "For right now",
+    "titre_es": "Para ahora mismo",
+    "titre_de": "Für jetzt",
+    "titre_ru": "Прямо сейчас"
+  },
+  {
+    "date": "2026-12-11T05:25:51Z",
+    "titre": "Parcours : Montée en puissance et Endormissement",
+    "items": [
+      {
+        "texte": "Deux nouvelles tuiles dans Découvrir. « Montée en puissance » enchaîne vos morceaux du plus lent au plus rapide, par petits pas, sans cassure entre deux titres, comme le ferait un DJ.",
+        "en": "Two new tiles in Discover. “Build-up” chains your tracks from the slowest to the fastest, in small steps, with no break between two titles, as a DJ would.",
+        "es": "Dos mosaicos nuevos en Descubrir. «Subida» encadena tus canciones de la más lenta a la más rápida, a pequeños pasos, sin cortes entre dos títulos, como haría un DJ.",
+        "de": "Zwei neue Kacheln in Entdecken. „Steigerung“ reiht Ihre Titel vom langsamsten zum schnellsten in kleinen Schritten aneinander, ohne Bruch zwischen zwei Stücken, wie ein DJ es täte.",
+        "ru": "Две новые плитки в «Открытия». «Разгон» выстраивает треки от самого медленного к самому быстрому небольшими шагами, без разрыва между композициями, как сделал бы диджей."
+      },
+      {
+        "texte": "« Endormissement » fait l'inverse : le tempo redescend doucement et la lecture se met en pause au bout d'une heure, en baissant le son avant de s'arrêter.",
+        "en": "“Wind-down” does the opposite: the tempo comes down gently and playback pauses after an hour, lowering the sound before it stops.",
+        "es": "«Adormecimiento» hace lo contrario: el tempo baja suavemente y la reproducción se pausa al cabo de una hora, bajando el sonido antes de parar.",
+        "de": "„Einschlafen“ macht das Gegenteil: das Tempo sinkt sanft, und die Wiedergabe pausiert nach einer Stunde, wobei der Ton vorher leiser wird.",
+        "ru": "«Засыпание» делает обратное: темп плавно снижается, а через час воспроизведение останавливается, приглушая звук перед паузой."
+      }
+    ],
+    "titre_en": "Journeys: Build-up and Wind-down",
+    "titre_es": "Trayectos: Subida y Adormecimiento",
+    "titre_de": "Reisen: Steigerung und Einschlafen",
+    "titre_ru": "Маршруты: разгон и засыпание"
+  },
+  {
+    "date": "2026-12-11T05:02:28Z",
+    "titre": "Ambiances et volume égalisé sur Android",
+    "items": [
+      {
+        "texte": "Music écoute vos morceaux pour mesurer leur tempo, leur énergie et leur volume, puis les range en Calme, Concentration, Sport, Fête et Nuit. L'analyse se lance depuis Découvrir ou les Réglages, et rien ne sort du téléphone.",
+        "plateforme": "Android",
+        "en": "Music listens to your tracks to measure their tempo, energy and volume, then sorts them into Calm, Focus, Sport, Party and Night. The analysis starts from Discover or Settings, and nothing leaves the phone.",
+        "es": "Music escucha tus canciones para medir su tempo, su energía y su volumen, y luego las ordena en Calma, Concentración, Deporte, Fiesta y Noche. El análisis se lanza desde Descubrir o los Ajustes y nada sale del teléfono.",
+        "de": "Music hört Ihre Titel ab, um Tempo, Energie und Lautstärke zu messen, und ordnet sie dann in Ruhe, Konzentration, Sport, Party und Nacht ein. Die Analyse startet aus Entdecken oder den Einstellungen, und nichts verlässt das Telefon.",
+        "ru": "Music прослушивает треки, измеряя темп, энергию и громкость, и раскладывает их по категориям «Спокойствие», «Концентрация», «Спорт», «Вечеринка» и «Ночь». Анализ запускается из «Открытий» или настроек, и ничто не покидает телефон."
+      },
+      {
+        "texte": "Volume égalisé : tous les morceaux sortent au même niveau, fini la main sur le bouton du volume entre deux titres.",
+        "plateforme": "Android",
+        "en": "Levelled volume: all tracks come out at the same level, no more reaching for the volume button between two titles.",
+        "es": "Volumen igualado: todas las canciones salen al mismo nivel, se acabó tocar el botón de volumen entre dos títulos.",
+        "de": "Angeglichene Lautstärke: alle Titel kommen auf gleichem Pegel, kein Griff mehr zur Lautstärketaste zwischen zwei Stücken.",
+        "ru": "Выровненная громкость: все треки звучат на одном уровне, больше не нужно тянуться к регулятору между композициями."
+      }
+    ],
+    "titre_en": "Moods and levelled volume on Android",
+    "titre_es": "Ambientes y volumen igualado en Android",
+    "titre_de": "Stimmungen und angeglichene Lautstärke auf Android",
+    "titre_ru": "Настроения и выровненная громкость на Android"
+  },
+  {
+    "date": "2026-12-10T22:17:32Z",
+    "titre": "Écouter autrement",
+    "items": [
+      {
+        "texte": "Ambiances : l'app écoute vos morceaux et mesure leur tempo, leur énergie et leur brillance, puis les range en Calme, Concentration, Sport, Fête et Nuit.",
+        "plateforme": "iOS",
+        "en": "Moods: the app listens to your tracks and measures their tempo, energy and brightness, then sorts them into Calm, Focus, Sport, Party and Night.",
+        "es": "Ambientes: la app escucha tus canciones y mide su tempo, su energía y su brillo, y luego las ordena en Calma, Concentración, Deporte, Fiesta y Noche.",
+        "de": "Stimmungen: die App hört Ihre Titel ab, misst Tempo, Energie und Brillanz und ordnet sie in Ruhe, Konzentration, Sport, Party und Nacht ein.",
+        "ru": "Настроения: приложение слушает треки, измеряет темп, энергию и яркость и раскладывает их по «Спокойствию», «Концентрации», «Спорту», «Вечеринке» и «Ночи»."
+      },
+      {
+        "texte": "Suite automatique : quand la file se termine, la musique continue avec un titre proche du dernier joué, au lieu de s'arrêter.",
+        "en": "Automatic continuation: when the queue ends, the music continues with a track close to the last one played, instead of stopping.",
+        "es": "Continuación automática: cuando la cola termina, la música sigue con una canción parecida a la última, en vez de pararse.",
+        "de": "Automatische Fortsetzung: wenn die Warteschlange endet, läuft die Musik mit einem ähnlichen Titel weiter, statt aufzuhören.",
+        "ru": "Автопродолжение: когда очередь кончается, музыка продолжается треком, близким к последнему, вместо остановки."
+      },
+      {
+        "texte": "Fondu enchaîné réglable entre deux morceaux, et volume égalisé pour que tout sorte au même niveau.",
+        "plateforme": "iOS",
+        "en": "Adjustable crossfade between two tracks, and levelled volume so everything comes out at the same level.",
+        "es": "Fundido encadenado ajustable entre dos canciones y volumen igualado para que todo salga al mismo nivel.",
+        "de": "Einstellbare Überblendung zwischen zwei Titeln und angeglichene Lautstärke, damit alles gleich laut kommt.",
+        "ru": "Настраиваемое перекрёстное затухание между треками и выровненная громкость, чтобы всё звучало одинаково."
+      },
+      {
+        "texte": "Mode karaoké : la voix d'origine est fortement baissée et la tonalité se règle de −6 à +6 demi-tons pour chanter dans votre voix.",
+        "en": "Karaoke mode: the original voice is strongly lowered and the key is adjustable from −6 to +6 semitones so you can sing in your own range.",
+        "es": "Modo karaoke: la voz original se baja mucho y el tono se ajusta de −6 a +6 semitonos para cantar en tu registro.",
+        "de": "Karaoke-Modus: die Originalstimme wird stark abgesenkt und die Tonart von −6 bis +6 Halbtönen eingestellt, damit Sie in Ihrer Lage singen können.",
+        "ru": "Режим караоке: оригинальный голос сильно приглушается, а тональность настраивается от −6 до +6 полутонов, чтобы петь в своём диапазоне."
+      }
+    ],
+    "titre_en": "Listening differently",
+    "titre_es": "Escuchar de otra manera",
+    "titre_de": "Anders hören",
+    "titre_ru": "Слушать иначе"
+  },
+  {
+    "date": "2026-12-10T12:00:00Z",
+    "titre": "Jouer avec sa bibliothèque",
+    "items": [
+      {
+        "texte": "Duel de morceaux : deux titres, vous choisissez le préféré, et votre top personnel se précise à chaque duel.",
+        "plateforme": "iOS",
+        "en": "Track duel: two titles, you pick the one you prefer, and your personal chart sharpens with every duel.",
+        "es": "Duelo de canciones: dos títulos, eliges el preferido y tu top personal se afina en cada duelo.",
+        "de": "Titel-Duell: zwei Stücke, Sie wählen das liebere, und Ihre persönliche Rangliste wird mit jedem Duell schärfer.",
+        "ru": "Дуэль треков: два названия, вы выбираете любимое, и ваш личный топ уточняется с каждой дуэлью."
+      },
+      {
+        "texte": "Devinez le titre : dix extraits de votre bibliothèque, quatre réponses possibles, trois niveaux de difficulté.",
+        "plateforme": "iOS",
+        "en": "Guess the title: ten excerpts from your library, four possible answers, three difficulty levels.",
+        "es": "Adivina el título: diez fragmentos de tu biblioteca, cuatro respuestas posibles, tres niveles de dificultad.",
+        "de": "Errate den Titel: zehn Ausschnitte aus Ihrer Mediathek, vier mögliche Antworten, drei Schwierigkeitsgrade.",
+        "ru": "Угадай название: десять отрывков из вашей библиотеки, четыре варианта ответа, три уровня сложности."
+      },
+      {
+        "texte": "Mon récap : temps d'écoute, série de jours, artiste n°1 et top 3, à partager.",
+        "plateforme": "iOS",
+        "en": "My recap: listening time, day streak, top artist and top 3, ready to share.",
+        "es": "Mi resumen: tiempo de escucha, racha de días, artista nº 1 y top 3, para compartir.",
+        "de": "Mein Rückblick: Hörzeit, Tagesserie, Künstler Nr. 1 und Top 3, zum Teilen.",
+        "ru": "Мой итог: время прослушивания, серия дней, артист №1 и топ-3, готовые к отправке."
+      }
+    ],
+    "titre_en": "Playing with your library",
+    "titre_es": "Jugar con tu biblioteca",
+    "titre_de": "Mit der Mediathek spielen",
+    "titre_ru": "Играть со своей библиотекой"
+  },
+  {
+    "date": "2026-12-10T12:00:00Z",
+    "titre": "Paroles",
+    "items": [
+      {
+        "texte": "Collez vos paroles et l'app pose elle-même le minutage de chaque ligne, sans changer un seul mot de votre texte.",
+        "plateforme": "iOS",
+        "en": "Paste your lyrics and the app sets the timing of each line itself, without changing a single word of your text.",
+        "es": "Pega tu letra y la app pone ella misma los tiempos de cada línea, sin cambiar ni una palabra de tu texto.",
+        "de": "Fügen Sie Ihren Text ein, und die App setzt das Timing jeder Zeile selbst, ohne ein einziges Wort zu ändern.",
+        "ru": "Вставьте текст, и приложение само расставит тайминг каждой строки, не изменив ни слова."
+      },
+      {
+        "texte": "Les paroles défilent toutes seules, y compris en mode karaoké.",
+        "en": "The lyrics scroll on their own, karaoke mode included.",
+        "es": "La letra se desplaza sola, también en modo karaoke.",
+        "de": "Der Text läuft von selbst mit, auch im Karaoke-Modus.",
+        "ru": "Текст прокручивается сам, в том числе в режиме караоке."
+      }
+    ],
+    "titre_en": "Lyrics",
+    "titre_es": "Letras",
+    "titre_de": "Liedtexte",
+    "titre_ru": "Тексты песен"
+  },
+  {
+    "date": "2026-12-10T12:00:00Z",
+    "titre": "Écran verrouillé et commandes",
+    "items": [
+      {
+        "texte": "Panneau Music sur l'écran verrouillé avec Favori, Aléatoire et Répéter, et un bouton qui ne reste plus bloqué quand vous mettez en pause.",
+        "plateforme": "iOS",
+        "en": "A Music panel on the lock screen with Favourite, Shuffle and Repeat, and a button that no longer gets stuck when you pause.",
+        "es": "Panel de Music en la pantalla bloqueada con Favorito, Aleatorio y Repetir, y un botón que ya no se queda bloqueado al pausar.",
+        "de": "Ein Music-Panel auf dem Sperrbildschirm mit Favorit, Zufall und Wiederholen und eine Taste, die beim Pausieren nicht mehr hängen bleibt.",
+        "ru": "Панель Music на экране блокировки с «Избранным», «Перемешать» и «Повтор», и кнопка, которая больше не застревает при паузе."
+      },
+      {
+        "texte": "Les morceaux sans pochette en reçoivent une, dessinée par l'app.",
+        "en": "Tracks with no artwork get one, drawn by the app.",
+        "es": "Las canciones sin carátula reciben una, dibujada por la app.",
+        "de": "Titel ohne Cover bekommen eines, von der App gezeichnet.",
+        "ru": "Трекам без обложки приложение рисует свою."
+      }
+    ],
+    "titre_en": "Lock screen and controls",
+    "titre_es": "Pantalla bloqueada y controles",
+    "titre_de": "Sperrbildschirm und Bedienelemente",
+    "titre_ru": "Экран блокировки и управление"
+  },
+  {
+    "date": "2026-12-10T12:00:00Z",
+    "titre": "Vos données",
+    "items": [
+      {
+        "texte": "Sauvegarde complète de vos favoris, playlists, écoutes et statistiques dans un fichier, à restaurer sur un autre téléphone.",
+        "en": "A full backup of your favourites, playlists, plays and statistics in one file, to restore on another phone.",
+        "es": "Copia de seguridad completa de tus favoritos, listas, escuchas y estadísticas en un archivo, para restaurar en otro teléfono.",
+        "de": "Vollständige Sicherung Ihrer Favoriten, Playlists, Wiedergaben und Statistiken in einer Datei, zum Wiederherstellen auf einem anderen Telefon.",
+        "ru": "Полная резервная копия избранного, плейлистов, прослушиваний и статистики в одном файле для восстановления на другом телефоне."
+      },
+      {
+        "texte": "Nettoyage de la bibliothèque : doublons et fichiers illisibles repérés et retirés.",
+        "en": "Library clean-up: duplicates and unreadable files spotted and removed.",
+        "es": "Limpieza de la biblioteca: duplicados y archivos ilegibles detectados y retirados.",
+        "de": "Mediathek aufräumen: Duplikate und unlesbare Dateien werden erkannt und entfernt.",
+        "ru": "Очистка библиотеки: дубликаты и нечитаемые файлы находятся и удаляются."
+      }
+    ],
+    "titre_en": "Your data",
+    "titre_es": "Tus datos",
+    "titre_de": "Ihre Daten",
+    "titre_ru": "Ваши данные"
+  },
+  {
+    "date": "2026-12-10T12:00:00Z",
+    "titre": "Apparence et icônes",
+    "items": [
+      {
+        "texte": "Le choix de l'icône existe aussi sur Android : Réglages › Icône de l'application.",
+        "plateforme": "Android",
+        "en": "The icon choice exists on Android too: Settings › App icon.",
+        "es": "La elección de icono también existe en Android: Ajustes › Icono de la aplicación.",
+        "de": "Die Symbolauswahl gibt es auch auf Android: Einstellungen › App-Symbol.",
+        "ru": "Выбор значка есть и на Android: «Настройки › Значок приложения»."
+      },
+      {
+        "texte": "Dix-sept icônes au choix dans Réglages › Icône de l'application, avec un aperçu de chacune.",
+        "en": "Seventeen icons to choose from in Settings › App icon, with a preview of each.",
+        "es": "Diecisiete iconos a elegir en Ajustes › Icono de la aplicación, con vista previa de cada uno.",
+        "de": "Siebzehn Symbole zur Auswahl in Einstellungen › App-Symbol, mit Vorschau für jedes.",
+        "ru": "Семнадцать значков на выбор в «Настройки › Значок приложения», с предпросмотром каждого."
+      },
+      {
+        "texte": "Bulle flottante du lecteur, et mode clair revu partout.",
+        "en": "A floating player bubble, and light mode revised throughout.",
+        "es": "Burbuja flotante del reproductor y modo claro revisado en todas partes.",
+        "de": "Schwebende Player-Blase und überarbeiteter heller Modus überall.",
+        "ru": "Плавающий пузырь плеера и переработанный светлый режим везде."
+      }
+    ],
+    "titre_en": "Appearance and icons",
+    "titre_es": "Apariencia e iconos",
+    "titre_de": "Erscheinungsbild und Symbole",
+    "titre_ru": "Оформление и значки"
+  },
+  {
+    "date": "2026-12-09T12:00:00Z",
+    "titre": "Le lecteur",
+    "items": [
+      {
+        "texte": "Reprise exacte à l'endroit où vous aviez arrêté un morceau.",
+        "en": "Exact resume at the point where you stopped a track.",
+        "es": "Reanudación exacta en el punto donde paraste una canción.",
+        "de": "Genaues Fortsetzen an der Stelle, an der Sie einen Titel angehalten haben.",
+        "ru": "Точное возобновление с того места, где вы остановили трек."
+      },
+      {
+        "texte": "Coupe d'un extrait audio, vitesse et tonalité réglables, boucle A–B.",
+        "en": "Cutting an audio excerpt, adjustable speed and key, A–B loop.",
+        "es": "Recorte de un fragmento de audio, velocidad y tono ajustables, bucle A–B.",
+        "de": "Ausschneiden eines Audioausschnitts, einstellbare Geschwindigkeit und Tonart, A–B-Schleife.",
+        "ru": "Вырезка аудиоотрывка, настраиваемые скорость и тональность, петля A–B."
+      }
+    ],
+    "titre_en": "The player",
+    "titre_es": "El reproductor",
+    "titre_de": "Der Player",
+    "titre_ru": "Плеер"
+  },
+  {
+    "date": "2026-10-15T12:00:00Z",
+    "titre": "Bibliothèque et découverte",
+    "items": [
+      {
+        "texte": "Sélection de plusieurs morceaux pour les envoyer dans Fichiers, les partager, les ajouter à une playlist ou à la file.",
+        "en": "Selecting several tracks to send them to Files, share them, or add them to a playlist or the queue.",
+        "es": "Selección de varias canciones para enviarlas a Archivos, compartirlas o añadirlas a una lista o a la cola.",
+        "de": "Auswahl mehrerer Titel, um sie nach Dateien zu senden, zu teilen oder einer Playlist bzw. der Warteschlange hinzuzufügen.",
+        "ru": "Выбор нескольких треков, чтобы отправить их в «Файлы», поделиться или добавить в плейлист либо очередь."
+      },
+      {
+        "texte": "Onglet Découvrir avec vos plus écoutés et vos statistiques.",
+        "en": "A Discover tab with your most played and your statistics.",
+        "es": "Pestaña Descubrir con tus más escuchados y tus estadísticas.",
+        "de": "Entdecken-Tab mit Ihren meistgehörten Titeln und Ihren Statistiken.",
+        "ru": "Вкладка «Открытия» с самыми слушаемыми треками и статистикой."
+      }
+    ],
+    "titre_en": "Library and discovery",
+    "titre_es": "Biblioteca y descubrimiento",
+    "titre_de": "Mediathek und Entdecken",
+    "titre_ru": "Библиотека и открытия"
+  },
+  {
+    "date": "2026-10-15T12:00:00Z",
+    "titre": "Mises à jour dans l'application",
+    "items": [
+      {
+        "texte": "L'app signale elle-même une nouvelle version et affiche l'historique des nouveautés.",
+        "en": "The app announces a new version itself and shows the changelog.",
+        "es": "La app avisa ella misma de una nueva versión y muestra el historial de novedades.",
+        "de": "Die App meldet eine neue Version selbst und zeigt den Verlauf der Neuerungen.",
+        "ru": "Приложение само сообщает о новой версии и показывает историю обновлений."
+      },
+      {
+        "texte": "Nom de l'application modifiable.",
+        "en": "The application name can be changed.",
+        "es": "El nombre de la aplicación se puede cambiar.",
+        "de": "Der Name der Anwendung ist änderbar.",
+        "ru": "Имя приложения можно изменить."
+      }
+    ],
+    "titre_en": "Updates inside the application",
+    "titre_es": "Actualizaciones en la aplicación",
+    "titre_de": "Updates in der Anwendung",
+    "titre_ru": "Обновления внутри приложения"
+  },
+  {
+    "date": "2026-10-10T12:00:00Z",
+    "titre": "Les débuts",
+    "items": [
+      {
+        "texte": "Première version : bibliothèque, lecteur, playlists, favoris et égaliseur.",
+        "en": "First version: library, player, playlists, favourites and equaliser.",
+        "es": "Primera versión: biblioteca, reproductor, listas, favoritos y ecualizador.",
+        "de": "Erste Version: Mediathek, Player, Playlists, Favoriten und Equalizer.",
+        "ru": "Первая версия: библиотека, плеер, плейлисты, избранное и эквалайзер."
+      },
+      {
+        "texte": "Version Android, en plus de l'iPhone.",
+        "en": "Android version, alongside the iPhone one.",
+        "es": "Versión Android, además de la de iPhone.",
+        "de": "Android-Version, zusätzlich zur iPhone-Fassung.",
+        "ru": "Версия для Android в дополнение к iPhone."
+      }
+    ],
+    "titre_en": "The beginnings",
+    "titre_es": "Los inicios",
+    "titre_de": "Die Anfänge",
+    "titre_ru": "Начало"
+  }
 ]
