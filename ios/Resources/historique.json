@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T11:09:52Z",
+    "titre": "Un seul panneau sur l'écran verrouillé",
+    "titre_en": "A single panel on the lock screen",
+    "titre_es": "Un solo panel en la pantalla bloqueada",
+    "titre_de": "Nur noch ein Feld auf dem Sperrbildschirm",
+    "titre_ru": "Одна панель на экране блокировки",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Le deuxième panneau de Music sur l'écran verrouillé est retiré : il ne reste que le lecteur d'iOS (lecture, pause, morceau suivant, Favori dans le menu « … »). Music n'a plus d'extension, donc SideStore ne pose plus de question et Music ne compte plus que pour un identifiant d'app.",
+        "en": "Music's second panel on the lock screen is removed: only the iOS player remains (play, pause, next track, Favourite in the “…” menu). Music no longer has an extension, so SideStore no longer asks a question and Music counts as a single app ID.",
+        "es": "Se quita el segundo panel de Music en la pantalla bloqueada: solo queda el reproductor de iOS (reproducir, pausa, siguiente, Favorito en el menú «…»). Music ya no tiene extensión, así que SideStore ya no pregunta y Music cuenta como un solo identificador de app.",
+        "de": "Das zweite Music-Feld auf dem Sperrbildschirm wurde entfernt: Es bleibt nur der iOS-Player (Wiedergabe, Pause, nächster Titel, Favorit im „…“-Menü). Music hat keine Erweiterung mehr, SideStore fragt also nicht mehr, und Music zählt nur noch als eine App-ID.",
+        "ru": "Вторая панель Music на экране блокировки убрана: остаётся только плеер iOS (воспроизведение, пауза, следующий трек, «Избранное» в меню «…»). У Music больше нет расширения, поэтому SideStore больше ничего не спрашивает, а Music занимает один идентификатор приложения."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T10:20:06Z",
     "titre": "Appui long plus précis",
     "titre_en": "More precise long press",

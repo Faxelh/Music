@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T11:09:52Z",
+    "titre": "Suppression de l'extension MusicWidget (Activité en direct)",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "project.yml : cible MusicWidget, dépendance embed, dossier Shared et NSSupportsLiveActivities retirés. Supprimés : ios/MusicWidget, ios/Shared, Core/LiveActivity.swift, appels dans MusicApp et interrupteur des Réglages. Les commandes natives (MPRemoteCommandCenter) restent."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T10:20:06Z",
     "titre": "Aperçu de menu contextuel limité à la cellule",
     "items": [
