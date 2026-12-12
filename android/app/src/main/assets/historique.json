@@ -9,6 +9,30 @@
     "items": [
       {
         "plateforme": "tous",
+        "texte": "Taille du texte réglable pour toute l'application (de 80 % à 140 %), en plus du choix de la police.",
+        "en": "Adjustable text size for the whole app (80% to 140%), in addition to the font choice.",
+        "es": "Tamaño de texto ajustable para toda la app (del 80 % al 140 %), además de la elección de fuente.",
+        "de": "Einstellbare Textgröße für die ganze App (80 % bis 140 %), zusätzlich zur Schriftwahl.",
+        "ru": "Настраиваемый размер текста для всего приложения (от 80 % до 140 %), вдобавок к выбору шрифта."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Taille du titre de l'accueil : à partir de 10.",
+        "en": "Home title size: starts at 10.",
+        "es": "Tamaño del título de inicio: desde 10.",
+        "de": "Größe des Startseitentitels: ab 10.",
+        "ru": "Размер заголовка главной: от 10."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : taille à partir de 10.",
+        "en": "Lyrics: size starts at 10.",
+        "es": "Letras: tamaño desde 10.",
+        "de": "Liedtexte: Größe ab 10.",
+        "ru": "Тексты песен: размер от 10."
+      },
+      {
+        "plateforme": "tous",
         "texte": "Police : 19 choix sur iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) et 14 sur Android, appliqués à tous les textes de l'application.",
         "en": "Font: 19 choices on iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) and 14 on Android, applied to every text in the app.",
         "es": "Fuente: 19 opciones en iPhone (Avenir, Futura, Georgia, Didot, Marker Felt…) y 14 en Android, aplicadas a todos los textos de la app.",

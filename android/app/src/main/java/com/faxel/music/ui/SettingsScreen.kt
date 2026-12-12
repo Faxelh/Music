@@ -1,5 +1,6 @@
 package com.faxel.music.ui
 
+import kotlin.math.roundToInt
 import android.net.Uri
 import com.faxel.music.data.str
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -181,6 +182,11 @@ fun SettingsScreen() {
             }
         }
         item { ChoiceRow(stringResource(R.string.font_title), fontStyles, Settings.appFont.value) { Settings.appFont.value = it } }
+        item {
+            SizeSlider(stringResource(R.string.text_size), Settings.textScale.value, 0.8f..1.4f, 1f, { "${(it * 100).toInt()} %" }) {
+                Settings.textScale.value = (it * 20).roundToInt() / 20f
+            }
+        }
         item { ChoiceRow(stringResource(R.string.cover_style), coverStyles, Settings.coverStyle.value) { Settings.coverStyle.value = it } }
         item { ChoiceRow(stringResource(R.string.background), backgroundStyles, Settings.background.value) { Settings.background.value = it } }
         item { ChoiceRow(stringResource(R.string.visualizer), visualizerStyles, Settings.visualizer.value) { Settings.visualizer.value = it } }
@@ -199,14 +205,14 @@ fun SettingsScreen() {
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(stringResource(R.string.lyrics_size) + " : ${Settings.lyricsSize.value.toInt()}", color = Color.White, fontSize = 16.sp)
-                Slider(Settings.lyricsSize.value, { Settings.lyricsSize.value = it }, valueRange = 18f..40f)
+                Slider(Settings.lyricsSize.value, { Settings.lyricsSize.value = it }, valueRange = 10f..40f)
             }
         }
 
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(stringResource(R.string.home_title_size) + " : ${Settings.homeTitleSize.value.toInt()}", color = Color.White, fontSize = 16.sp)
-                Slider(Settings.homeTitleSize.value, { Settings.homeTitleSize.value = it }, valueRange = 18f..40f)
+                Slider(Settings.homeTitleSize.value, { Settings.homeTitleSize.value = it }, valueRange = 10f..40f)
             }
         }
 
@@ -356,5 +362,31 @@ private fun BackupRows() {
                 }) { Text(stringResource(R.string.backup_replace)) }
             },
         )
+    }
+}
+
+
+/** Curseur de taille : titre, valeur affichée et remise à zéro. */
+@Composable
+fun SizeSlider(
+    title: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    default: Float,
+    label: (Float) -> String,
+    onChange: (Float) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(title, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
+            Text(label(value), color = Color.White.copy(alpha = 0.6f), fontSize = 15.sp)
+        }
+        Slider(value = value.coerceIn(range.start, range.endInclusive), onValueChange = onChange, valueRange = range)
+        if (kotlin.math.abs(value - default) > 0.01f) {
+            Text(
+                stringResource(R.string.size_reset), color = MaterialTheme.colorScheme.primary, fontSize = 14.sp,
+                modifier = Modifier.clickable { onChange(default) }.padding(vertical = 6.dp),
+            )
+        }
     }
 }

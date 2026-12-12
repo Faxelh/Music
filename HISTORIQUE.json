@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-12T22:30:00Z",
+    "titre": "Taille du texte, curseurs à partir de 10, guide SideStore",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "fontScale (0.8–1.4) dans Font.ui ; FontScaleSlider appliqué au lâcher ; .id(appFont-fontScale). Cinevo : subtitlePoints (10–36) remplace le sélecteur 5 tailles."
+      },
+      {
+        "plateforme": "android",
+        "texte": "textScale via LocalDensity.fontScale dans le thème ; SizeSlider ; Cinevo : subtitleTextSize appliqué à PlayerView.subtitleView.setFixedTextSize."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "docs/INSTALLATION-SIDESTORE.md : procédure complète SideStore."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T21:45:00Z",
     "titre": "Polices et stabilité",
     "items": [

@@ -43,7 +43,13 @@ fun MusicTheme(content: @Composable () -> Unit) {
         onSurface = Color.White,
         onPrimary = Color.White,
     )
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val scale = com.faxel.music.data.Settings.textScale.value.coerceIn(0.8f, 1.4f)
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, density.fontScale * scale),
+    ) {
     MaterialTheme(colorScheme = scheme, typography = appTypography(com.faxel.music.data.Settings.appFont.value), content = content)
+    }
 }
 
 /** Police choisie dans les Réglages, appliquée à tous les textes de l'app. */

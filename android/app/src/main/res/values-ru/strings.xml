@@ -344,4 +344,6 @@
     <string name="font_smallcaps">Капитель</string>
     <string name="font_casual">Непринуждённый</string>
     <string name="font_serif_mono">Пишущая машинка с засечками</string>
+    <string name="text_size">Размер текста</string>
+    <string name="size_reset">Вернуть размер по умолчанию</string>
 </resources>

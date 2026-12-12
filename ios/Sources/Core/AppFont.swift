@@ -12,6 +12,12 @@ enum AppFont: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Taille du texte choisie dans les Réglages (1 = taille normale).
+    static var scale: CGFloat {
+        let value = UserDefaults.standard.object(forKey: "fontScale") as? Double ?? 1
+        return CGFloat(min(max(value, 0.8), 1.4))
+    }
+
     static var current: AppFont {
         AppFont(rawValue: UserDefaults.standard.string(forKey: "appFont") ?? "") ?? .standard
     }
@@ -70,21 +76,25 @@ extension Font {
     /// Une famille imposée (chiffres arrondis, code…) reste celle d'Apple.
     static func ui(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
         let choice = AppFont.current
+        let scaled = size * AppFont.scale
         if design == .default, let family = choice.family {
-            return .custom(family, size: size).weight(weight)
+            return .custom(family, size: scaled).weight(weight)
         }
         let finalDesign = design == .default ? choice.design : design
-        return .system(size: size, weight: weight, design: finalDesign)
+        return .system(size: scaled, weight: weight, design: finalDesign)
     }
 
     /// Police de l'app pour un style de texte (titre, légende…), qui suit aussi la taille du texte d'iOS.
     static func ui(_ style: Font.TextStyle) -> Font {
         let choice = AppFont.current
+        let scale = AppFont.scale
+        let weight: Font.Weight = style == .headline ? .semibold : .regular
         guard let family = choice.family else {
-            return .system(style, design: choice.design)
+            // Taille normale : on garde le style d'iOS, qui suit aussi la taille du texte du système.
+            if abs(scale - 1) < 0.01 { return .system(style, design: choice.design) }
+            return .system(size: AppFont.baseSize(style) * scale, weight: weight, design: choice.design)
         }
-        let font = Font.custom(family, size: AppFont.baseSize(style), relativeTo: style)
-        return style == .headline ? font.weight(.semibold) : font
+        return Font.custom(family, size: AppFont.baseSize(style) * scale, relativeTo: style).weight(weight)
     }
 }
 
@@ -109,8 +119,8 @@ extension AppFont {
     static func applyToNavigationBars() {
         let bar = UINavigationBar.appearance()
         guard let family = current.family,
-              let title = UIFont(name: family, size: 17),
-              let large = UIFont(name: family, size: 34) else {
+              let title = UIFont(name: family, size: 17 * scale),
+              let large = UIFont(name: family, size: 34 * scale) else {
             bar.titleTextAttributes = nil
             bar.largeTitleTextAttributes = nil
             return
@@ -126,17 +136,52 @@ extension AppFont {
 
 private struct AppFontModifier: ViewModifier {
     @AppStorage("appFont") private var appFont = AppFont.standard.rawValue
+    @AppStorage("fontScale") private var fontScale = 1.0
 
     func body(content: Content) -> some View {
         AppFont.applyToNavigationBars()
         // Reconstruit l'écran quand la police change : toutes les tailles relisent le choix.
         return content
             .font(.ui(.body))
-            .id(appFont)
+            .id("\(appFont)-\(fontScale)")
     }
 }
 
 extension View {
     /// Applique la police choisie dans les Réglages à tout l'écran.
     func appFont() -> some View { modifier(AppFontModifier()) }
+}
+
+/// Curseur « Taille du texte » des Réglages. La valeur n'est appliquée qu'au lâcher du doigt,
+/// car changer la taille reconstruit tout l'écran.
+struct FontScaleSlider: View {
+    @AppStorage("fontScale") private var fontScale = 1.0
+    @State private var draft: Double?
+
+    var body: some View {
+        let value = draft ?? fontScale
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                SettingsLabel(title: L("Taille du texte"), icon: "textformat.size", color: .pink)
+                Spacer()
+                Text("\(Int((value * 100).rounded())) %")
+                    .foregroundColor(.secondary)
+                    .monospacedDigit()
+            }
+            Slider(value: Binding(get: { draft ?? fontScale }, set: { draft = $0 }),
+                   in: 0.8...1.4, step: 0.05) { editing in
+                if !editing, let draft {
+                    fontScale = draft
+                    self.draft = nil
+                }
+            }
+            Text(L("Aperçu du texte"))
+                .font(.system(size: CGFloat(17 * value)))
+                .foregroundColor(.secondary)
+            if abs(fontScale - 1) > 0.01 {
+                Button(L("Rétablir la taille par défaut")) { fontScale = 1 }
+                    .font(.ui(.footnote))
+            }
+        }
+    }
 }

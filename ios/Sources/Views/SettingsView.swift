@@ -39,7 +39,7 @@ struct SettingsView: View {
                         Spacer()
                         Text("\(Int(homeTitleSize))").foregroundColor(.secondary)
                     }
-                    Slider(value: $homeTitleSize, in: 20...42, step: 1)
+                    Slider(value: $homeTitleSize, in: 10...42, step: 1)
                     if homeTitleSize != 30 {
                         Button(L("Rétablir la taille par défaut")) { homeTitleSize = 30 }
                     }
@@ -234,6 +234,7 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Police"), icon: "textformat", color: .pink)
             }
             .pickerStyle(.navigationLink)
+            FontScaleSlider()
             Picker(selection: $appearance.coverStyle) {
                 ForEach(Appearance.CoverStyle.allCases) { style in
                     Text(style.name).tag(style)
@@ -379,7 +380,7 @@ struct SettingsView: View {
                     Spacer()
                     Text("\(Int(appearance.lyricsSize))").foregroundColor(.secondary)
                 }
-                Slider(value: $appearance.lyricsSize, in: 18...38, step: 1)
+                Slider(value: $appearance.lyricsSize, in: 10...38, step: 1)
             }
         } header: {
             Text(L("Paroles"))

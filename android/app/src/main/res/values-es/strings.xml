@@ -342,4 +342,6 @@
     <string name="font_smallcaps">Versalitas</string>
     <string name="font_casual">Informal</string>
     <string name="font_serif_mono">Serif máquina de escribir</string>
+    <string name="text_size">Tamaño del texto</string>
+    <string name="size_reset">Restablecer el tamaño predeterminado</string>
 </resources>
