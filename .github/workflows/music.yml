@@ -145,31 +145,9 @@ jobs:
           DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           BASE="https://github.com/$DEPOT/releases/download"
           mkdir -p maj
-          cat > maj/source.json <<JSON
-          {
-            "name": "Music",
-            "identifier": "com.faxel.music.source",
-            "subtitle": "Lecteur de musique",
-            "apps": [{
-              "name": "Music",
-              "bundleIdentifier": "com.faxel.music",
-              "developerName": "Faxel Kwadio",
-              "subtitle": "Lecteur de musique",
-              "localizedDescription": "Lecteur de musique",
-              "iconURL": "$BASE/ios-source/icone.png",
-              "tintColor": "7C5CFF",
-              "versions": [{
-                "version": "$APP_VERSION",
-                "buildVersion": "$NUMERO",
-                "date": "$DATE",
-                "downloadURL": "$BASE/ios-$NUMERO/Music.ipa",
-                "size": $TAILLE,
-                "minOSVersion": "16.0"
-              }]
-            }],
-            "news": []
-          }
-          JSON
+          # Fiche SideStore complète : description (sidestore.json) et nouveautés (historique).
+          python3 scripts/sidestore_source.py "$APP_VERSION" "$NUMERO" "$DATE" "$TAILLE" \
+            "$BASE/ios-$NUMERO/Music.ipa" "$BASE/ios-source/icone.png" > maj/source.json
           cp "ios/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" maj/icone.png
           gh release delete ios-source --repo "$DEPOT" --yes --cleanup-tag || true
           reessayer gh release create ios-source maj/source.json maj/icone.png \
