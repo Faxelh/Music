@@ -326,4 +326,11 @@
     <string name="car_mode">Automodus</string>
     <string name="car_hint">Wischen zum Titelwechsel, tippen zum Pausieren.</string>
     <string name="skip_silence">Stille überspringen</string>
+    <string name="font_title">Schriftart</string>
+    <string name="font_default">Standard</string>
+    <string name="font_condensed">Schmal</string>
+    <string name="font_serif">Elegant (Serif)</string>
+    <string name="font_mono">Schreibmaschine</string>
+    <string name="font_cursive">Handschrift</string>
+    <string name="floating_bubble">Schwebende Blase außerhalb der App</string>
 </resources>

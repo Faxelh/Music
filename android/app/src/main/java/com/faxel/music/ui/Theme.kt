@@ -43,5 +43,36 @@ fun MusicTheme(content: @Composable () -> Unit) {
         onSurface = Color.White,
         onPrimary = Color.White,
     )
-    MaterialTheme(colorScheme = scheme, content = content)
+    MaterialTheme(colorScheme = scheme, typography = appTypography(com.faxel.music.data.Settings.appFont.value), content = content)
+}
+
+/** Police choisie dans les Réglages, appliquée à tous les textes de l'app. */
+fun appTypography(name: String): androidx.compose.material3.Typography {
+    val base = androidx.compose.material3.Typography()
+    val family = when (name) {
+        "serif" -> androidx.compose.ui.text.font.FontFamily.Serif
+        "mono" -> androidx.compose.ui.text.font.FontFamily.Monospace
+        "cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
+        "condensed" -> androidx.compose.ui.text.font.FontFamily(
+            android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.NORMAL),
+        )
+        else -> return base
+    }
+    return base.copy(
+        displayLarge = base.displayLarge.copy(fontFamily = family),
+        displayMedium = base.displayMedium.copy(fontFamily = family),
+        displaySmall = base.displaySmall.copy(fontFamily = family),
+        headlineLarge = base.headlineLarge.copy(fontFamily = family),
+        headlineMedium = base.headlineMedium.copy(fontFamily = family),
+        headlineSmall = base.headlineSmall.copy(fontFamily = family),
+        titleLarge = base.titleLarge.copy(fontFamily = family),
+        titleMedium = base.titleMedium.copy(fontFamily = family),
+        titleSmall = base.titleSmall.copy(fontFamily = family),
+        bodyLarge = base.bodyLarge.copy(fontFamily = family),
+        bodyMedium = base.bodyMedium.copy(fontFamily = family),
+        bodySmall = base.bodySmall.copy(fontFamily = family),
+        labelLarge = base.labelLarge.copy(fontFamily = family),
+        labelMedium = base.labelMedium.copy(fontFamily = family),
+        labelSmall = base.labelSmall.copy(fontFamily = family),
+    )
 }

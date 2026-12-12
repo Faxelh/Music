@@ -598,4 +598,9 @@ let RU: [String: String] = [
     "Mode voiture": "Режим автомобиля",
     "Glissez pour changer de morceau, touchez pour mettre en pause.": "Проведите, чтобы сменить трек, коснитесь для паузы.",
     "Sauter les silences (début et fin)": "Пропускать тишину (начало и конец)",
+    "Police": "Шрифт",
+    "Standard": "Стандартный",
+    "Arrondie": "Округлый",
+    "Élégante (serif)": "Элегантный (с засечками)",
+    "Machine à écrire": "Пишущая машинка",
 ]

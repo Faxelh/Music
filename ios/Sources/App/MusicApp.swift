@@ -34,6 +34,7 @@ struct MusicApp: App {
                 .environmentObject(sheets)
                 .tint(appearance.accent)
                 .accentColor(appearance.accent)
+                .appFont()
                 .preferredColorScheme(scheme)
                 .id(language)
                 .onAppear {

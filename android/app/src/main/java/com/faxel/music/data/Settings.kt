@@ -56,6 +56,7 @@ object Settings {
     val userName = StringPref("userName", "")
     val accent = StringPref("accent", "FF2D60")
     val coverStyle = StringPref("coverStyle", "square")
+    val appFont = StringPref("appFont", "default")
     val background = StringPref("background", "aurora")
     val visualizer = StringPref("visualizer", "bars")
     val animations = BoolPref("animations", true)
@@ -66,6 +67,8 @@ object Settings {
     val normalizeVolume = BoolPref("normalizeVolume", true)
     /** Coupe-silence : blancs du début et de la fin des morceaux sautés. */
     val skipSilence = BoolPref("skipSilence", true)
+    /** Bulle flottante de Music au-dessus des autres apps pendant la lecture. */
+    val floatingBubble = BoolPref("floatingBubble", false)
     val lyricsSize = FloatPref("lyricsSize", 26f)
     /** Taille du titre de l'accueil, réglable comme sur iPhone. */
     val homeTitleSize = FloatPref("homeTitleSize", 26f)
@@ -76,8 +79,8 @@ object Settings {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-        listOf(userName, accent, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
-        listOf(animations, lyricsAuto, miniCollapsed, skipSilence).forEach { it.load(prefs) }
+        listOf(userName, accent, appFont, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
+        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
         homeTitleSize.load(prefs)
     }

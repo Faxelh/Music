@@ -326,4 +326,11 @@
     <string name="car_mode">Car mode</string>
     <string name="car_hint">Swipe to change track, tap to pause.</string>
     <string name="skip_silence">Skip silences</string>
+    <string name="font_title">Font</string>
+    <string name="font_default">Standard</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_serif">Elegant (serif)</string>
+    <string name="font_mono">Typewriter</string>
+    <string name="font_cursive">Handwritten</string>
+    <string name="floating_bubble">Floating bubble outside the app</string>
 </resources>

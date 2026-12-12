@@ -328,4 +328,11 @@
     <string name="car_mode">Mode voiture</string>
     <string name="car_hint">Glissez pour changer de morceau, touchez pour mettre en pause.</string>
     <string name="skip_silence">Sauter les silences</string>
+    <string name="font_title">Police</string>
+    <string name="font_default">Standard</string>
+    <string name="font_condensed">Étroite</string>
+    <string name="font_serif">Élégante (serif)</string>
+    <string name="font_mono">Machine à écrire</string>
+    <string name="font_cursive">Manuscrite</string>
+    <string name="floating_bubble">Bulle flottante hors de l\'app</string>
 </resources>

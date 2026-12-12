@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-12T20:48:07Z",
+    "titre": "Police de l'app, bulle flottante Android",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "iOS : AppFont/.appFont(). Android : Settings.appFont + appTypography(). FloatingBubble (Service, WindowManager TYPE_APPLICATION_OVERLAY, SYSTEM_ALERT_WINDOW) : montrée à onStop si lecture en cours, masquée à onResume ; zone de fermeture en bas."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T19:57:58Z",
     "titre": "Grille récente : Menu(primaryAction:) au lieu de contextMenu",
     "items": [

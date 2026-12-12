@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 /// Réglages : profil, apparence, lecteur, paroles, son, bibliothèque.
 struct SettingsView: View {
+    @AppStorage("appFont") private var appFont = AppFont.standard.rawValue
     @AppStorage("skipSilence") private var skipSilence = true
     @ObservedObject private var analysis = AudioAnalysis.shared
     @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
@@ -225,6 +226,14 @@ struct SettingsView: View {
                     Text(appearance.background.name).foregroundColor(.secondary)
                 }
             }
+            Picker(selection: $appFont) {
+                ForEach(AppFont.allCases) { font in
+                    Text(font.name).font(.system(.body, design: font.design)).tag(font.rawValue)
+                }
+            } label: {
+                SettingsLabel(title: L("Police"), icon: "textformat", color: .pink)
+            }
+            .pickerStyle(.navigationLink)
             Picker(selection: $appearance.coverStyle) {
                 ForEach(Appearance.CoverStyle.allCases) { style in
                     Text(style.name).tag(style)

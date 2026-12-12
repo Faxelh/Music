@@ -71,6 +71,14 @@ val backgroundStyles = listOf(
     "black" to R.string.bg_black,
 )
 
+val fontStyles = listOf(
+    "default" to R.string.font_default,
+    "condensed" to R.string.font_condensed,
+    "serif" to R.string.font_serif,
+    "mono" to R.string.font_mono,
+    "cursive" to R.string.font_cursive,
+)
+
 val visualizerStyles = listOf(
     "bars" to R.string.vis_bars,
     "mirror" to R.string.vis_mirror,
@@ -93,6 +101,7 @@ private val languages = listOf(
 
 @Composable
 fun SettingsScreen() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     var naming by remember { mutableStateOf(false) }
     var eqOpen by remember { mutableStateOf(false) }
     var cleanupOpen by remember { mutableStateOf(false) }
@@ -114,6 +123,12 @@ fun SettingsScreen() {
             SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true }
             SwitchRow(stringResource(R.string.normalize_volume), Settings.normalizeVolume.value) {
                 Settings.normalizeVolume.value = it
+            }
+            SwitchRow(stringResource(R.string.floating_bubble), Settings.floatingBubble.value) { on ->
+                Settings.floatingBubble.value = on
+                if (on && !com.faxel.music.playback.FloatingBubble.allowed(context)) {
+                    com.faxel.music.playback.FloatingBubble.askPermission(context)
+                }
             }
             SwitchRow(stringResource(R.string.skip_silence), Settings.skipSilence.value) {
                 Settings.skipSilence.value = it
@@ -156,6 +171,7 @@ fun SettingsScreen() {
                 }
             }
         }
+        item { ChoiceRow(stringResource(R.string.font_title), fontStyles, Settings.appFont.value) { Settings.appFont.value = it } }
         item { ChoiceRow(stringResource(R.string.cover_style), coverStyles, Settings.coverStyle.value) { Settings.coverStyle.value = it } }
         item { ChoiceRow(stringResource(R.string.background), backgroundStyles, Settings.background.value) { Settings.background.value = it } }
         item { ChoiceRow(stringResource(R.string.visualizer), visualizerStyles, Settings.visualizer.value) { Settings.visualizer.value = it } }

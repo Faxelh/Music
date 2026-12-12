@@ -328,4 +328,11 @@
     <string name="car_mode">Режим автомобиля</string>
     <string name="car_hint">Проведите, чтобы сменить трек, коснитесь для паузы.</string>
     <string name="skip_silence">Пропускать тишину</string>
+    <string name="font_title">Шрифт</string>
+    <string name="font_default">Стандартный</string>
+    <string name="font_condensed">Узкий</string>
+    <string name="font_serif">Элегантный (с засечками)</string>
+    <string name="font_mono">Пишущая машинка</string>
+    <string name="font_cursive">Рукописный</string>
+    <string name="floating_bubble">Плавающий пузырь вне приложения</string>
 </resources>

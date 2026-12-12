@@ -44,11 +44,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshPermission()
+        // De retour dans Music : la bulle flottante n'a plus de raison d'être.
+        com.faxel.music.playback.FloatingBubble.hide(this)
     }
 
     override fun onStop() {
         super.onStop()
         PlayerConnection.saveState()
+        // On quitte Music pendant la lecture : la bulle flottante prend le relais.
+        if (PlayerConnection.isPlaying && !isChangingConfigurations) {
+            com.faxel.music.playback.FloatingBubble.show(this)
+        }
     }
 
     private fun requestPermissions() {

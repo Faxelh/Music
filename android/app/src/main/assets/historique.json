@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-12T20:48:07Z",
+    "titre": "Choix de la police et bulle flottante",
+    "titre_en": "Font choice and floating bubble",
+    "titre_es": "Elección de fuente y burbuja flotante",
+    "titre_de": "Schriftauswahl und schwebende Blase",
+    "titre_ru": "Выбор шрифта и плавающий пузырь",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nouveau réglage « Police » : choisissez la police de toute l'app. Sur iPhone : Standard, Arrondie, Élégante (serif) ou Machine à écrire. Sur Android : Standard, Étroite, Élégante, Machine à écrire ou Manuscrite.",
+        "en": "New “Font” setting: choose the font for the whole app. On iPhone: Standard, Rounded, Elegant (serif) or Typewriter. On Android: Standard, Condensed, Elegant, Typewriter or Handwritten.",
+        "es": "Nuevo ajuste «Fuente»: elige la fuente de toda la app. En iPhone: Estándar, Redondeada, Elegante (serif) o Máquina de escribir. En Android: Estándar, Estrecha, Elegante, Máquina de escribir o Manuscrita.",
+        "de": "Neue Einstellung „Schriftart“: Wählen Sie die Schrift der ganzen App. Auf dem iPhone: Standard, Abgerundet, Elegant (Serif) oder Schreibmaschine. Auf Android: Standard, Schmal, Elegant, Schreibmaschine oder Handschrift.",
+        "ru": "Новая настройка «Шрифт»: выберите шрифт всего приложения. На iPhone: Стандартный, Округлый, Элегантный (с засечками) или Пишущая машинка. На Android: Стандартный, Узкий, Элегантный, Пишущая машинка или Рукописный."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Bulle flottante (Android) : en quittant Music pendant la lecture, une bulle reste au-dessus des autres apps. Un toucher met en pause ou relance, deux touchers rouvrent Music, et on la ferme en la glissant sur la croix en bas. À activer dans les Réglages ; Android demande une autorisation la première fois.",
+        "en": "Floating bubble (Android): when you leave Music while it plays, a bubble stays above other apps. One tap pauses or resumes, two taps reopen Music, and you close it by dragging it onto the cross at the bottom. Turn it on in Settings; Android asks for permission the first time.",
+        "es": "Burbuja flotante (Android): al salir de Music durante la reproducción, una burbuja queda sobre las demás apps. Un toque pausa o reanuda, dos toques reabren Music y se cierra arrastrándola sobre la cruz de abajo. Se activa en Ajustes; Android pide permiso la primera vez.",
+        "de": "Schwebende Blase (Android): Wenn Sie Music während der Wiedergabe verlassen, bleibt eine Blase über anderen Apps. Einmal tippen pausiert oder setzt fort, zweimal tippen öffnet Music, und man schließt sie, indem man sie auf das Kreuz unten zieht. In den Einstellungen aktivieren; Android fragt beim ersten Mal nach der Erlaubnis.",
+        "ru": "Плавающий пузырь (Android): если выйти из Music во время воспроизведения, поверх других приложений остаётся пузырь. Одно касание — пауза или продолжение, два — снова открыть Music, а закрыть его можно, перетащив на крестик внизу. Включается в настройках; при первом запуске Android попросит разрешение."
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T19:57:58Z",
     "titre": "Menu du bon morceau dans « Ajoutés récemment »",
     "titre_en": "The right track's menu in “Recently added”",

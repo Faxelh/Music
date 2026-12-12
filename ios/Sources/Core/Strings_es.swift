@@ -598,4 +598,9 @@ let ES: [String: String] = [
     "Mode voiture": "Modo coche",
     "Glissez pour changer de morceau, touchez pour mettre en pause.": "Desliza para cambiar de canción, toca para pausar.",
     "Sauter les silences (début et fin)": "Saltar silencios (inicio y final)",
+    "Police": "Fuente",
+    "Standard": "Estándar",
+    "Arrondie": "Redondeada",
+    "Élégante (serif)": "Elegante (serif)",
+    "Machine à écrire": "Máquina de escribir",
 ]
