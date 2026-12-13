@@ -149,26 +149,26 @@ final class FloatingPlayer: NSObject {
         displayLayer.enqueue(sample)
     }
 
-    /// Image carrée : la pochette en cercle, comme la bulle de l'app (iOS choisit la taille
-    /// de la fenêtre d'après la forme de l'image : une image carrée donne la plus petite fenêtre).
+    /// Image 16:9 compacte : la pochette en cercle (comme la bulle de l'app) et le titre à côté.
+    /// iOS choisit la taille de la fenêtre d'après la forme de l'image : une image large donne
+    /// une fenêtre bien moins haute qu'une image carrée.
     private static func card(for song: Song) -> UIImage {
-        let size = CGSize(width: 360, height: 360)
+        let size = CGSize(width: 640, height: 360)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: size, format: format).image { context in
             let rect = CGRect(origin: .zero, size: size)
-            UIColor.black.setFill()
+            UIColor(white: 0.06, alpha: 1).setFill()
             context.fill(rect)
             let artwork = LibraryStore.shared.artworkURL(song).flatMap { UIImage(contentsOfFile: $0.path) }
-            let ring = rect.insetBy(dx: 14, dy: 14)
-            // Anneau de couleur autour de la pochette.
+            let ring = CGRect(x: 24, y: 24, width: 312, height: 312)
             let colors = [UIColor(red: 0.95, green: 0.2, blue: 0.45, alpha: 1).cgColor,
                           UIColor(red: 0.2, green: 0.8, blue: 0.75, alpha: 1).cgColor,
                           UIColor(red: 0.35, green: 0.2, blue: 0.85, alpha: 1).cgColor] as CFArray
             context.cgContext.saveGState()
             UIBezierPath(ovalIn: ring).addClip()
             if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.5, 1]) {
-                context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height), options: [])
+                context.cgContext.drawLinearGradient(gradient, start: ring.origin, end: CGPoint(x: ring.maxX, y: ring.maxY), options: [])
             }
             context.cgContext.restoreGState()
             let cover = ring.insetBy(dx: 12, dy: 12)
@@ -180,9 +180,23 @@ final class FloatingPlayer: NSObject {
                 UIColor(white: 0.18, alpha: 1).setFill()
                 context.fill(cover)
                 let note = UIImage(systemName: "music.note")?.withTintColor(.white, renderingMode: .alwaysOriginal)
-                note?.draw(in: cover.insetBy(dx: 95, dy: 95))
+                note?.draw(in: cover.insetBy(dx: 90, dy: 90))
             }
             context.cgContext.restoreGState()
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.lineBreakMode = .byTruncatingTail
+            let title = NSAttributedString(string: song.title, attributes: [
+                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+                .foregroundColor: UIColor.white,
+                .paragraphStyle: paragraph,
+            ])
+            let artist = NSAttributedString(string: song.artist ?? "", attributes: [
+                .font: UIFont.systemFont(ofSize: 26, weight: .medium),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+                .paragraphStyle: paragraph,
+            ])
+            title.draw(with: CGRect(x: 360, y: 110, width: 260, height: 90), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            artist.draw(with: CGRect(x: 360, y: 210, width: 260, height: 40), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
         }
     }
 

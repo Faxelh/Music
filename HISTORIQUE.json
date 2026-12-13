@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T11:00:00Z",
+    "titre": "Pochette/fond rapides, fenêtre flottante 16:9, sources",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "FloatingPlayer : image 640×360 (cercle + titre). Cinevo : styleButtons (pochette, fond, Auto/Manuel, faxelStyleAuto), compteur Sources sans dossiers reliés ni iPod."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T09:30:00Z",
     "titre": "Mini-lecteur Music dans Cinevo, correctifs",
     "items": [

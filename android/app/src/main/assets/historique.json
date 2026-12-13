@@ -9,6 +9,14 @@
     "items": [
       {
         "plateforme": "ios",
+        "texte": "Fenêtre flottante plus petite : la pochette en cercle et le titre à côté, dans une fenêtre large et basse.",
+        "en": "Smaller floating window: the round cover with the title beside it, in a wide, short window.",
+        "es": "Ventana flotante más pequeña: la portada en círculo y el título al lado, en una ventana ancha y baja.",
+        "de": "Kleineres schwebendes Fenster: rundes Cover mit Titel daneben, in einem breiten, flachen Fenster.",
+        "ru": "Плавающее окно меньше: круглая обложка и название рядом, в широком низком окне."
+      },
+      {
+        "plateforme": "ios",
         "texte": "Sources : l'interrupteur « Musique de l'iPhone » ne revient plus tout seul en arrière.",
         "en": "Sources: the “iPhone music” switch no longer flips back on its own.",
         "es": "Fuentes: el interruptor «Música del iPhone» ya no vuelve atrás solo.",
