@@ -42,13 +42,13 @@ jobs:
           fetch-depth: 0
 
       # Version automatique : Année.Mois.N — N = numéro de la mise à jour dans le mois
-      # (1re mise à jour d'octobre 2026 → 2026.10.1, puis 2026.10.2…, et 2026.11.1 le mois suivant).
+      # (1re mise à jour d'octobre 2026 → 26.10.1, puis 26.10.2…, et 26.11.1 ; janvier 2027 → 27.01.1 le mois suivant).
       # Numéro de compilation : minutes écoulées depuis 1970 (il augmente toujours).
       - name: Calculer la version
         shell: bash
         run: |
-          ANNEE=$(date -u +%Y)
-          MOIS=$(date -u +%-m)
+          ANNEE=$(date -u +%y)
+          MOIS=$(date -u +%m)
           DEBUT=$(date -u +%Y-%m-01T00:00:00Z)
           # Chaque mise à jour envoyée (zip) est un commit : on compte ceux du mois en cours.
           N=$(git -C "$GITHUB_WORKSPACE" rev-list --count --since="$DEBUT" HEAD)
