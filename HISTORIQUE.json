@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T02:33:59Z",
+    "titre": "Styles du lecteur sur Android",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "ui/PlayerStyles.kt partagé (ExtraCover, drawExtraVisualizer, AutoStyleRotation, nextStyle/randomStyle, libellés st_*), prefs autoCover/autoVisualizer/autoBackground, boutons dans le lecteur, listes des réglages étendues."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T01:54:24Z",
     "titre": "Pochette/fond rapides, fenêtre flottante 16:9, sources",
     "items": [

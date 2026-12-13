@@ -120,6 +120,15 @@ import kotlin.math.sin
 @Composable
 fun PlayerScreen(onClose: () -> Unit) {
     val song = PlayerConnection.current ?: return
+    AutoStyleRotation(
+        trackKey = song.id,
+        coverEvery = Settings.autoCover.value,
+        visualizerEvery = Settings.autoVisualizer.value,
+        backgroundEvery = Settings.autoBackground.value,
+        onCover = { Settings.coverStyle.value = randomStyle(Settings.coverStyle.value, coverStyles.map { it.first }) },
+        onVisualizer = { Settings.visualizer.value = randomStyle(Settings.visualizer.value, visualizerStyles.map { it.first }) },
+        onBackground = { Settings.background.value = randomStyle(Settings.background.value, backgroundStyles.map { it.first }) },
+    )
     var showLyrics by remember { mutableStateOf(false) }
     var showQueue by remember { mutableStateOf(false) }
     var showEq by remember { mutableStateOf(false) }
@@ -175,6 +184,7 @@ fun PlayerScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     VisualizerView(Modifier.fillMaxWidth().height(if (compact) 34.dp else 48.dp))
                 }
+                MusicStyleChips(Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp))
                 LoopBadges(onTuning = { showSpeed = true })
                 Scrubber(position, duration)
                 Transport()
@@ -493,6 +503,9 @@ private fun CoverView(song: Song, side: Dp) {
                 Modifier.padding(top = (if (animate) float + 8 else 8f).dp).scale(scale * (1f + bass * 0.04f)).shadow(30.dp, RoundedCornerShape(22.dp)),
             )
         }
+        in ExtraStyles.covers -> ExtraCover(Settings.coverStyle.value, side, bass, playing, MaterialTheme.colorScheme.primary) { size, shape, mod ->
+            Artwork(song, size, shape, mod)
+        }
         else -> Artwork(song, side, RoundedCornerShape(18.dp), Modifier.scale(scale).shadow(24.dp, RoundedCornerShape(18.dp)))
     }
 }
@@ -502,6 +515,14 @@ private fun CoverView(song: Song, side: Dp) {
 @Composable
 fun VisualizerView(modifier: Modifier) {
     val style = Settings.visualizer.value
+    if (style in ExtraStyles.visualizers) {
+        val levels = rememberLevels(28).toList()
+        val time = rememberStyleClock(PlayerConnection.isPlaying)
+        val bass = levels.take(4).average().toFloat()
+        val tint = MaterialTheme.colorScheme.primary
+        Canvas(modifier) { drawExtraVisualizer(style, levels, time, bass, tint) }
+        return
+    }
     val count = if (style == "dots") 24 else 36
     val levels = rememberLevels(count)
     val color = MaterialTheme.colorScheme.primary
@@ -983,4 +1004,42 @@ fun EqualizerSheet(onDismiss: () -> Unit) {
             TextButton(onClick = { AudioFx.reset() }) { Text(stringResource(R.string.reset)) }
         }
     }
+}
+
+/** Petits boutons sous la pochette : pochette, visuel et fond suivants, et changement automatique. */
+@Composable
+private fun MusicStyleChips(modifier: Modifier = Modifier) {
+    var autoMenu by remember { mutableStateOf(false) }
+    val auto = Settings.autoCover.value != "0" || Settings.autoVisualizer.value != "0" || Settings.autoBackground.value != "0"
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        MusicStyleChip(stringResource(R.string.st_chip_cover), false) { Settings.coverStyle.value = nextStyle(Settings.coverStyle.value, coverStyles.map { it.first }) }
+        MusicStyleChip(stringResource(R.string.st_chip_visual), false) { Settings.visualizer.value = nextStyle(Settings.visualizer.value, visualizerStyles.map { it.first }) }
+        MusicStyleChip(stringResource(R.string.st_chip_background), false) { Settings.background.value = nextStyle(Settings.background.value, backgroundStyles.map { it.first }) }
+        Box {
+            MusicStyleChip(stringResource(if (auto) R.string.st_chip_auto else R.string.st_chip_manual), auto) { autoMenu = true }
+            DropdownMenu(autoMenu, onDismissRequest = { autoMenu = false }) {
+                autoIntervalLabels.forEach { (value, label) ->
+                    val chosen = Settings.autoCover.value == value && Settings.autoVisualizer.value == value && Settings.autoBackground.value == value
+                    DropdownMenuItem(
+                        text = { Text((if (chosen) "✓ " else "") + stringResource(label)) },
+                        onClick = {
+                            Settings.autoCover.value = value
+                            Settings.autoVisualizer.value = value
+                            Settings.autoBackground.value = value
+                            autoMenu = false
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MusicStyleChip(label: String, active: Boolean, onClick: () -> Unit) {
+    Text(
+        label, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (active) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.14f))
+            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }

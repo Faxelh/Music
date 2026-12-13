@@ -63,7 +63,7 @@ val coverStyles = listOf(
     "vinyl" to R.string.cover_vinyl,
     "cd" to R.string.cover_cd,
     "floating" to R.string.cover_floating,
-)
+) + extraCoverLabels
 
 val backgroundStyles = listOf(
     "artwork" to R.string.bg_artwork,
@@ -97,8 +97,7 @@ val visualizerStyles = listOf(
     "rainbow" to R.string.vis_rainbow,
     "aurora" to R.string.vis_aurora,
     "line" to R.string.vis_line,
-    "none" to R.string.vis_none,
-)
+) + extraVisualizerLabels + listOf("none" to R.string.vis_none)
 
 private val languages = listOf(
     "" to R.string.lang_system,
@@ -197,6 +196,10 @@ fun SettingsScreen() {
         item { ChoiceRow(stringResource(R.string.cover_style), coverStyles, Settings.coverStyle.value) { Settings.coverStyle.value = it } }
         item { ChoiceRow(stringResource(R.string.background), backgroundStyles, Settings.background.value) { Settings.background.value = it } }
         item { ChoiceRow(stringResource(R.string.visualizer), visualizerStyles, Settings.visualizer.value) { Settings.visualizer.value = it } }
+        // Changement automatique : manuel, à chaque morceau, toutes les 10 s, 30 s, 1 min ou 5 min.
+        item { ChoiceRow(stringResource(R.string.st_auto_title) + " · " + stringResource(R.string.st_auto_cover), autoIntervalLabels, Settings.autoCover.value) { Settings.autoCover.value = it } }
+        item { ChoiceRow(stringResource(R.string.st_auto_title) + " · " + stringResource(R.string.st_auto_visualizer), autoIntervalLabels, Settings.autoVisualizer.value) { Settings.autoVisualizer.value = it } }
+        item { ChoiceRow(stringResource(R.string.st_auto_title) + " · " + stringResource(R.string.st_auto_background), autoIntervalLabels, Settings.autoBackground.value) { Settings.autoBackground.value = it } }
         item { SwitchRow(stringResource(R.string.animations), Settings.animations.value) { Settings.animations.value = it } }
 
         item { Group(stringResource(R.string.playback)) }

@@ -60,6 +60,10 @@ object Settings {
     val theme = StringPref("theme", "dark")
     val background = StringPref("background", "aurora")
     val visualizer = StringPref("visualizer", "bars")
+    /** Changement automatique : "0" manuel, "-1" à chaque morceau, sinon des secondes. */
+    val autoCover = StringPref("autoCover", "0")
+    val autoVisualizer = StringPref("autoVisualizer", "0")
+    val autoBackground = StringPref("autoBackground", "0")
     val animations = BoolPref("animations", true)
     /** Mini-lecteur rangé en bulle flottante. */
     val miniCollapsed = BoolPref("miniCollapsed", false)
@@ -81,7 +85,7 @@ object Settings {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-        listOf(userName, accent, appFont, theme, coverStyle, background, visualizer, sortSongs).forEach { it.load(prefs) }
+        listOf(userName, accent, appFont, theme, coverStyle, background, visualizer, autoCover, autoVisualizer, autoBackground, sortSongs).forEach { it.load(prefs) }
         listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
         homeTitleSize.load(prefs)

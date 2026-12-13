@@ -8,6 +8,22 @@
     "titre_ru": "Новое 13 декабря",
     "items": [
       {
+        "plateforme": "android",
+        "texte": "Android : 20 nouvelles pochettes et 20 nouveaux visualiseurs, comme sur iPhone.",
+        "en": "Android: 20 new covers and 20 new visualizers, as on iPhone.",
+        "es": "Android: 20 portadas nuevas y 20 visualizadores nuevos, como en iPhone.",
+        "de": "Android: 20 neue Cover und 20 neue Visualisierungen, wie auf dem iPhone.",
+        "ru": "Android: 20 новых обложек и 20 новых визуализаций, как на iPhone."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Android : boutons Pochette, Visuel et Fond sous la pochette, et Auto pour les changer tout seuls (à chaque morceau, toutes les 10 s, 30 s, 1 min ou 5 min), aussi réglable dans les Réglages.",
+        "en": "Android: Cover, Visual and Background buttons under the cover, and Auto to change them on their own (each song, every 10 s, 30 s, 1 min or 5 min), also adjustable in Settings.",
+        "es": "Android: botones Portada, Visual y Fondo bajo la portada, y Auto para cambiarlos solos (cada canción, cada 10 s, 30 s, 1 min o 5 min), también en Ajustes.",
+        "de": "Android: Tasten Cover, Visual und Hintergrund unter dem Cover sowie Auto für den automatischen Wechsel (jeder Titel, alle 10 s, 30 s, 1 Min. oder 5 Min.), auch in den Einstellungen.",
+        "ru": "Android: кнопки «Обложка», «Визуал» и «Фон» под обложкой и «Авто» для автосмены (каждую песню, каждые 10 с, 30 с, 1 мин или 5 мин), также в Настройках."
+      },
+      {
         "plateforme": "ios",
         "texte": "Bulle du mini-lecteur : une petite croix permet de la fermer (la lecture s'arrête).",
         "en": "Mini player bubble: a small cross closes it (playback stops).",
