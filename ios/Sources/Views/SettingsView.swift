@@ -479,6 +479,8 @@ struct BackgroundPicker: View {
     @EnvironmentObject var player: AudioEngine
     @ObservedObject private var appearance = Appearance.shared
     @State private var picking = false
+    @State private var askingPhoto = false
+    @AppStorage("hideCover") private var hideCover = false
 
     var body: some View {
         ScrollView {
@@ -486,7 +488,8 @@ struct BackgroundPicker: View {
                 ForEach(Appearance.Background.allCases) { style in
                     if style == .photo {
                         Button {
-                            picking = true
+                            // Une photo existe déjà : la reprendre ou en choisir une autre.
+                            if appearance.playerImage != nil { askingPhoto = true } else { picking = true }
                         } label: {
                             tile(style)
                         }
@@ -502,6 +505,9 @@ struct BackgroundPicker: View {
                 }
             }
             .padding(16)
+            Toggle(L("Cacher la pochette"), isOn: $hideCover)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 12)
             if appearance.playerImage != nil {
                 Button(role: .destructive) {
                     appearance.setPlayerImage(nil)
@@ -517,6 +523,11 @@ struct BackgroundPicker: View {
         }
         .miniPlayerInset()
         .navigationTitle(L("Fond du lecteur"))
+        .confirmationDialog(L("Ma photo"), isPresented: $askingPhoto, titleVisibility: .visible) {
+            Button(L("Utiliser la photo actuelle")) { withAnimation { appearance.background = .photo } }
+            Button(L("Changer de photo")) { picking = true }
+            Button(L("Annuler"), role: .cancel) {}
+        }
         .photoSheet(isPresented: $picking) { image in
             withAnimation { appearance.setPlayerImage(image) }
             AppState.shared.show(L("Photo enregistrée."), .ok)

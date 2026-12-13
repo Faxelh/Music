@@ -409,4 +409,14 @@
     <string name="notif_favorite">Favorito</string>
     <string name="notif_shuffle">Aleatorio</string>
     <string name="notif_repeat">Repetir</string>
+    <string name="bg_photo">Mi foto</string>
+    <string name="photo_use_current">Usar la foto actual</string>
+    <string name="photo_change">Cambiar de foto</string>
+    <string name="hide_cover">Ocultar la portada</string>
+    <string name="st_chip_hide">Ocultar</string>
+    <string name="st_chip_show">Mostrar</string>
+    <string name="lyrics_generate">Generar la letra con IA</string>
+    <string name="lyrics_gen_unavailable">El reconocimiento de voz en el dispositivo no está disponible en este teléfono (Android 13 o superior).</string>
+    <string name="lyrics_gen_nothing">No se reconoció ninguna voz en esta canción.</string>
+    <string name="lyrics_gen_language">El idioma elegido no está instalado para el reconocimiento de voz. Añádelo en los ajustes de voz de Android.</string>
 </resources>

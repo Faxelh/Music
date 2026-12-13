@@ -183,6 +183,7 @@ struct MiniPlayer: View {
 /// Lecteur plein écran : fond animé, pochette (carré, vinyle, carte 3D),
 /// visualiseur, paroles synchronisées, file d'attente, égaliseur.
 struct NowPlayingView: View {
+    @AppStorage("hideCover") private var hideCover = false
     enum Panel {
         case cover, lyrics, queue
     }
@@ -414,6 +415,9 @@ struct NowPlayingView: View {
                 VStack(spacing: 18) {
                     Spacer(minLength: 0)
                     PlayerCover(song: song, size: cover, namespace: namespace)
+                        // Pochette cachée : la place reste, le fond (ta photo) se voit en entier.
+                        .opacity(hideCover ? 0 : 1)
+                        .animation(.easeInOut(duration: 0.3), value: hideCover)
                         .id(song.id)
                         .transition(.asymmetric(insertion: .scale(scale: 0.8).combined(with: .opacity),
                                                 removal: .opacity))

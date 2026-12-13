@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-13T05:57:47Z",
+    "titre": "Films, paroles IA, couleur des sous-titres, photo nette, compilation iPhone corrigée",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Fond « Ma photo » sur Android, net et non flouté, avec le choix de garder la photo actuelle ou d'en changer."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Bouton « Cacher » dans le lecteur : la pochette disparaît pour laisser voir le fond en entier."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Paroles générées par l'IA sur Android : Music écoute le morceau et écrit les paroles synchronisées (Android 13 ou plus)."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T03:01:19Z",
     "titre": "Notification Android, fond photo protégé",
     "items": [

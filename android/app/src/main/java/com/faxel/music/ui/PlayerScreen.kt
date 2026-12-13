@@ -105,6 +105,10 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.media3.common.Player
 import coil.compose.AsyncImage
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.graphics.graphicsLayer
 import com.faxel.music.R
 import com.faxel.music.data.LyricsStore
 import com.faxel.music.data.MusicRepository
@@ -267,9 +271,17 @@ private fun PlayerBackground(song: Song) {
     val style = Settings.background.value
     val colors = paletteFor(song.albumId)
     val animate = Settings.animations.value
-    when (style) {
-        "black" -> Box(Modifier.fillMaxSize().background(Color.Black))
-        "artwork" -> Box(Modifier.fillMaxSize()) {
+    when {
+        // Ta photo, nette (pas floutée), à peine assombrie pour garder les commandes lisibles.
+        style == "photo" && Settings.backgroundPhoto.value.isNotBlank() -> Box(Modifier.fillMaxSize()) {
+            AsyncImage(
+                model = Settings.backgroundPhoto.value, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
+        }
+        style == "black" -> Box(Modifier.fillMaxSize().background(Color.Black))
+        style == "artwork" -> Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(colors[0].copy(alpha = 0.7f), Color.Black))))
             if (Build.VERSION.SDK_INT >= 31) {
                 AsyncImage(
@@ -408,7 +420,9 @@ private fun SwipeCover(song: Song, side: Dp) {
             .padding(start = (offset.coerceAtLeast(0f) / 3).dp, end = (-offset.coerceAtMost(0f) / 3).dp),
         contentAlignment = Alignment.Center,
     ) {
-        CoverView(song, side)
+        // Pochette cachée : sa place reste, le fond (ta photo) se voit en entier.
+        val shown by animateFloatAsState(if (Settings.hideCover.value) 0f else 1f, tween(300), label = "cover-hide")
+        Box(Modifier.graphicsLayer { alpha = shown }) { CoverView(song, side) }
         HeartBurst(burst)
     }
 }
@@ -744,6 +758,32 @@ private fun LyricsSearchSheet(song: Song, onDismiss: () -> Unit) {
             if (LyricsStore.lyrics != null) {
                 TextButton(onClick = { LyricsStore.delete(song); onDismiss() }) { Text(stringResource(R.string.remove_lyrics)) }
             }
+            // Pas de paroles en ligne ? Music écoute le morceau et les écrit lui-même.
+            val context = androidx.compose.ui.platform.LocalContext.current
+            var language by remember { mutableStateOf(java.util.Locale.getDefault().language.ifBlank { "fr" }) }
+            var genMessage by remember { mutableStateOf<String?>(null) }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("fr", "en", "es", "de", "pt", "it").forEach { code ->
+                    val chosen = language == code
+                    Text(
+                        code.uppercase(), color = if (chosen) Color.Black else Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (chosen) Color.White else Color.White.copy(alpha = 0.12f))
+                            .clickable { language = code }.padding(horizontal = 10.dp, vertical = 5.dp),
+                    )
+                }
+            }
+            if (LyricsStore.generating) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {
+                    LinearProgressIndicator(progress = { LyricsStore.generationProgress }, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { LyricsStore.cancelGeneration() }) { Text(stringResource(R.string.cancel)) }
+                }
+            } else {
+                TextButton(onClick = {
+                    genMessage = null
+                    LyricsStore.generate(context, song, language) { error -> if (error == null) onDismiss() else genMessage = error }
+                }) { Text(stringResource(R.string.lyrics_generate)) }
+            }
+            genMessage?.let { Text(it, color = Color(0xFFFFB74D), fontSize = 13.sp) }
             if (LyricsStore.searching) Text(stringResource(R.string.lyrics_searching), color = Color.Gray, modifier = Modifier.padding(12.dp))
             else if (LyricsStore.searched && LyricsStore.results.isEmpty()) Text(stringResource(R.string.no_results), color = Color.Gray, modifier = Modifier.padding(12.dp))
             LazyColumn {
@@ -1015,7 +1055,11 @@ private fun MusicStyleChips(modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MusicStyleChip(stringResource(R.string.st_chip_cover), false) { Settings.coverStyle.value = nextStyle(Settings.coverStyle.value, coverStyles.map { it.first }) }
         MusicStyleChip(stringResource(R.string.st_chip_visual), false) { Settings.visualizer.value = nextStyle(Settings.visualizer.value, visualizerStyles.map { it.first }) }
-        MusicStyleChip(stringResource(R.string.st_chip_background), false) { Settings.background.value = nextStyle(Settings.background.value, backgroundStyles.map { it.first }) }
+        MusicStyleChip(stringResource(R.string.st_chip_background), false) { Settings.background.value = nextStyle(Settings.background.value, backgroundStyles.map { it.first }.filter { it != "photo" }) }
+        // Cacher la pochette pour voir le fond.
+        MusicStyleChip(stringResource(if (Settings.hideCover.value) R.string.st_chip_show else R.string.st_chip_hide), Settings.hideCover.value) {
+            Settings.hideCover.value = !Settings.hideCover.value
+        }
         Box {
             MusicStyleChip(stringResource(if (auto) R.string.st_chip_auto else R.string.st_chip_manual), auto) { autoMenu = true }
             DropdownMenu(autoMenu, onDismissRequest = { autoMenu = false }) {

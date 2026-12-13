@@ -671,4 +671,8 @@ let RU: [String: String] = [
     "En quittant Music pendant la lecture, une fenêtre flottante garde la pochette et la pause à portée de main.": "Если выйти из Music во время воспроизведения, плавающее окно оставит обложку и паузу под рукой.",
     "Réglages › Sources de musique : ajoutez la musique de l'iPhone ou reliez un dossier de l'app Fichiers.": "Настройки › Источники музыки: добавьте музыку iPhone или подключите папку из «Файлов».",
     "Réglages › Mises à jour : la nouvelle version s'installe par-dessus, sans perdre vos morceaux.": "Настройки › Обновления: новая версия ставится поверх, песни сохраняются.",
+    "Cacher la pochette": "Скрыть обложку",
+    "Montrer la pochette": "Показать обложку",
+    "Changer de photo": "Сменить фото",
+    "Utiliser la photo actuelle": "Использовать текущее фото",
 ]

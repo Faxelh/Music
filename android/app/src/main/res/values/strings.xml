@@ -411,4 +411,14 @@
     <string name="notif_favorite">Favori</string>
     <string name="notif_shuffle">Aléatoire</string>
     <string name="notif_repeat">Répéter</string>
+    <string name="bg_photo">Ma photo</string>
+    <string name="photo_use_current">Utiliser la photo actuelle</string>
+    <string name="photo_change">Changer de photo</string>
+    <string name="hide_cover">Cacher la pochette</string>
+    <string name="st_chip_hide">Cacher</string>
+    <string name="st_chip_show">Montrer</string>
+    <string name="lyrics_generate">Générer les paroles avec l\'IA</string>
+    <string name="lyrics_gen_unavailable">La reconnaissance vocale sur l\'appareil n\'est pas disponible sur ce téléphone (Android 13 ou plus).</string>
+    <string name="lyrics_gen_nothing">Aucune voix reconnue dans ce morceau.</string>
+    <string name="lyrics_gen_language">La langue choisie n\'est pas installée pour la reconnaissance vocale. Ajoute-la dans les réglages vocaux d\'Android.</string>
 </resources>

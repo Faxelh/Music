@@ -1,12 +1,36 @@
 [
   {
-    "date": "2026-12-13T01:54:11Z",
+    "date": "2026-12-13T05:57:47Z",
     "titre": "Nouveautés du 13 décembre",
     "titre_en": "What's new on December 13",
     "titre_es": "Novedades del 13 de diciembre",
     "titre_de": "Neu am 13. Dezember",
     "titre_ru": "Новое 13 декабря",
     "items": [
+      {
+        "plateforme": "android",
+        "texte": "Fond « Ma photo » sur Android, net et non flouté, avec le choix de garder la photo actuelle ou d'en changer.",
+        "en": "“My photo” background on Android, sharp and unblurred, with the choice to keep the current photo or change it.",
+        "es": "Fondo «Mi foto» en Android, nítido y sin desenfoque, con la opción de conservar la actual o cambiarla.",
+        "de": "Hintergrund „Mein Foto“ auf Android, scharf und ohne Unschärfe, mit Wahl zwischen aktuellem und neuem Foto.",
+        "ru": "Фон «Моё фото» на Android — чёткий, без размытия, с выбором: оставить текущее фото или сменить."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Bouton « Cacher » dans le lecteur : la pochette disparaît pour laisser voir le fond en entier.",
+        "en": "“Hide” button in the player: the cover disappears so the background shows in full.",
+        "es": "Botón «Ocultar» en el reproductor: la portada desaparece y el fondo se ve entero.",
+        "de": "Schaltfläche „Ausblenden“ im Player: Das Cover verschwindet, der Hintergrund ist ganz zu sehen.",
+        "ru": "Кнопка «Скрыть» в плеере: обложка исчезает, фон виден полностью."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Paroles générées par l'IA sur Android : Music écoute le morceau et écrit les paroles synchronisées (Android 13 ou plus).",
+        "en": "AI-generated lyrics on Android: Music listens to the song and writes synced lyrics (Android 13 or later).",
+        "es": "Letras generadas por IA en Android: Music escucha la canción y escribe la letra sincronizada (Android 13 o superior).",
+        "de": "KI-Songtexte auf Android: Music hört den Titel und schreibt synchronisierte Texte (Android 13 oder neuer).",
+        "ru": "Тексты от ИИ на Android: Music слушает песню и пишет синхронизированный текст (Android 13 и новее)."
+      },
       {
         "plateforme": "tous",
         "texte": "Changement automatique : votre photo de fond n'est jamais remplacée ; seuls la pochette et le visualiseur changent.",

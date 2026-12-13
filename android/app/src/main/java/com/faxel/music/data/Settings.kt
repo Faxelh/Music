@@ -59,6 +59,10 @@ object Settings {
     val appFont = StringPref("appFont", "default")
     val theme = StringPref("theme", "dark")
     val background = StringPref("background", "aurora")
+    /** Photo choisie pour le fond du lecteur (adresse content://). */
+    val backgroundPhoto = StringPref("backgroundPhoto", "")
+    /** Pochette cachée pour laisser voir le fond (la photo, par exemple). */
+    val hideCover = BoolPref("hideCover", false)
     val visualizer = StringPref("visualizer", "bars")
     /** Changement automatique : "0" manuel, "-1" à chaque morceau, sinon des secondes. */
     val autoCover = StringPref("autoCover", "0")
@@ -85,8 +89,8 @@ object Settings {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-        listOf(userName, accent, appFont, theme, coverStyle, background, visualizer, autoCover, autoVisualizer, autoBackground, sortSongs).forEach { it.load(prefs) }
-        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble).forEach { it.load(prefs) }
+        listOf(userName, accent, appFont, theme, coverStyle, background, backgroundPhoto, visualizer, autoCover, autoVisualizer, autoBackground, sortSongs).forEach { it.load(prefs) }
+        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble, hideCover).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
         homeTitleSize.load(prefs)
         textScale.load(prefs)

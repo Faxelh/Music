@@ -142,6 +142,37 @@ object LyricsStore {
         if (songId == song.id) this.lyrics = lyrics
     }
 
+    var generating by mutableStateOf(false)
+        private set
+    var generationProgress by mutableStateOf(0f)
+        private set
+
+    /**
+     * Écoute le morceau et écrit des paroles synchronisées, sur le téléphone.
+     * `done` reçoit un message d'erreur, ou null quand c'est réussi.
+     */
+    fun generate(context: Context, song: Song, language: String, done: (String?) -> Unit) {
+        if (generating) return
+        generating = true
+        generationProgress = 0f
+        scope.launch {
+            val lines = withContext(Dispatchers.IO) {
+                SpeechLyrics.transcribe(context.applicationContext, song.uri, language) { value ->
+                    scope.launch { generationProgress = value }
+                }
+            }
+            generating = false
+            if (lines.isNullOrEmpty()) {
+                done(SpeechLyrics.lastReason ?: context.getString(com.faxel.music.R.string.lyrics_gen_nothing))
+                return@launch
+            }
+            save(Lyrics(lines.mapIndexed { index, line -> LyricLine(index, line.start / 1000.0, line.text) }, "generated"), song)
+            done(null)
+        }
+    }
+
+    fun cancelGeneration() = SpeechLyrics.stop()
+
     fun delete(song: Song) {
         saved(song).delete()
         songId = null

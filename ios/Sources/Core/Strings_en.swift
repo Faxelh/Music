@@ -672,4 +672,8 @@ let EN: [String: String] = [
     "En quittant Music pendant la lecture, une fenêtre flottante garde la pochette et la pause à portée de main.": "When you leave Music while playing, a floating window keeps the cover and pause at hand.",
     "Réglages › Sources de musique : ajoutez la musique de l'iPhone ou reliez un dossier de l'app Fichiers.": "Settings › Music sources: add iPhone music or link a folder from the Files app.",
     "Réglages › Mises à jour : la nouvelle version s'installe par-dessus, sans perdre vos morceaux.": "Settings › Updates: the new version installs over the old one without losing your songs.",
+    "Cacher la pochette": "Hide the cover",
+    "Montrer la pochette": "Show the cover",
+    "Changer de photo": "Change photo",
+    "Utiliser la photo actuelle": "Use the current photo",
 ]

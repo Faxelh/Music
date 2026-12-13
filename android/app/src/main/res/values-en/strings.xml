@@ -409,4 +409,14 @@
     <string name="notif_favorite">Favorite</string>
     <string name="notif_shuffle">Shuffle</string>
     <string name="notif_repeat">Repeat</string>
+    <string name="bg_photo">My photo</string>
+    <string name="photo_use_current">Use the current photo</string>
+    <string name="photo_change">Change photo</string>
+    <string name="hide_cover">Hide the cover</string>
+    <string name="st_chip_hide">Hide</string>
+    <string name="st_chip_show">Show</string>
+    <string name="lyrics_generate">Generate lyrics with AI</string>
+    <string name="lyrics_gen_unavailable">On-device speech recognition isn\'t available on this phone (Android 13 or later).</string>
+    <string name="lyrics_gen_nothing">No voice recognised in this song.</string>
+    <string name="lyrics_gen_language">The chosen language isn\'t installed for speech recognition. Add it in Android\'s voice settings.</string>
 </resources>

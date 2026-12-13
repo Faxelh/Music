@@ -71,6 +71,7 @@ val backgroundStyles = listOf(
     "aurora" to R.string.bg_aurora,
     "rainbow" to R.string.bg_rainbow,
     "black" to R.string.bg_black,
+    "photo" to R.string.bg_photo,
 )
 
 val fontStyles = listOf(
@@ -118,6 +119,30 @@ fun SettingsScreen() {
     var iconDialog by remember { mutableStateOf(false) }
     val analysisScope = rememberCoroutineScope()
     val currentLang = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
+    // Fond « Ma photo » : choisir une image, ou reprendre celle déjà choisie.
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            Settings.backgroundPhoto.value = uri.toString()
+            Settings.background.value = "photo"
+        }
+    }
+    var askingPhoto by remember { mutableStateOf(false) }
+    if (askingPhoto) {
+        AlertDialog(
+            onDismissRequest = { askingPhoto = false },
+            title = { Text(stringResource(R.string.bg_photo)) },
+            confirmButton = {
+                TextButton({ askingPhoto = false; Settings.background.value = "photo" }) { Text(stringResource(R.string.photo_use_current)) }
+            },
+            dismissButton = {
+                TextButton({
+                    askingPhoto = false
+                    photoPicker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) { Text(stringResource(R.string.photo_change)) }
+            },
+        )
+    }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
@@ -195,7 +220,15 @@ fun SettingsScreen() {
             }
         }
         item { ChoiceRow(stringResource(R.string.cover_style), coverStyles, Settings.coverStyle.value) { Settings.coverStyle.value = it } }
-        item { ChoiceRow(stringResource(R.string.background), backgroundStyles, Settings.background.value) { Settings.background.value = it } }
+        item {
+            ChoiceRow(stringResource(R.string.background), backgroundStyles, Settings.background.value) { value ->
+                if (value == "photo") {
+                    if (Settings.backgroundPhoto.value.isNotBlank()) askingPhoto = true
+                    else photoPicker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                } else Settings.background.value = value
+            }
+        }
+        item { SwitchRow(stringResource(R.string.hide_cover), Settings.hideCover.value) { Settings.hideCover.value = it } }
         item { ChoiceRow(stringResource(R.string.visualizer), visualizerStyles, Settings.visualizer.value) { Settings.visualizer.value = it } }
         // Changement automatique : manuel, à chaque morceau, toutes les 10 s, 30 s, 1 min ou 5 min.
         item { ChoiceRow(stringResource(R.string.st_auto_title) + " · " + stringResource(R.string.st_auto_cover), autoIntervalLabels, Settings.autoCover.value) { Settings.autoCover.value = it } }

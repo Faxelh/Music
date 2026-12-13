@@ -411,4 +411,14 @@
     <string name="notif_favorite">Избранное</string>
     <string name="notif_shuffle">Случайно</string>
     <string name="notif_repeat">Повтор</string>
+    <string name="bg_photo">Моё фото</string>
+    <string name="photo_use_current">Использовать текущее фото</string>
+    <string name="photo_change">Сменить фото</string>
+    <string name="hide_cover">Скрыть обложку</string>
+    <string name="st_chip_hide">Скрыть</string>
+    <string name="st_chip_show">Показать</string>
+    <string name="lyrics_generate">Создать текст с помощью ИИ</string>
+    <string name="lyrics_gen_unavailable">Распознавание речи на устройстве недоступно на этом телефоне (Android 13 и новее).</string>
+    <string name="lyrics_gen_nothing">В этой песне голос не распознан.</string>
+    <string name="lyrics_gen_language">Выбранный язык не установлен для распознавания речи. Добавьте его в голосовых настройках Android.</string>
 </resources>
