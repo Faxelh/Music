@@ -58,6 +58,22 @@ struct MiniPlayer: View {
             .buttonStyle(.plain)
             .offset(x: 4, y: 4)
             .accessibilityLabel(player.isPlaying ? L("Pause") : L("Lecture"))
+            // Fermer la bulle : arrête la lecture et vide la file (comme sur Android).
+            Button {
+                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { player.stop() }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 9, weight: .heavy))
+                    .foregroundColor(.white)
+                    .frame(width: 20, height: 20)
+                    .background(Color.black.opacity(0.7), in: Circle())
+                    .overlay(Circle().stroke(Color.white.opacity(0.35), lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .frame(width: 66, height: 66, alignment: .topLeading)
+            .offset(x: -2, y: -2)
+            .accessibilityLabel(L("Fermer"))
         }
         .frame(width: 66, height: 66)
         .shadow(color: .black.opacity(0.35), radius: 10, y: 4)

@@ -1,12 +1,36 @@
 [
   {
-    "date": "2026-12-12T21:03:12Z",
-    "titre": "Nouveautés du 12 décembre",
-    "titre_en": "What's new — December 12",
-    "titre_es": "Novedades del 12 de diciembre",
-    "titre_de": "Neu am 12. Dezember",
-    "titre_ru": "Новое 12 декабря",
+    "date": "2026-12-13T01:54:11Z",
+    "titre": "Nouveautés du 13 décembre",
+    "titre_en": "What's new on December 13",
+    "titre_es": "Novedades del 13 de diciembre",
+    "titre_de": "Neu am 13. Dezember",
+    "titre_ru": "Новое 13 декабря",
     "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Bulle du mini-lecteur : une petite croix permet de la fermer (la lecture s'arrête).",
+        "en": "Mini player bubble: a small cross closes it (playback stops).",
+        "es": "Burbuja del minirreproductor: una pequeña cruz la cierra (la reproducción se detiene).",
+        "de": "Mini-Player-Blase: Ein kleines Kreuz schließt sie (Wiedergabe stoppt).",
+        "ru": "Пузырь мини-плеера: маленький крестик закрывает его (воспроизведение останавливается)."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Android : le choix Sombre / Clair / Comme le téléphone est en haut des Réglages.",
+        "en": "Android: the Dark / Light / Same as phone choice is at the top of Settings.",
+        "es": "Android: la elección Oscuro / Claro / Como el teléfono está arriba en Ajustes.",
+        "de": "Android: Die Wahl Dunkel / Hell / Wie das Telefon steht oben in den Einstellungen.",
+        "ru": "Android: выбор «Тёмная / Светлая / Как в телефоне» — вверху Настроек."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nouveau numéro de version : année sur deux chiffres, mois, puis numéro de la mise à jour (26.12.1, puis 27.01.1 en janvier).",
+        "en": "New version number: two-digit year, month, then update number (26.12.1, then 27.01.1 in January).",
+        "es": "Nuevo número de versión: año con dos cifras, mes y número de actualización (26.12.1, luego 27.01.1 en enero).",
+        "de": "Neue Versionsnummer: zweistellige Jahreszahl, Monat, dann Update-Nummer (26.12.1, im Januar 27.01.1).",
+        "ru": "Новый номер версии: год двумя цифрами, месяц, затем номер обновления (26.12.1, в январе 27.01.1)."
+      },
       {
         "plateforme": "ios",
         "texte": "Fenêtre flottante plus petite : la pochette en cercle et le titre à côté, dans une fenêtre large et basse.",
@@ -54,7 +78,17 @@
         "es": "Ventana flotante: la portada aparece en un círculo, como la burbuja de la app, en la ventana más pequeña que iOS permite.",
         "de": "Schwebendes Fenster: Das Cover erscheint als Kreis wie die Blase der App, im kleinsten Fenster, das iOS erlaubt.",
         "ru": "Плавающее окно: обложка показана кругом, как пузырь в приложении, в самом маленьком окне, которое разрешает iOS."
-      },
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12T21:03:12Z",
+    "titre": "Nouveautés du 12 décembre",
+    "titre_en": "What's new — December 12",
+    "titre_es": "Novedades del 12 de diciembre",
+    "titre_de": "Neu am 12. Dezember",
+    "titre_ru": "Новое 12 декабря",
+    "items": [
       {
         "plateforme": "ios",
         "texte": "Fenêtre flottante : quand vous quittez Music pendant la lecture, une petite fenêtre avec la pochette, le titre et lecture/pause reste au-dessus des autres apps. Vous pouvez la déplacer, la glisser sur le bord ou la fermer. Réglable dans les Réglages, et à ouvrir depuis le menu du lecteur.",

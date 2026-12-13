@@ -163,6 +163,13 @@ fun SettingsScreen() {
 
         item { Group(stringResource(R.string.appearance)) }
         item {
+            ChoiceRow(
+                stringResource(R.string.theme_title),
+                listOf("dark" to R.string.theme_dark, "light" to R.string.theme_light, "system" to R.string.theme_system),
+                Settings.theme.value,
+            ) { Settings.theme.value = it }
+        }
+        item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(stringResource(R.string.accent_color), color = Ink, fontSize = 16.sp)
                 Spacer(Modifier.size(10.dp))
@@ -180,13 +187,6 @@ fun SettingsScreen() {
                     }
                 }
             }
-        }
-        item {
-            ChoiceRow(
-                stringResource(R.string.theme_title),
-                listOf("dark" to R.string.theme_dark, "light" to R.string.theme_light, "system" to R.string.theme_system),
-                Settings.theme.value,
-            ) { Settings.theme.value = it }
         }
         item { ChoiceRow(stringResource(R.string.font_title), fontStyles, Settings.appFont.value) { Settings.appFont.value = it } }
         item {
