@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T08:30:00Z",
+    "titre": "Correctifs urgents",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Imports getValue/setValue dans Theme.kt (build Android). Cinevo : AppModel.play accepte les morceaux iPod non copiés ; WKWebView relancé après arrêt du processus et au retour au premier plan ; reelFit sans setInterval/MutationObserver ; CarModeView + FloatingPlayer portés depuis Music (iOS), CarMode.kt (Android)."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T01:30:00Z",
     "titre": "Thème clair Android, sources musique, 2e langue Android, PiP",
     "items": [

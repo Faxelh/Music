@@ -80,7 +80,7 @@ final class FloatingPlayer: NSObject {
 
     /// Réglage « Fenêtre flottante » modifié.
     func applySetting() {
-        controller?.canStartPictureInPictureAutomaticallyFromInline = Self.enabled && engine.current != nil
+        controller?.canStartPictureInPictureAutomaticallyFromInline = Self.enabled && engine.isPlaying
         if !Self.enabled { stop() }
     }
 
@@ -100,7 +100,7 @@ final class FloatingPlayer: NSObject {
 
     private func update() {
         guard controller != nil else { return }
-        controller?.canStartPictureInPictureAutomaticallyFromInline = Self.enabled && engine.current != nil
+        controller?.canStartPictureInPictureAutomaticallyFromInline = Self.enabled && engine.isPlaying
         if let song = engine.current {
             let key = song.id
             if key != renderedKey || frame == nil {

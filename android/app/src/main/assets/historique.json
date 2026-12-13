@@ -9,6 +9,14 @@
     "items": [
       {
         "plateforme": "android",
+        "texte": "Android : correction de la compilation du thème clair.",
+        "en": "Android: fixed the build of the light theme.",
+        "es": "Android: corregida la compilación del tema claro.",
+        "de": "Android: Build des hellen Designs behoben.",
+        "ru": "Android: исправлена сборка светлой темы."
+      },
+      {
+        "plateforme": "android",
         "texte": "Android : mode clair, mode sombre ou comme le téléphone (Réglages › Thème).",
         "en": "Android: light mode, dark mode or same as the phone (Settings › Theme).",
         "es": "Android: modo claro, oscuro o como el teléfono (Ajustes › Tema).",
