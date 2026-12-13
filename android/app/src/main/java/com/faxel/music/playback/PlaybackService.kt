@@ -43,7 +43,19 @@ class PlaybackService : MediaSessionService() {
             this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        session = MediaSession.Builder(this, exo).setSessionActivity(open).build()
+        // Favori, aléatoire et répéter dans la notification et sur l'écran verrouillé.
+        val buttons = SessionButtons(
+            this, exo,
+            isFavorite = { id -> id?.toLongOrNull()?.let { it in com.faxel.music.data.MusicRepository.favorites } ?: false },
+            toggleFavorite = { id ->
+                id?.toLongOrNull()?.let { com.faxel.music.data.MusicRepository.song(it) }
+                    ?.let { com.faxel.music.data.MusicRepository.toggleFavorite(it) }
+            },
+        )
+        session = MediaSession.Builder(this, exo).setSessionActivity(open).setCallback(buttons).build()
+        buttons.session = session
+        exo.addListener(buttons)
+        buttons.refresh()
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session

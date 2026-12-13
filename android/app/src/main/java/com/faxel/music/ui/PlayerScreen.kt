@@ -127,7 +127,8 @@ fun PlayerScreen(onClose: () -> Unit) {
         backgroundEvery = Settings.autoBackground.value,
         onCover = { Settings.coverStyle.value = randomStyle(Settings.coverStyle.value, coverStyles.map { it.first }) },
         onVisualizer = { Settings.visualizer.value = randomStyle(Settings.visualizer.value, visualizerStyles.map { it.first }) },
-        onBackground = { Settings.background.value = randomStyle(Settings.background.value, backgroundStyles.map { it.first }) },
+        // Une photo personnelle choisie comme fond n'est jamais remplacée automatiquement.
+        onBackground = { if (Settings.background.value != "photo") Settings.background.value = randomStyle(Settings.background.value, backgroundStyles.map { it.first }.filter { it != "photo" }) },
     )
     var showLyrics by remember { mutableStateOf(false) }
     var showQueue by remember { mutableStateOf(false) }

@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T03:01:19Z",
+    "titre": "Notification Android, fond photo protégé",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "SessionButtons (MediaSession.Callback + setCustomLayout : favori, aléatoire, répéter) dans PlaybackService/AudioService. Rotation automatique : fond « photo » jamais remplacé (4 versions). Cinevo iOS : changeShuffleModeCommand / changeRepeatModeCommand."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T02:48:33Z",
     "titre": "Ordre des réglages, retour visuel des styles",
     "items": [

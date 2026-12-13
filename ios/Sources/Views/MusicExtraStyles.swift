@@ -622,7 +622,8 @@ struct MusicStyleRotation: ViewModifier {
             if rule(visualizerEvery) {
                 appearance.visualizer = MusicStyleCycle.random(appearance.visualizer, Appearance.Visualizer.allCases.filter { $0 != .none })
             }
-            if rule(backgroundEvery) {
+            // Une photo personnelle choisie comme fond n'est jamais remplacée automatiquement.
+            if rule(backgroundEvery) && appearance.background != .photo {
                 appearance.background = MusicStyleCycle.random(appearance.background, Appearance.Background.allCases.filter { $0 != .photo })
             }
         }

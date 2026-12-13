@@ -408,4 +408,7 @@
     <string name="share_app">Поделиться Music</string>
     <string name="share_app_text">Я слушаю музыку офлайн в Music. Попробуйте!</string>
     <string name="send_feedback">Отправить отзыв</string>
+    <string name="notif_favorite">Избранное</string>
+    <string name="notif_shuffle">Случайно</string>
+    <string name="notif_repeat">Повтор</string>
 </resources>

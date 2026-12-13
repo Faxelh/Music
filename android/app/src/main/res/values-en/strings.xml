@@ -406,4 +406,7 @@
     <string name="share_app">Share Music</string>
     <string name="share_app_text">I use Music to listen to my music offline. Give it a try!</string>
     <string name="send_feedback">Send feedback</string>
+    <string name="notif_favorite">Favorite</string>
+    <string name="notif_shuffle">Shuffle</string>
+    <string name="notif_repeat">Repeat</string>
 </resources>

@@ -408,4 +408,7 @@
     <string name="share_app">Partager Music</string>
     <string name="share_app_text">J\'utilise Music pour écouter ma musique hors ligne. Essayez-la !</string>
     <string name="send_feedback">Envoyer un avis</string>
+    <string name="notif_favorite">Favori</string>
+    <string name="notif_shuffle">Aléatoire</string>
+    <string name="notif_repeat">Répéter</string>
 </resources>

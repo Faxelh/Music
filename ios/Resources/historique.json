@@ -9,6 +9,22 @@
     "items": [
       {
         "plateforme": "tous",
+        "texte": "Changement automatique : votre photo de fond n'est jamais remplacée ; seuls la pochette et le visualiseur changent.",
+        "en": "Automatic change: your background photo is never replaced; only the cover and visualizer change.",
+        "es": "Cambio automático: tu foto de fondo nunca se reemplaza; solo cambian la portada y el visualizador.",
+        "de": "Automatischer Wechsel: Ihr Hintergrundfoto wird nie ersetzt; nur Cover und Visualisierung wechseln.",
+        "ru": "Автосмена: ваше фото на фоне не заменяется; меняются только обложка и визуализация."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Android : boutons Favori, Aléatoire et Répéter dans la notification et sur l'écran verrouillé.",
+        "en": "Android: Favorite, Shuffle and Repeat buttons in the notification and on the lock screen.",
+        "es": "Android: botones Favorito, Aleatorio y Repetir en la notificación y la pantalla de bloqueo.",
+        "de": "Android: Tasten Favorit, Zufällig und Wiederholen in der Benachrichtigung und auf dem Sperrbildschirm.",
+        "ru": "Android: кнопки «Избранное», «Случайно» и «Повтор» в уведомлении и на экране блокировки."
+      },
+      {
+        "plateforme": "tous",
         "texte": "Réglages : la dernière section suit le même ordre partout (Partager, Envoyer un avis, Historique, Icône, Nom, Mises à jour, Journal, Aide, À propos).",
         "en": "Settings: the last section follows the same order everywhere (Share, Send feedback, History, Icon, Name, Updates, Log, Help, About).",
         "es": "Ajustes: la última sección sigue el mismo orden en todas partes (Compartir, Enviar opinión, Historial, Icono, Nombre, Actualizaciones, Registro, Ayuda, Acerca de).",
