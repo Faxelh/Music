@@ -1,12 +1,28 @@
 [
   {
-    "date": "2026-12-13T05:57:47Z",
+    "date": "2026-12-13T11:52:42Z",
     "titre": "Nouveautés du 13 décembre",
     "titre_en": "What's new on December 13",
     "titre_es": "Novedades del 13 de diciembre",
     "titre_de": "Neu am 13. Dezember",
     "titre_ru": "Новое 13 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Application plus fluide : la police et la taille du texte sont gardées en mémoire au lieu d'être relues pour chaque texte affiché.",
+        "en": "Smoother app: the font and text size are kept in memory instead of being re-read for every piece of text.",
+        "es": "App más fluida: la fuente y el tamaño del texto se guardan en memoria en lugar de releerse para cada texto.",
+        "de": "Flüssigere App: Schrift und Textgröße werden im Speicher gehalten statt für jeden Text neu gelesen.",
+        "ru": "Приложение работает плавнее: шрифт и размер текста хранятся в памяти, а не перечитываются для каждого текста."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Taille du texte limitée de 85 % à 125 % : au-delà, les boutons et les onglets se déformaient.",
+        "en": "Text size now ranges from 85% to 125%: beyond that, buttons and tabs got distorted.",
+        "es": "Tamaño del texto entre 85 % y 125 %: más allá, los botones y las pestañas se deformaban.",
+        "de": "Textgröße jetzt von 85 % bis 125 %: darüber wurden Schaltflächen und Tabs verzerrt.",
+        "ru": "Размер текста теперь от 85 % до 125 %: за этими пределами кнопки и вкладки искажались."
+      },
       {
         "plateforme": "android",
         "texte": "Fond « Ma photo » sur Android, net et non flouté, avec le choix de garder la photo actuelle ou d'en changer.",

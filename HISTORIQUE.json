@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-13T11:52:42Z",
+    "titre": "Fluidité : police en mémoire, taille du texte 85–125 %, barre d'onglets fixe",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Application plus fluide : la police et la taille du texte sont gardées en mémoire au lieu d'être relues pour chaque texte affiché."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Taille du texte limitée de 85 % à 125 % : au-delà, les boutons et les onglets se déformaient."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T05:57:47Z",
     "titre": "Films, paroles IA, couleur des sous-titres, photo nette, compilation iPhone corrigée",
     "items": [

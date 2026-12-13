@@ -12,14 +12,54 @@ enum AppFont: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Plage de la taille du texte : au-delà, les écrans se déforment (boutons, onglets).
+    static let scaleRange: ClosedRange<Double> = 0.85...1.25
+
+    /// Taille et police lues une seule fois puis gardées en mémoire : chaque texte de l'app les
+    /// demande, et relire les réglages des milliers de fois par affichage ralentissait tout.
+    private static var cachedScale: CGFloat?
+    private static var cachedFont: AppFont?
+    private static let watcher: NSObjectProtocol = NotificationCenter.default.addObserver(
+        forName: UserDefaults.didChangeNotification, object: nil, queue: nil
+    ) { _ in
+        let scale = readScale()
+        let font = readFont()
+        // Mis à jour tout de suite (avant que l'écran se redessine) quand on est sur le fil principal.
+        if Thread.isMainThread {
+            cachedScale = scale
+            cachedFont = font
+        } else {
+            DispatchQueue.main.async {
+                cachedScale = scale
+                cachedFont = font
+            }
+        }
+    }
+
+    private static func readScale() -> CGFloat {
+        let value = UserDefaults.standard.object(forKey: "fontScale") as? Double ?? 1
+        return CGFloat(min(max(value, scaleRange.lowerBound), scaleRange.upperBound))
+    }
+
+    private static func readFont() -> AppFont {
+        AppFont(rawValue: UserDefaults.standard.string(forKey: "appFont") ?? "") ?? .standard
+    }
+
     /// Taille du texte choisie dans les Réglages (1 = taille normale).
     static var scale: CGFloat {
-        let value = UserDefaults.standard.object(forKey: "fontScale") as? Double ?? 1
-        return CGFloat(min(max(value, 0.8), 1.4))
+        _ = watcher
+        if let cachedScale { return cachedScale }
+        let value = readScale()
+        cachedScale = value
+        return value
     }
 
     static var current: AppFont {
-        AppFont(rawValue: UserDefaults.standard.string(forKey: "appFont") ?? "") ?? .standard
+        _ = watcher
+        if let cachedFont { return cachedFont }
+        let value = readFont()
+        cachedFont = value
+        return value
     }
 
     var name: String {
@@ -74,6 +114,14 @@ enum AppFont: String, CaseIterable, Identifiable {
 extension Font {
     /// Police de l'app pour une taille donnée : suit le choix des Réglages.
     /// Une famille imposée (chiffres arrondis, code…) reste celle d'Apple.
+    /// Police choisie, mais à taille fixe : pour la barre d'onglets et les petits boutons,
+    /// qui doivent garder leur place quelle que soit la taille du texte.
+    static func uiFixed(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let choice = AppFont.current
+        if let family = choice.family { return .custom(family, fixedSize: size).weight(weight) }
+        return .system(size: size, weight: weight, design: choice.design)
+    }
+
     static func ui(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
         let choice = AppFont.current
         let scaled = size * AppFont.scale
@@ -169,7 +217,7 @@ struct FontScaleSlider: View {
                     .monospacedDigit()
             }
             Slider(value: Binding(get: { draft ?? fontScale }, set: { draft = $0 }),
-                   in: 0.8...1.4, step: 0.05) { editing in
+                   in: AppFont.scaleRange, step: 0.05) { editing in
                 if !editing, let draft {
                     fontScale = draft
                     self.draft = nil
