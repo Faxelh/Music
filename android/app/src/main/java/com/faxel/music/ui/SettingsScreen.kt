@@ -1,5 +1,6 @@
 package com.faxel.music.ui
 
+import androidx.compose.foundation.layout.height
 import kotlin.math.roundToInt
 import android.net.Uri
 import com.faxel.music.data.str
@@ -125,6 +126,7 @@ fun SettingsScreen() {
                 modifier = Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
             )
         }
+        item { ThemeQuickPicker(Settings.theme.value) { Settings.theme.value = it } }
 
         item { Group(stringResource(R.string.profile)) }
         item {
@@ -397,6 +399,38 @@ fun SizeSlider(
                 stringResource(R.string.size_reset), color = MaterialTheme.colorScheme.primary, fontSize = 14.sp,
                 modifier = Modifier.clickable { onChange(default) }.padding(vertical = 6.dp),
             )
+        }
+    }
+}
+
+/** Choix du thème bien visible, tout en haut des Réglages : Sombre, Clair ou Comme le téléphone. */
+@Composable
+fun ThemeQuickPicker(current: String, onChange: (String) -> Unit) {
+    val options = listOf(
+        "dark" to stringResource(R.string.theme_dark),
+        "light" to stringResource(R.string.theme_light),
+        "system" to stringResource(R.string.theme_system),
+    )
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Text(stringResource(R.string.theme_title), color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Surface2).padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            options.forEach { (key, label) ->
+                val selected = current == key
+                Box(
+                    Modifier.weight(1f).clip(RoundedCornerShape(11.dp))
+                        .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+                        .clickable { onChange(key) }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(label, color = if (selected) Color.White else Ink, fontSize = 14.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1)
+                }
+            }
         }
     }
 }

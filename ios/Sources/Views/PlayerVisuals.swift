@@ -224,6 +224,9 @@ struct PlayerCover: View {
             case .floating:
                 FloatingCover(song: song, size: size)
                     .matchedGeometryEffect(id: "artwork", in: namespace)
+            default:
+                MusicExtraCover(song: song, style: appearance.coverStyle.rawValue, playing: player.isPlaying, size: size,
+                                bass: CGFloat(meter.bass), animated: appearance.animations)
             }
         }
         .frame(width: size, height: size)
@@ -599,7 +602,12 @@ struct BelowVisualizer: View {
         case .wave: WaveVisualizer(color: color)
         case .line: LineVisualizer(color: color)
         case .aurora: AuroraVisualizer(color: color)
-        default: EmptyView()
+        default:
+            if MusicExtraVisualizer.ids.contains(style.rawValue) {
+                MusicExtraVisualizer(meter: AudioEngine.shared.meter, style: style.rawValue, playing: AudioEngine.shared.isPlaying)
+            } else {
+                EmptyView()
+            }
         }
     }
 }

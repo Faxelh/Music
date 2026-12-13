@@ -209,6 +209,7 @@ struct NowPlayingView: View {
         GeometryReader { geometry in
             ZStack {
                 PlayerBackground()
+                    .modifier(MusicStyleRotation(trackIndex: player.index))
                 if let song = player.current {
                     VStack(spacing: 0) {
                         header(song)
@@ -442,6 +443,9 @@ struct NowPlayingView: View {
                             .padding(.horizontal, 28)
                             .opacity(player.isPlaying ? 1 : 0.3)
                     }
+                    // Pochette, visualiseur, fond en un toucher, et changement automatique.
+                    MusicStyleButtons()
+                        .padding(.top, 6)
                     Spacer(minLength: 0)
                 }
                 .transition(.opacity)
@@ -718,6 +722,7 @@ struct NowPlayingView: View {
         case .neon: return "light.max"
         case .stack: return "square.stack.fill"
         case .floating: return "square.on.square"
+        default: return MusicExtraNames.coverIcons[style.rawValue] ?? "sparkles"
         }
     }
 
@@ -736,6 +741,7 @@ struct NowPlayingView: View {
         case .aurora: return "wind"
         case .orbit: return "atom"
         case .none: return "nosign"
+        default: return MusicExtraNames.visualizerIcons[visualizer.rawValue] ?? "waveform"
         }
     }
 

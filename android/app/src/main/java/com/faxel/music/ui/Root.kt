@@ -160,7 +160,7 @@ fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
             containerColor = Bg,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
-                Column(Modifier.background(Color(0xF20D0D10))) {
+                Column(Modifier.background(if (isLightTheme) Color(0xF2FFFFFF) else Color(0xF20D0D10))) {
                     if (PlayerConnection.current != null && !com.faxel.music.data.Settings.miniCollapsed.value) {
                         MiniPlayer(onOpen = { playerOpen = true })
                     }

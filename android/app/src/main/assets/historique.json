@@ -9,6 +9,30 @@
     "items": [
       {
         "plateforme": "android",
+        "texte": "Android : le choix du thème (Sombre, Clair, Comme le téléphone) est tout en haut des Réglages, en trois gros boutons.",
+        "en": "Android: the theme choice (Dark, Light, Same as phone) is at the very top of Settings, as three big buttons.",
+        "es": "Android: la elección de tema (Oscuro, Claro, Como el teléfono) está arriba del todo en Ajustes, en tres botones grandes.",
+        "de": "Android: Die Designwahl (Dunkel, Hell, Wie das Telefon) steht ganz oben in den Einstellungen, als drei große Tasten.",
+        "ru": "Android: выбор темы (Тёмная, Светлая, Как в телефоне) — в самом верху Настроек, тремя большими кнопками."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Android : en mode clair, la barre d'onglets du bas devient claire aussi.",
+        "en": "Android: in light mode, the bottom tab bar turns light too.",
+        "es": "Android: en modo claro, la barra de pestañas inferior también se aclara.",
+        "de": "Android: Im hellen Modus wird auch die untere Tab-Leiste hell.",
+        "ru": "Android: в светлой теме нижняя панель вкладок тоже становится светлой."
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Lecteur : 20 nouvelles pochettes et 20 nouveaux visualiseurs, boutons Pochette, Visuel, Fond et Auto sous la pochette, et changement automatique réglable dans les Réglages.",
+        "en": "Player: 20 new covers and 20 new visualizers, Cover, Visual, Background and Auto buttons under the cover, and adjustable automatic change in Settings.",
+        "es": "Reproductor: 20 portadas y 20 visualizadores nuevos, botones Portada, Visual, Fondo y Auto bajo la portada, y cambio automático ajustable en Ajustes.",
+        "de": "Player: 20 neue Cover und 20 neue Visualisierungen, Tasten Cover, Visual, Hintergrund und Auto unter dem Cover und einstellbarer automatischer Wechsel in den Einstellungen.",
+        "ru": "Плеер: 20 новых обложек и 20 новых визуализаций, кнопки «Обложка», «Визуал», «Фон» и «Авто» под обложкой и настраиваемая автосмена в Настройках."
+      },
+      {
+        "plateforme": "android",
         "texte": "Android : 20 nouvelles pochettes et 20 nouveaux visualiseurs, comme sur iPhone.",
         "en": "Android: 20 new covers and 20 new visualizers, as on iPhone.",
         "es": "Android: 20 portadas nuevas y 20 visualizadores nuevos, como en iPhone.",

@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T02:38:33Z",
+    "titre": "Thème Android visible, bulle Cinevo Android, styles Music iOS",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "ThemeQuickPicker en tête des Réglages Android (2 apps). Music : barre du bas claire (isLightTheme). Cinevo Android : FloatingBubble (service, SYSTEM_ALERT_WINDOW, Prefs.floatingBubble). Music iOS : 20+20 styles (MusicExtraStyles.swift), MusicStyleButtons, MusicStyleRotation, MusicStyleIntervalsSection."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T02:33:59Z",
     "titre": "Styles du lecteur sur Android",
     "items": [

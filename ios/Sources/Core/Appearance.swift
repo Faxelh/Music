@@ -33,6 +33,8 @@ final class Appearance: ObservableObject {
 
     enum CoverStyle: String, CaseIterable, Identifiable {
         case square, round, vinyl, cd, cassette, card, polaroid, neon, stack, floating
+        // Ajouts (mêmes styles que Cinevo)
+        case hexagon, halo, film, tv, phone, card3d, fan, mosaic, bubble, heart, star, diamond, goldframe, glass, split, orbit, spinner, stamp, sticker, eclipse
         var id: String { rawValue }
 
         var name: String {
@@ -47,12 +49,16 @@ final class Appearance: ObservableObject {
             case .neon: return L("Néon")
             case .stack: return L("Pile de pochettes")
             case .floating: return L("Reflet flottant")
+            default: return MusicExtraNames.cover[rawValue].map { L($0) } ?? rawValue
             }
         }
     }
 
     enum Visualizer: String, CaseIterable, Identifiable {
-        case bars, mirror, rainbow, dots, wave, line, aurora, ring, particles, pulse, halo, orbit, none
+        case bars, mirror, rainbow, dots, wave, line, aurora, ring, particles, pulse, halo, orbit
+        // Ajouts (mêmes styles que Cinevo)
+        case leds, flame, ribbons, heartbeat, bubbles, stars, skyline, neonwave, dna, comet, ripples, confetti, steps, beat, matrix, zigzag, petals, blocks, spectrum, snake
+        case none
         var id: String { rawValue }
 
         var name: String {
@@ -70,6 +76,7 @@ final class Appearance: ObservableObject {
             case .aurora: return L("Rubans de lumière")
             case .orbit: return L("Orbite")
             case .none: return L("Aucun")
+            default: return MusicExtraNames.visualizer[rawValue].map { L($0) } ?? rawValue
             }
         }
 

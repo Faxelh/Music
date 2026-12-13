@@ -216,6 +216,7 @@ struct SettingsView: View {
 
     // MARK: - Lecteur
 
+    @ViewBuilder
     private var playerSection: some View {
         Section {
             NavigationLink {
@@ -282,6 +283,7 @@ struct SettingsView: View {
         } header: {
             Text(L("Lecteur"))
         }
+        MusicStyleIntervalsSection()
     }
 
     // MARK: - Sauvegarde
