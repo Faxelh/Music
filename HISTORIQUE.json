@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T09:30:00Z",
+    "titre": "Mini-lecteur Music dans Cinevo, correctifs",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Cinevo iOS : MiniPlayer repris de Music (gestes, bulle déplaçable gardée, anneau MiniBubbleRing), suppression du glisser global. Android : setSecondSubtitle → chooseSecondSubtitle (conflit JVM). Music : SourcesView suit @AppStorage useMediaLibrary."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T08:30:00Z",
     "titre": "Correctifs urgents",
     "items": [

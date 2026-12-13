@@ -534,6 +534,8 @@ struct BackgroundPicker: View {
 struct SourcesView: View {
     @EnvironmentObject var library: LibraryStore
     @State private var linking = false
+    /// L'interrupteur suit le réglage enregistré : il ne revient plus tout seul en arrière.
+    @AppStorage("useMediaLibrary") private var useMediaLibrary = true
 
     var body: some View {
         List {
@@ -545,7 +547,10 @@ struct SourcesView: View {
                 }
             }
             Section {
-                Toggle(isOn: Binding(get: { library.mediaLibraryEnabled }, set: { library.enableMediaLibrary($0) })) {
+                Toggle(isOn: Binding(get: { useMediaLibrary }, set: { on in
+                    useMediaLibrary = on
+                    library.enableMediaLibrary(on)
+                })) {
                     SettingsLabel(title: L("Musique de l'iPhone"), icon: "music.note", color: .red)
                 }
             }

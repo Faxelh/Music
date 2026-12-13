@@ -296,6 +296,7 @@ final class LibraryStore: ObservableObject {
                         AppState.shared.show(L("Musique de l'iPhone ajoutée à la bibliothèque."), .ok)
                     }
                 } else {
+                    UserDefaults.standard.set(false, forKey: "useMediaLibrary")
                     AppState.shared.show(L("Autorisez l'accès dans Réglages › Music › Médias et Apple Music."), .warn)
                 }
             }
