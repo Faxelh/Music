@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-13T02:48:33Z",
+    "titre": "Ordre des réglages, retour visuel des styles",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Section À propos alignée sur Cinevo iOS (Music iOS : aboutSection, MusicHelpView, MusicAboutView ; Android : share_app, send_feedback, icône déplacée). Cinevo iOS : styleNotice, visualiseur 50 pt avec transition."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T02:38:33Z",
     "titre": "Thème Android visible, bulle Cinevo Android, styles Music iOS",
     "items": [

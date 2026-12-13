@@ -83,6 +83,7 @@ struct SettingsView: View {
                 } header: {
                     Text(L("Général"))
                 }
+                aboutSection
             }
             .miniPlayerInset()
             .fileImporter(isPresented: $importingBackup, allowedContentTypes: [.json]) { result in
@@ -255,20 +256,40 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Assombrir le fond"), icon: "sun.min.fill", color: .gray)
                 Slider(value: $appearance.backgroundDim, in: 0...0.8)
             }
+        } header: {
+            Text(L("Lecteur"))
+        }
+        MusicStyleIntervalsSection()
+    }
+
+    // MARK: - À propos (même ordre que dans Cinevo)
+
+    private var aboutSection: some View {
+        Section {
+            ShareLink(item: L("J'utilise Music pour écouter ma musique hors ligne. Essayez-la !")) {
+                SettingsLabel(title: L("Partager Music"), icon: "square.and.arrow.up", color: .pink)
+            }
+            .foregroundColor(.primary)
+            if let mail = URL(string: "mailto:kwadioh@gmail.com?subject=Music") {
+                Link(destination: mail) {
+                    SettingsLabel(title: L("Envoyer un avis"), icon: "envelope.fill", color: .blue)
+                }
+                .foregroundColor(.primary)
+            }
             NavigationLink {
                 ChangelogView()
             } label: {
                 SettingsLabel(title: L("Historique des nouveautés"), icon: "clock.arrow.circlepath", color: .teal)
             }
             NavigationLink {
-                AppNameView()
-            } label: {
-                SettingsLabel(title: L("Nom de l'application"), icon: "character.cursor.ibeam", color: .purple)
-            }
-            NavigationLink {
                 AppIconView()
             } label: {
                 SettingsLabel(title: L("Icône de l'application"), icon: "app.dashed", color: .pink)
+            }
+            NavigationLink {
+                AppNameView()
+            } label: {
+                SettingsLabel(title: L("Nom de l'application"), icon: "character.cursor.ibeam", color: .purple)
             }
             NavigationLink {
                 UpdatesView()
@@ -280,10 +301,17 @@ struct SettingsView: View {
             } label: {
                 SettingsLabel(title: L("Journal du lecteur"), icon: "list.bullet.rectangle", color: .gray)
             }
-        } header: {
-            Text(L("Lecteur"))
+            NavigationLink {
+                MusicHelpView()
+            } label: {
+                SettingsLabel(title: L("Aide"), icon: "questionmark.circle.fill", color: .orange)
+            }
+            NavigationLink {
+                MusicAboutView()
+            } label: {
+                SettingsLabel(title: L("À propos"), icon: "info.circle.fill", color: .gray)
+            }
         }
-        MusicStyleIntervalsSection()
     }
 
     // MARK: - Sauvegarde
@@ -583,5 +611,62 @@ struct SourcesView: View {
                 library.linkFolder(url)
             }
         }
+    }
+}
+
+/// Aide : les gestes et les astuces principales.
+struct MusicHelpView: View {
+    private let tips: [(String, String)] = [
+        ("hand.draw.fill", "Sur le mini-lecteur : glisser à gauche ou à droite change de morceau, vers le haut ouvre le lecteur, vers le bas le range en bulle."),
+        ("xmark.circle.fill", "La petite croix de la bulle arrête la lecture et la ferme."),
+        ("wand.and.stars", "Sous la pochette : Pochette, Visuel et Fond changent le style d'un toucher ; Auto les change tout seuls."),
+        ("pip", "En quittant Music pendant la lecture, une fenêtre flottante garde la pochette et la pause à portée de main."),
+        ("folder.fill", "Réglages › Sources de musique : ajoutez la musique de l'iPhone ou reliez un dossier de l'app Fichiers."),
+        ("arrow.down.circle.fill", "Réglages › Mises à jour : la nouvelle version s'installe par-dessus, sans perdre vos morceaux."),
+    ]
+
+    var body: some View {
+        List(tips, id: \.1) { tip in
+            Label(L(tip.1), systemImage: tip.0)
+                .padding(.vertical, 4)
+        }
+        .navigationTitle(L("Aide"))
+    }
+}
+
+/// À propos : nom, version et auteur.
+struct MusicAboutView: View {
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "—"
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return build.isEmpty ? short : "\(short) (\(build))"
+    }
+
+    var body: some View {
+        List {
+            Section {
+                VStack(spacing: 10) {
+                    Image(systemName: "music.note")
+                        .font(.system(size: 44, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(width: 96, height: 96)
+                        .background(RoundedRectangle(cornerRadius: 24).fill(LinearGradient(colors: [.pink, .purple], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                    Text(AppName.current).font(.ui(size: 24, weight: .bold))
+                    Text(L("Version {version}", ["version": version])).foregroundColor(.secondary)
+                    Text(L("Votre musique, hors ligne, sans publicité.")).font(.ui(.footnote)).foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+            }
+            Section {
+                HStack {
+                    Text(L("Développeur"))
+                    Spacer()
+                    Text("Faxel Kwadio").foregroundColor(.secondary)
+                }
+            }
+        }
+        .navigationTitle(L("À propos"))
     }
 }

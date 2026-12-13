@@ -403,4 +403,7 @@
     <string name="st_every_30">Alle 30 s</string>
     <string name="st_every_60">Jede Minute</string>
     <string name="st_every_300">Alle 5 Minuten</string>
+    <string name="share_app">Music teilen</string>
+    <string name="share_app_text">Ich nutze Music, um meine Musik offline zu hören. Probier es aus!</string>
+    <string name="send_feedback">Feedback senden</string>
 </resources>

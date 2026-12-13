@@ -8,6 +8,14 @@
     "titre_ru": "Новое 13 декабря",
     "items": [
       {
+        "plateforme": "tous",
+        "texte": "Réglages : la dernière section suit le même ordre partout (Partager, Envoyer un avis, Historique, Icône, Nom, Mises à jour, Journal, Aide, À propos).",
+        "en": "Settings: the last section follows the same order everywhere (Share, Send feedback, History, Icon, Name, Updates, Log, Help, About).",
+        "es": "Ajustes: la última sección sigue el mismo orden en todas partes (Compartir, Enviar opinión, Historial, Icono, Nombre, Actualizaciones, Registro, Ayuda, Acerca de).",
+        "de": "Einstellungen: Der letzte Abschnitt hat überall dieselbe Reihenfolge (Teilen, Feedback, Verlauf, Symbol, Name, Updates, Protokoll, Hilfe, Über).",
+        "ru": "Настройки: последний раздел везде в одном порядке (Поделиться, Отзыв, История, Значок, Название, Обновления, Журнал, Помощь, О приложении)."
+      },
+      {
         "plateforme": "android",
         "texte": "Android : le choix du thème (Sombre, Clair, Comme le téléphone) est tout en haut des Réglages, en trois gros boutons.",
         "en": "Android: the theme choice (Dark, Light, Same as phone) is at the very top of Settings, as three big buttons.",

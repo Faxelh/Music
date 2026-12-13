@@ -405,4 +405,7 @@
     <string name="st_every_30">Toutes les 30 s</string>
     <string name="st_every_60">Toutes les minutes</string>
     <string name="st_every_300">Toutes les 5 minutes</string>
+    <string name="share_app">Partager Music</string>
+    <string name="share_app_text">J\'utilise Music pour écouter ma musique hors ligne. Essayez-la !</string>
+    <string name="send_feedback">Envoyer un avis</string>
 </resources>

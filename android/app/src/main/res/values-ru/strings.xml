@@ -405,4 +405,7 @@
     <string name="st_every_30">Каждые 30 с</string>
     <string name="st_every_60">Каждую минуту</string>
     <string name="st_every_300">Каждые 5 минут</string>
+    <string name="share_app">Поделиться Music</string>
+    <string name="share_app_text">Я слушаю музыку офлайн в Music. Попробуйте!</string>
+    <string name="send_feedback">Отправить отзыв</string>
 </resources>

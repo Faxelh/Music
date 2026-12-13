@@ -131,7 +131,6 @@ fun SettingsScreen() {
         item { Group(stringResource(R.string.profile)) }
         item {
             SettingRow(stringResource(R.string.your_name), Settings.userName.value.ifBlank { "—" }) { naming = true }
-            SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true }
             SwitchRow(stringResource(R.string.normalize_volume), Settings.normalizeVolume.value) {
                 Settings.normalizeVolume.value = it
             }
@@ -238,8 +237,12 @@ fun SettingsScreen() {
             }
         }
         item { SettingRow(str(R.string.lc_title), "Doublons") { cleanupOpen = true } }
+        // Même ordre que sur iPhone : partager, avis, nouveautés, icône, nom, mises à jour, à propos.
         item { Group(stringResource(R.string.upd_section)) }
+        item { SettingRow(stringResource(R.string.share_app), "") { shareApp(context, context.getString(R.string.share_app_text)) } }
+        item { SettingRow(stringResource(R.string.send_feedback), "") { sendFeedback(context, "Music") } }
         item { com.faxel.music.update.ChangelogRow() }
+        item { SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true } }
         item { com.faxel.music.update.AppNameRow() }
         item { com.faxel.music.update.UpdateSettingsRow() }
         item {
@@ -433,4 +436,17 @@ fun ThemeQuickPicker(current: String, onChange: (String) -> Unit) {
             }
         }
     }
+}
+
+private fun shareApp(context: android.content.Context, text: String) {
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(android.content.Intent.EXTRA_TEXT, text)
+    }
+    runCatching { context.startActivity(android.content.Intent.createChooser(send, null)) }
+}
+
+private fun sendFeedback(context: android.content.Context, app: String) {
+    val mail = android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:kwadioh@gmail.com?subject=" + android.net.Uri.encode(app)))
+    runCatching { context.startActivity(mail) }
 }
