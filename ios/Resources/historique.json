@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-16T12:39:20Z",
+    "date": "2026-12-16T13:35:23Z",
     "titre": "Nouveautés du 16 décembre",
     "titre_en": "What's new on 16 December",
     "titre_es": "Novedades del 16 de diciembre",
     "titre_de": "Neu am 16. Dezember",
     "titre_ru": "Новое 16 декабря",
     "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : changer de morceau ne met plus la musique en pause, la lecture continue sur le morceau suivant.",
+        "en": "Floating window: changing song no longer pauses the music; playback continues on the next song.",
+        "es": "Ventana flotante: cambiar de canción ya no pausa la música; la reproducción continúa con la siguiente.",
+        "de": "Schwebendes Fenster: Ein Titelwechsel pausiert die Musik nicht mehr; die Wiedergabe läuft mit dem nächsten Titel weiter.",
+        "ru": "Плавающее окно: смена песни больше не ставит музыку на паузу, воспроизведение продолжается со следующей."
+      },
       {
         "plateforme": "ios",
         "texte": "Fenêtre flottante redessinée et bien plus petite : bandeau bas et large, pochette aux coins arrondis, fond tiré de la pochette, titre et artiste lisibles. Elle se met à jour dès qu'une pochette arrive.",

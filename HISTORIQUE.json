@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-16T13:35:23Z",
+    "titre": "Fenêtre flottante : plus de pause en changeant de morceau",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : changer de morceau ne met plus la musique en pause, la lecture continue sur le morceau suivant."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T12:39:20Z",
     "titre": "Fenêtre flottante redessinée et plus petite (iPhone)",
     "items": [

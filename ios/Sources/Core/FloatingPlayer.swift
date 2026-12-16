@@ -23,6 +23,8 @@ final class FloatingPlayer: NSObject {
     private var refresh: Timer?
     private var frame: CVPixelBuffer?
     private var renderedKey = ""
+    /// Fin de la courte période qui suit un changement de morceau depuis la fenêtre.
+    private var skipping: Date?
     /// Horloge de la fenêtre : suit la position du morceau, pour afficher la progression
     /// et un vrai bouton pause (au lieu de « En direct » et d'un bouton stop).
     private var timebase: CMTimebase?
@@ -278,6 +280,9 @@ final class FloatingPlayer: NSObject {
 extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
     func pictureInPictureController(_ controller: AVPictureInPictureController, setPlaying playing: Bool) {
         DispatchQueue.main.async {
+            // Juste après un changement de morceau, iOS envoie parfois « pause » pendant que le
+            // morceau suivant se charge : on l'ignore, sinon la musique s'arrêtait toute seule.
+            if !playing, let until = self.skipping, Date() < until { self.syncClock(); return }
             if playing { self.engine.resume() } else { self.engine.pause() }
             self.syncClock()
         }
@@ -291,7 +296,9 @@ extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
     }
 
     func pictureInPictureControllerIsPlaybackPaused(_ controller: AVPictureInPictureController) -> Bool {
-        !engine.isPlaying
+        // Pendant un changement de morceau, la fenêtre reste sur « lecture ».
+        if let until = skipping, Date() < until { return false }
+        return !engine.isPlaying
     }
 
     func pictureInPictureController(_ controller: AVPictureInPictureController, didTransitionToRenderSize newRenderSize: CMVideoDimensions) {}
@@ -302,10 +309,18 @@ extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
         // d'autres icônes. Pour de la musique, ces deux boutons servent donc à changer de
         // morceau : avancer = morceau suivant, reculer = morceau précédent.
         DispatchQueue.main.async {
+            let wasPlaying = self.engine.isPlaying
+            self.skipping = Date().addingTimeInterval(1.5)
             if skipInterval.seconds >= 0 { self.engine.next() } else { self.engine.previous() }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                // La lecture continue sur le nouveau morceau si elle était en cours.
+                if wasPlaying && !self.engine.isPlaying { self.engine.resume() }
                 self.syncClock()
                 completionHandler()
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                if wasPlaying && !self.engine.isPlaying { self.engine.resume() }
+                self.syncClock()
             }
         }
     }
