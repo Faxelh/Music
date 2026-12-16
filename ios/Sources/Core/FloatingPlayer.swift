@@ -57,6 +57,9 @@ final class FloatingPlayer: NSObject {
         let source = AVPictureInPictureController.ContentSource(sampleBufferDisplayLayer: displayLayer, playbackDelegate: self)
         let pip = AVPictureInPictureController(contentSource: source)
         pip.delegate = self
+        // Pas de boutons « 10 s » : iOS ne permet pas d'en changer l'icône. La fenêtre garde
+        // seulement Lecture/Pause, fermer et agrandir ; Retour et Suivant sont sur l'écran verrouillé.
+        pip.requiresLinearPlayback = true
         pip.canStartPictureInPictureAutomaticallyFromInline = Self.enabled
         controller = pip
 

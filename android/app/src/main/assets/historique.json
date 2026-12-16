@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-16T13:35:23Z",
+    "date": "2026-12-16T13:39:03Z",
     "titre": "Nouveautés du 16 décembre",
     "titre_en": "What's new on 16 December",
     "titre_es": "Novedades del 16 de diciembre",
     "titre_de": "Neu am 16. Dezember",
     "titre_ru": "Новое 16 декабря",
     "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante plus simple : les boutons « 10 s » d'iOS sont retirés, il reste Lecture/Pause, fermer et agrandir. Retour et Suivant sont sur l'écran verrouillé et le Centre de contrôle.",
+        "en": "Simpler floating window: iOS's “10 s” buttons are removed, leaving Play/Pause, close and expand. Back and Next are on the lock screen and in Control Center.",
+        "es": "Ventana flotante más sencilla: se quitan los botones «10 s» de iOS; quedan Reproducir/Pausa, cerrar y ampliar. Anterior y Siguiente están en la pantalla bloqueada y el Centro de control.",
+        "de": "Einfacheres schwebendes Fenster: Die „10 s“-Tasten von iOS sind entfernt; es bleiben Wiedergabe/Pause, Schließen und Vergrößern. Zurück und Weiter sind auf dem Sperrbildschirm und im Kontrollzentrum.",
+        "ru": "Плавающее окно проще: кнопки «10 с» от iOS убраны, остались Воспроизведение/Пауза, закрыть и развернуть. Назад и Далее — на экране блокировки и в Пункте управления."
+      },
       {
         "plateforme": "ios",
         "texte": "Fenêtre flottante : changer de morceau ne met plus la musique en pause, la lecture continue sur le morceau suivant.",

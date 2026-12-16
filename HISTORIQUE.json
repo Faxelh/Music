@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-16T13:39:03Z",
+    "titre": "Fenêtre flottante sans boutons « 10 s »",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante plus simple : les boutons « 10 s » d'iOS sont retirés, il reste Lecture/Pause, fermer et agrandir. Retour et Suivant sont sur l'écran verrouillé et le Centre de contrôle."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T13:35:23Z",
     "titre": "Fenêtre flottante : plus de pause en changeant de morceau",
     "items": [
