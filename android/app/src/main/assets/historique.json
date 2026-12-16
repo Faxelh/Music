@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-16T05:58:31Z",
+    "titre": "Nouveautés du 16 décembre",
+    "titre_en": "What's new on 16 December",
+    "titre_es": "Novedades del 16 de diciembre",
+    "titre_de": "Neu am 16. Dezember",
+    "titre_ru": "Новое 16 декабря",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : les boutons « -10 s / +10 s » qu'iOS impose passent maintenant au morceau précédent et au suivant.",
+        "en": "Floating window: the “-10 s / +10 s” buttons iOS imposes now go to the previous and next song.",
+        "es": "Ventana flotante: los botones «-10 s / +10 s» que impone iOS pasan ahora a la canción anterior y siguiente.",
+        "de": "Schwebendes Fenster: Die von iOS vorgegebenen Tasten „-10 s / +10 s“ springen jetzt zum vorherigen und nächsten Titel.",
+        "ru": "Плавающее окно: кнопки «-10 с / +10 с», которые навязывает iOS, теперь переключают на предыдущую и следующую песню."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T11:52:42Z",
     "titre": "Nouveautés du 13 décembre",
     "titre_en": "What's new on December 13",

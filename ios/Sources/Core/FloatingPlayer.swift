@@ -248,11 +248,15 @@ extension FloatingPlayer: AVPictureInPictureSampleBufferPlaybackDelegate {
 
     func pictureInPictureController(_ controller: AVPictureInPictureController, skipByInterval skipInterval: CMTime,
                                     completion completionHandler: @escaping () -> Void) {
+        // iOS dessine toujours « -10 s / +10 s » dans la fenêtre flottante et ne permet pas
+        // d'autres icônes. Pour de la musique, ces deux boutons servent donc à changer de
+        // morceau : avancer = morceau suivant, reculer = morceau précédent.
         DispatchQueue.main.async {
-            let target = max(0, self.engine.clock.currentTime + skipInterval.seconds)
-            self.engine.seek(to: target)
-            self.syncClock()
-            completionHandler()
+            if skipInterval.seconds >= 0 { self.engine.next() } else { self.engine.previous() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                self.syncClock()
+                completionHandler()
+            }
         }
     }
 }

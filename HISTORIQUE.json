@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-16T05:58:31Z",
+    "titre": "Fenêtre flottante précédent/suivant, vidéos du navigateur, sous-titres sans mots sautés, pochette Dynamic Island",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante : les boutons « -10 s / +10 s » qu'iOS impose passent maintenant au morceau précédent et au suivant."
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T11:52:42Z",
     "titre": "Fluidité : police en mémoire, taille du texte 85–125 %, barre d'onglets fixe",
     "items": [
