@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-16T12:39:20Z",
+    "titre": "Fenêtre flottante redessinée et plus petite (iPhone)",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante redessinée et bien plus petite : bandeau bas et large, pochette aux coins arrondis, fond tiré de la pochette, titre et artiste lisibles. Elle se met à jour dès qu'une pochette arrive."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T05:58:31Z",
     "titre": "Fenêtre flottante précédent/suivant, vidéos du navigateur, sous-titres sans mots sautés, pochette Dynamic Island",
     "items": [

@@ -1,6 +1,8 @@
 import AVFoundation
+import CoreImage
 import AVKit
 import Combine
+import SwiftUI
 import UIKit
 
 /// Fenêtre flottante de Music hors de l'application (image dans l'image d'iOS).
@@ -149,55 +151,103 @@ final class FloatingPlayer: NSObject {
         displayLayer.enqueue(sample)
     }
 
-    /// Image 16:9 compacte : la pochette en cercle (comme la bulle de l'app) et le titre à côté.
-    /// iOS choisit la taille de la fenêtre d'après la forme de l'image : une image large donne
-    /// une fenêtre bien moins haute qu'une image carrée.
     private static func card(for song: Song) -> UIImage {
-        let size = CGSize(width: 640, height: 360)
+        let artwork = LibraryStore.shared.artworkURL(song).flatMap { UIImage(contentsOfFile: $0.path) }
+        return renderCard(title: song.title, artist: song.artist ?? "", artwork: artwork, seed: song.id)
+    }
+
+    /// Carte très large (2,8 : 1) : iOS taille la fenêtre flottante d'après la forme de l'image,
+    /// donc une image large donne une petite fenêtre basse, discrète, au lieu d'un gros carré.
+    /// Fond : la pochette floutée et assombrie ; à gauche la pochette aux coins arrondis ;
+    /// à droite le titre et l'artiste.
+    private static func renderCard(title: String, artist: String, artwork: UIImage?, seed: String) -> UIImage {
+        let size = CGSize(width: 840, height: 300)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
+        format.opaque = true
         return UIGraphicsImageRenderer(size: size, format: format).image { context in
             let rect = CGRect(origin: .zero, size: size)
-            UIColor(white: 0.06, alpha: 1).setFill()
-            context.fill(rect)
-            let artwork = LibraryStore.shared.artworkURL(song).flatMap { UIImage(contentsOfFile: $0.path) }
-            let ring = CGRect(x: 24, y: 24, width: 312, height: 312)
-            let colors = [UIColor(red: 0.95, green: 0.2, blue: 0.45, alpha: 1).cgColor,
-                          UIColor(red: 0.2, green: 0.8, blue: 0.75, alpha: 1).cgColor,
-                          UIColor(red: 0.35, green: 0.2, blue: 0.85, alpha: 1).cgColor] as CFArray
-            context.cgContext.saveGState()
-            UIBezierPath(ovalIn: ring).addClip()
-            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.5, 1]) {
-                context.cgContext.drawLinearGradient(gradient, start: ring.origin, end: CGPoint(x: ring.maxX, y: ring.maxY), options: [])
-            }
-            context.cgContext.restoreGState()
-            let cover = ring.insetBy(dx: 12, dy: 12)
-            context.cgContext.saveGState()
-            UIBezierPath(ovalIn: cover).addClip()
-            if let artwork {
-                artwork.draw(in: cover)
+            let cg = context.cgContext
+            // Fond : pochette floutée, sinon dégradé tiré du titre.
+            if let artwork, let blurred = blurred(artwork, in: size) {
+                blurred.draw(in: rect)
+                UIColor.black.withAlphaComponent(0.55).setFill()
+                context.fill(rect)
             } else {
-                UIColor(white: 0.18, alpha: 1).setFill()
-                context.fill(cover)
-                let note = UIImage(systemName: "music.note")?.withTintColor(.white, renderingMode: .alwaysOriginal)
-                note?.draw(in: cover.insetBy(dx: 90, dy: 90))
+                let colors = artworkColors(seed).map { UIColor($0).cgColor } as CFArray
+                if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: nil) {
+                    cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height), options: [])
+                }
+                UIColor.black.withAlphaComponent(0.35).setFill()
+                context.fill(rect)
             }
-            context.cgContext.restoreGState()
+            // Pochette.
+            let cover = CGRect(x: 32, y: 32, width: 236, height: 236)
+            cg.saveGState()
+            cg.setShadow(offset: CGSize(width: 0, height: 8), blur: 24, color: UIColor.black.withAlphaComponent(0.5).cgColor)
+            UIColor(white: 0.15, alpha: 1).setFill()
+            UIBezierPath(roundedRect: cover, cornerRadius: 30).fill()
+            cg.restoreGState()
+            cg.saveGState()
+            UIBezierPath(roundedRect: cover, cornerRadius: 30).addClip()
+            if let artwork {
+                let scale = max(cover.width / artwork.size.width, cover.height / artwork.size.height)
+                let drawn = CGSize(width: artwork.size.width * scale, height: artwork.size.height * scale)
+                artwork.draw(in: CGRect(x: cover.midX - drawn.width / 2, y: cover.midY - drawn.height / 2,
+                                        width: drawn.width, height: drawn.height))
+            } else {
+                let colors = artworkColors(seed).map { UIColor($0).cgColor } as CFArray
+                if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: nil) {
+                    cg.drawLinearGradient(gradient, start: cover.origin, end: CGPoint(x: cover.maxX, y: cover.maxY), options: [])
+                }
+                if let note = UIImage(systemName: "music.note")?
+                    .withConfiguration(UIImage.SymbolConfiguration(pointSize: 90, weight: .semibold))
+                    .withTintColor(.white, renderingMode: .alwaysOriginal) {
+                    note.draw(in: CGRect(x: cover.midX - note.size.width / 2, y: cover.midY - note.size.height / 2,
+                                         width: note.size.width, height: note.size.height))
+                }
+            }
+            cg.restoreGState()
+            // Titre et artiste.
             let paragraph = NSMutableParagraphStyle()
             paragraph.lineBreakMode = .byTruncatingTail
-            let title = NSAttributedString(string: song.title, attributes: [
-                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+            paragraph.lineSpacing = 2
+            let left: CGFloat = 300
+            let width = size.width - left - 36
+            let heading = NSAttributedString(string: title, attributes: [
+                .font: UIFont.systemFont(ofSize: 44, weight: .heavy),
                 .foregroundColor: UIColor.white,
                 .paragraphStyle: paragraph,
             ])
-            let artist = NSAttributedString(string: song.artist ?? "", attributes: [
-                .font: UIFont.systemFont(ofSize: 26, weight: .medium),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+            let byline = NSAttributedString(string: artist, attributes: [
+                .font: UIFont.systemFont(ofSize: 32, weight: .semibold),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.72),
                 .paragraphStyle: paragraph,
             ])
-            title.draw(with: CGRect(x: 360, y: 110, width: 260, height: 90), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
-            artist.draw(with: CGRect(x: 360, y: 210, width: 260, height: 40), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            let headingBox = heading.boundingRect(with: CGSize(width: width, height: 112),
+                                                  options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            let headingHeight = min(112, ceil(headingBox.height))
+            let block = headingHeight + (artist.isEmpty ? 0 : 52)
+            var y = (size.height - block) / 2
+            heading.draw(with: CGRect(x: left, y: y, width: width, height: headingHeight),
+                         options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            y += headingHeight + 10
+            if !artist.isEmpty {
+                byline.draw(with: CGRect(x: left, y: y, width: width, height: 42),
+                            options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+            }
         }
+    }
+
+    private static func blurred(_ image: UIImage, in size: CGSize) -> UIImage? {
+        guard let input = CIImage(image: image) else { return nil }
+        let scale = max(size.width / input.extent.width, size.height / input.extent.height)
+        let scaled = input.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let output = scaled.clampedToExtent().applyingGaussianBlur(sigma: 28)
+            .cropped(to: CGRect(x: (scaled.extent.width - size.width) / 2, y: (scaled.extent.height - size.height) / 2,
+                                width: size.width, height: size.height))
+        guard let cgImage = CIContext(options: nil).createCGImage(output, from: output.extent) else { return nil }
+        return UIImage(cgImage: cgImage)
     }
 
     private static func pixelBuffer(from image: UIImage) -> CVPixelBuffer? {

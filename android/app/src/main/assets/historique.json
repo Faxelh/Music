@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-16T05:58:31Z",
+    "date": "2026-12-16T12:39:20Z",
     "titre": "Nouveautés du 16 décembre",
     "titre_en": "What's new on 16 December",
     "titre_es": "Novedades del 16 de diciembre",
     "titre_de": "Neu am 16. Dezember",
     "titre_ru": "Новое 16 декабря",
     "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fenêtre flottante redessinée et bien plus petite : bandeau bas et large, pochette aux coins arrondis, fond tiré de la pochette, titre et artiste lisibles. Elle se met à jour dès qu'une pochette arrive.",
+        "en": "Floating window redesigned and much smaller: a low, wide banner with a rounded cover, a background taken from the cover, and readable title and artist. It updates as soon as a cover arrives.",
+        "es": "Ventana flotante rediseñada y mucho más pequeña: banda baja y ancha, portada con esquinas redondeadas, fondo sacado de la portada, título y artista legibles. Se actualiza en cuanto llega una portada.",
+        "de": "Schwebendes Fenster neu gestaltet und viel kleiner: flaches, breites Band, abgerundetes Cover, Hintergrund aus dem Cover, gut lesbarer Titel und Interpret. Es aktualisiert sich, sobald ein Cover eintrifft.",
+        "ru": "Плавающее окно перерисовано и стало гораздо меньше: низкая широкая полоса, обложка со скруглёнными углами, фон из обложки, читаемые название и исполнитель. Обновляется, как только появляется обложка."
+      },
       {
         "plateforme": "ios",
         "texte": "Fenêtre flottante : les boutons « -10 s / +10 s » qu'iOS impose passent maintenant au morceau précédent et au suivant.",
