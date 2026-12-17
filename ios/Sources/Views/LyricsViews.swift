@@ -162,6 +162,32 @@ struct LyricsEditorView: View {
                     }
                 }
 
+                // Décalage : les paroles arrivent trop tôt ou trop tard ? Un toucher les recale.
+                if store.songID == song.id, store.lyrics?.isSynced == true {
+                    Section {
+                        HStack(spacing: 10) {
+                            Button {
+                                store.shift(by: -0.5, for: song)
+                                message = L("Paroles avancées de 0,5 s.")
+                            } label: {
+                                Label(L("Plus tôt"), systemImage: "backward.fill").frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            Button {
+                                store.shift(by: 0.5, for: song)
+                                message = L("Paroles retardées de 0,5 s.")
+                            } label: {
+                                Label(L("Plus tard"), systemImage: "forward.fill").frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    } header: {
+                        Text(L("Décalage des paroles"))
+                    } footer: {
+                        Text(L("Si les paroles s'affichent avant la voix, touchez « Plus tard » ; après la voix, « Plus tôt »."))
+                    }
+                }
+
                 Section {
                     HStack {
                         TextField(L("Titre et artiste"), text: $query)
@@ -188,9 +214,16 @@ struct LyricsEditorView: View {
                                         .font(.ui(size: 13)).foregroundColor(.secondary).lineLimit(1)
                                 }
                                 Spacer()
-                                Text(result.hasSynced ? L("Synchronisées") : L("Texte"))
-                                    .font(.ui(size: 12, weight: .semibold))
-                                    .foregroundColor(result.hasSynced ? .green : .secondary)
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text(result.hasSynced ? L("Synchronisées") : L("Texte"))
+                                        .font(.ui(size: 12, weight: .semibold))
+                                        .foregroundColor(result.hasSynced ? .green : .secondary)
+                                    if store.matching.contains(result.id) {
+                                        Text(L("Correspond"))
+                                            .font(.ui(size: 11, weight: .semibold))
+                                            .foregroundColor(.accentColor)
+                                    }
+                                }
                             }
                         }
                     }

@@ -419,4 +419,8 @@
     <string name="lyrics_gen_unavailable">El reconocimiento de voz en el dispositivo no está disponible en este teléfono (Android 13 o superior).</string>
     <string name="lyrics_gen_nothing">No se reconoció ninguna voz en esta canción.</string>
     <string name="lyrics_gen_language">El idioma elegido no está instalado para el reconocimiento de voz. Añádelo en los ajustes de voz de Android.</string>
+    <string name="lyrics_earlier">Antes (−0,5 s)</string>
+    <string name="lyrics_later">Después (+0,5 s)</string>
+    <string name="lyrics_shift_hint">Letra antes que la voz: «Después». Después de la voz: «Antes».</string>
+    <string name="lyrics_match">Coincide</string>
 </resources>

@@ -64,6 +64,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -758,6 +759,14 @@ private fun LyricsSearchSheet(song: Song, onDismiss: () -> Unit) {
             if (LyricsStore.lyrics != null) {
                 TextButton(onClick = { LyricsStore.delete(song); onDismiss() }) { Text(stringResource(R.string.remove_lyrics)) }
             }
+            // Décalage : les paroles arrivent trop tôt ou trop tard ? Un toucher les recale.
+            if (LyricsStore.lyrics?.isSynced == true && LyricsStore.songId == song.id) {
+                Text(stringResource(R.string.lyrics_shift_hint), color = Color.Gray, fontSize = 12.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { LyricsStore.shift(-0.5, song) }) { Text(stringResource(R.string.lyrics_earlier)) }
+                    OutlinedButton(onClick = { LyricsStore.shift(0.5, song) }) { Text(stringResource(R.string.lyrics_later)) }
+                }
+            }
             // Pas de paroles en ligne ? Music écoute le morceau et les écrit lui-même.
             val context = androidx.compose.ui.platform.LocalContext.current
             var language by remember { mutableStateOf(java.util.Locale.getDefault().language.ifBlank { "fr" }) }
@@ -794,6 +803,9 @@ private fun LyricsSearchSheet(song: Song, onDismiss: () -> Unit) {
                         Text(result.track, color = Color.White, fontWeight = FontWeight.SemiBold)
                         val kind = stringResource(if (result.hasSynced) R.string.synced else R.string.plain)
                         Text("${result.artist} · ${formatTime((result.duration * 1000).toLong())} · $kind", color = Color.Gray, fontSize = 13.sp)
+                        if (result.id in LyricsStore.matching) {
+                            Text(stringResource(R.string.lyrics_match), color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
                     }
                     HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
                 }

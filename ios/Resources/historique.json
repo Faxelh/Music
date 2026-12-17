@@ -1,12 +1,36 @@
 [
   {
-    "date": "2026-12-17T10:05:00Z",
+    "date": "2026-12-17T11:30:00Z",
     "titre": "Nouveautés du 17 décembre",
     "titre_en": "What's new on 17 December",
     "titre_es": "Novedades del 17 de diciembre",
     "titre_de": "Neu am 17. Dezember",
     "titre_ru": "Новое 17 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : la recherche automatique vérifie maintenant le titre, l'artiste et la durée. Avant, elle prenait le premier résultat synchronisé, parfois une autre chanson ou une autre version : d'où des paroles fausses.",
+        "en": "Lyrics: automatic search now checks title, artist and duration. Before, it took the first synced result, sometimes another song or another version, hence wrong lyrics.",
+        "es": "Letras: la búsqueda automática ahora comprueba título, artista y duración. Antes tomaba el primer resultado sincronizado, a veces otra canción u otra versión: de ahí letras incorrectas.",
+        "de": "Songtexte: Die automatische Suche prüft jetzt Titel, Interpret und Dauer. Vorher nahm sie das erste synchronisierte Ergebnis, manchmal ein anderes Lied oder eine andere Version – daher falsche Texte.",
+        "ru": "Тексты песен: автопоиск теперь проверяет название, исполнителя и длительность. Раньше брался первый синхронизированный результат — иногда другая песня или версия, отсюда неверные тексты."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : les temps ne sont gardés que si la durée correspond à 4 s près. Sinon (clip avec une intro, version live), le texte s'affiche sans défilement plutôt que décalé.",
+        "en": "Lyrics: timings are only kept if the duration matches within 4 s. Otherwise (video with an intro, live version), the text is shown without scrolling rather than out of sync.",
+        "es": "Letras: los tiempos solo se conservan si la duración coincide con 4 s de margen. Si no (clip con intro, versión en directo), el texto se muestra sin desplazamiento en vez de desfasado.",
+        "de": "Songtexte: Zeitangaben bleiben nur erhalten, wenn die Dauer auf 4 s genau passt. Sonst (Video mit Intro, Live-Version) wird der Text ohne Mitlauf angezeigt statt versetzt.",
+        "ru": "Тексты песен: тайминги сохраняются, только если длительность совпадает с точностью до 4 с. Иначе (клип со вступлением, живая версия) текст показывается без прокрутки, а не со сдвигом."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : nouveaux boutons « Plus tôt » et « Plus tard » (0,5 s) pour recaler des paroles décalées, la ligne s'affiche un peu avant la voix, et la balise [offset:] des fichiers .lrc est prise en compte. Les résultats qui correspondent au morceau sont marqués « Correspond ».",
+        "en": "Lyrics: new “Earlier” and “Later” buttons (0.5 s) to fix out-of-sync lyrics, the line shows slightly before the voice, and the [offset:] tag of .lrc files is supported. Results that match the song are marked “Matches”.",
+        "es": "Letras: nuevos botones «Antes» y «Después» (0,5 s) para corregir letras desfasadas, la línea aparece un poco antes de la voz y se tiene en cuenta la etiqueta [offset:] de los archivos .lrc. Los resultados que coinciden se marcan «Coincide».",
+        "de": "Songtexte: neue Knöpfe „Früher“ und „Später“ (0,5 s) für versetzte Texte, die Zeile erscheint kurz vor der Stimme, und das [offset:]-Tag in .lrc-Dateien wird berücksichtigt. Passende Ergebnisse sind mit „Passt“ markiert.",
+        "ru": "Тексты песен: новые кнопки «Раньше» и «Позже» (0,5 с) для сдвинутых текстов, строка появляется чуть раньше голоса, учитывается тег [offset:] в файлах .lrc. Подходящие результаты помечены «Совпадает»."
+      },
       {
         "plateforme": "android",
         "texte": "Fluidité : la recherche et les dossiers ne refiltrent plus toute la bibliothèque à chaque mise à jour de l'écran, seulement quand la recherche ou les morceaux changent.",

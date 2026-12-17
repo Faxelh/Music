@@ -419,4 +419,8 @@
     <string name="lyrics_gen_unavailable">On-device speech recognition isn\'t available on this phone (Android 13 or later).</string>
     <string name="lyrics_gen_nothing">No voice recognised in this song.</string>
     <string name="lyrics_gen_language">The chosen language isn\'t installed for speech recognition. Add it in Android\'s voice settings.</string>
+    <string name="lyrics_earlier">Earlier (−0.5 s)</string>
+    <string name="lyrics_later">Later (+0.5 s)</string>
+    <string name="lyrics_shift_hint">Lyrics before the voice: “Later”. After the voice: “Earlier”.</string>
+    <string name="lyrics_match">Matches</string>
 </resources>

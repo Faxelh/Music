@@ -676,4 +676,10 @@ let EN: [String: String] = [
     "Montrer la pochette": "Show the cover",
     "Changer de photo": "Change photo",
     "Utiliser la photo actuelle": "Use the current photo",
+    "Paroles avancées de 0,5 s.": "Lyrics moved 0.5 s earlier.",
+    "Paroles retardées de 0,5 s.": "Lyrics moved 0.5 s later.",
+    "Plus tôt": "Earlier",
+    "Décalage des paroles": "Lyrics timing",
+    "Si les paroles s'affichent avant la voix, touchez « Plus tard » ; après la voix, « Plus tôt ».": "If the lyrics show before the voice, tap “Later”; after the voice, “Earlier”.",
+    "Correspond": "Matches",
 ]

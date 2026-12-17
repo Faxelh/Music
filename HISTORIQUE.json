@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-17T11:30:00Z",
+    "titre": "Paroles : bonne chanson, bonne synchro, décalage réglable",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : la recherche automatique vérifie maintenant le titre, l'artiste et la durée. Avant, elle prenait le premier résultat synchronisé, parfois une autre chanson ou une autre version : d'où des paroles fausses."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : les temps ne sont gardés que si la durée correspond à 4 s près. Sinon (clip avec une intro, version live), le texte s'affiche sans défilement plutôt que décalé."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Paroles : nouveaux boutons « Plus tôt » et « Plus tard » (0,5 s) pour recaler des paroles décalées, la ligne s'affiche un peu avant la voix, et la balise [offset:] des fichiers .lrc est prise en compte. Les résultats qui correspondent au morceau sont marqués « Correspond »."
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T10:05:00Z",
     "titre": "Performances : recherche et dossiers mémorisés",
     "items": [

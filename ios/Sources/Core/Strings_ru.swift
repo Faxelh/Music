@@ -675,4 +675,10 @@ let RU: [String: String] = [
     "Montrer la pochette": "Показать обложку",
     "Changer de photo": "Сменить фото",
     "Utiliser la photo actuelle": "Использовать текущее фото",
+    "Paroles avancées de 0,5 s.": "Текст сдвинут на 0,5 с раньше.",
+    "Paroles retardées de 0,5 s.": "Текст сдвинут на 0,5 с позже.",
+    "Plus tôt": "Раньше",
+    "Décalage des paroles": "Сдвиг текста",
+    "Si les paroles s'affichent avant la voix, touchez « Plus tard » ; après la voix, « Plus tôt ».": "Если текст появляется раньше голоса, нажмите «Позже»; позже голоса — «Раньше».",
+    "Correspond": "Совпадает",
 ]

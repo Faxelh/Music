@@ -419,4 +419,8 @@
     <string name="lyrics_gen_unavailable">Spracherkennung auf dem Gerät ist auf diesem Telefon nicht verfügbar (Android 13 oder neuer).</string>
     <string name="lyrics_gen_nothing">In diesem Titel wurde keine Stimme erkannt.</string>
     <string name="lyrics_gen_language">Die gewählte Sprache ist für die Spracherkennung nicht installiert. Füge sie in den Spracheinstellungen von Android hinzu.</string>
+    <string name="lyrics_earlier">Früher (−0,5 s)</string>
+    <string name="lyrics_later">Später (+0,5 s)</string>
+    <string name="lyrics_shift_hint">Text vor der Stimme: „Später“. Danach: „Früher“.</string>
+    <string name="lyrics_match">Passt</string>
 </resources>

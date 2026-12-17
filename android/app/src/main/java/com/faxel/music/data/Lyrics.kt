@@ -24,7 +24,8 @@ data class Lyrics(val lines: List<LyricLine>, val source: String) {
         var found: Int? = null
         for ((index, line) in lines.withIndex()) {
             val time = line.time ?: continue
-            if (time <= seconds + 0.15) found = index else break
+            // Ligne affichée un peu avant la voix (0,3 s) : on la lit au moment où elle est chantée.
+            if (time <= seconds + 0.3) found = index else break
         }
         return found
     }
@@ -50,12 +51,16 @@ data class OnlineLyrics(
 
 object LyricsParser {
     private val tag = Regex("""^\[(\d{1,2}):(\d{1,2}(?:[.,]\d{1,3})?)\]""")
+    private val offsetTag = Regex("""^\[offset:\s*([+-]?\d+)\s*]""", RegexOption.IGNORE_CASE)
 
     fun parse(raw: String): List<LyricLine> {
         val timed = ArrayList<Pair<Double, String>>()
         val plain = ArrayList<String>()
+        var offset = 0.0
         for (rawLine in raw.replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
             var line = rawLine.trim()
+            // [offset:+500] : décalage en millisecondes (positif = paroles plus tôt).
+            offsetTag.find(line)?.let { offset = (it.groupValues[1].toDoubleOrNull() ?: 0.0) / 1000.0 }
             val times = ArrayList<Double>()
             while (true) {
                 val match = tag.find(line) ?: break
@@ -71,7 +76,7 @@ object LyricsParser {
             }
         }
         if (timed.isNotEmpty()) {
-            return timed.sortedBy { it.first }.mapIndexed { index, pair -> LyricLine(index, pair.first, pair.second) }
+            return timed.sortedBy { it.first }.mapIndexed { index, pair -> LyricLine(index, maxOf(0.0, pair.first - offset), pair.second) }
         }
         while (plain.firstOrNull()?.isEmpty() == true) plain.removeAt(0)
         while (plain.lastOrNull()?.isEmpty() == true) plain.removeAt(plain.size - 1)
@@ -95,6 +100,9 @@ object LyricsStore {
     var searched by mutableStateOf(false)
         private set
     var results by mutableStateOf<List<OnlineLyrics>>(emptyList())
+        private set
+    /** Résultats qui correspondent au morceau (titre, artiste, durée). */
+    var matching by mutableStateOf<Set<Int>>(emptySet())
         private set
 
     fun init(context: Context) {
@@ -216,7 +224,11 @@ object LyricsStore {
         scope.launch {
             val found = withContext(Dispatchers.IO) { request(params) }
             val seconds = song.duration / 1000.0
-            results = found.sortedWith(compareBy<OnlineLyrics>({ !it.hasSynced }, { kotlin.math.abs(it.duration - seconds) }))
+            // Les plus ressemblantes (titre, artiste, durée) d'abord ; les autres restent proposées.
+            val ranked = found.map { it to LyricsMatch.score(it.track, it.artist, it.duration, it.hasSynced, title, artist, seconds) }
+                .sortedByDescending { it.second ?: -1.0 }
+            results = ranked.map { it.first }
+            matching = ranked.filter { it.second != null }.map { it.first.id }.toSet()
             searching = false
             searched = true
             done?.invoke()
@@ -242,26 +254,40 @@ object LyricsStore {
         }
     }.getOrDefault(emptyList())
 
+    /** Recherche automatique : un résultat n'est pris que s'il correspond vraiment au morceau. */
     fun fetchBest(song: Song) {
-        val seconds = song.duration / 1000.0
         search(song) {
             if (songId != song.id || lyrics != null) return@search
             val best = results.firstOrNull()
-            if (best != null && (best.duration <= 0 || kotlin.math.abs(best.duration - seconds) < 8)) {
-                use(best, song)
-            } else if (results.isEmpty()) {
-                search(song, guess(song).first) {
-                    val second = results.firstOrNull() ?: return@search
-                    if (songId == song.id && lyrics == null &&
-                        (second.duration <= 0 || kotlin.math.abs(second.duration - seconds) < 5)) use(second, song)
-                }
+            if (best != null && best.id in matching) {
+                use(best, song, automatic = true)
+                return@search
+            }
+            val (title, artist) = guess(song)
+            search(song, listOfNotNull(artist, title).joinToString(" ")) {
+                val second = results.firstOrNull() ?: return@search
+                if (songId == song.id && lyrics == null && second.id in matching) use(second, song, automatic = true)
             }
         }
     }
 
-    fun use(result: OnlineLyrics, song: Song) {
-        val text = (if (result.hasSynced) result.synced else result.plain) ?: return
-        val lines = LyricsParser.parse(text)
+    /**
+     * `automatic` : choisi par l'app. Les temps ne sont gardés que si la durée correspond,
+     * sinon le texte est affiché sans défilement (mieux que des paroles décalées).
+     */
+    fun use(result: OnlineLyrics, song: Song, automatic: Boolean = false) {
+        val seconds = song.duration / 1000.0
+        val synced = result.hasSynced && (!automatic || LyricsMatch.keepsSync(result.duration, seconds))
+        val text = (if (synced) result.synced else result.plain ?: result.synced) ?: return
+        var lines = LyricsParser.parse(text)
+        if (!synced) lines = lines.mapIndexed { index, line -> LyricLine(index, null, line.text) }
         if (lines.isNotEmpty()) save(Lyrics(lines, "online"), song)
+    }
+
+    /** Décale toutes les lignes (secondes, positif = plus tard) et enregistre. */
+    fun shift(seconds: Double, song: Song) {
+        val current = lyrics ?: return
+        if (!current.isSynced || songId != song.id) return
+        save(Lyrics(current.lines.map { it.copy(time = it.time?.let { t -> maxOf(0.0, t + seconds) }) }, current.source), song)
     }
 }

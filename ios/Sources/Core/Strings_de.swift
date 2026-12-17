@@ -675,4 +675,10 @@ let DE: [String: String] = [
     "Montrer la pochette": "Cover zeigen",
     "Changer de photo": "Foto ändern",
     "Utiliser la photo actuelle": "Aktuelles Foto verwenden",
+    "Paroles avancées de 0,5 s.": "Songtext 0,5 s früher.",
+    "Paroles retardées de 0,5 s.": "Songtext 0,5 s später.",
+    "Plus tôt": "Früher",
+    "Décalage des paroles": "Songtext-Versatz",
+    "Si les paroles s'affichent avant la voix, touchez « Plus tard » ; après la voix, « Plus tôt ».": "Erscheint der Text vor der Stimme, tippe auf „Später“; danach, auf „Früher“.",
+    "Correspond": "Passt",
 ]
