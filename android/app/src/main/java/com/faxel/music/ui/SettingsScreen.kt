@@ -165,6 +165,13 @@ fun SettingsScreen() {
                     com.faxel.music.playback.FloatingBubble.askPermission(context)
                 }
             }
+            // Sonnerie du jour : un favori différent chaque jour (Android seulement).
+            var daily by remember { mutableStateOf(DailyRingtone.enabled(context)) }
+            SwitchRow(stringResource(R.string.rt_daily), daily) { on ->
+                daily = on
+                DailyRingtone.setEnabled(context, on)
+                if (on && !RingtoneMaker.canSet(context)) RingtoneMaker.askPermission(context)
+            }
             SwitchRow(stringResource(R.string.skip_silence), Settings.skipSilence.value) {
                 Settings.skipSilence.value = it
                 com.faxel.music.playback.PlaybackService.player?.skipSilenceEnabled = it

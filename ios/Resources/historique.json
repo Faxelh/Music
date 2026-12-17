@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-17T20:00:00Z",
+    "date": "2026-12-17T21:00:00Z",
     "titre": "Nouveautés du 17 décembre",
     "titre_en": "What's new on 17 December",
     "titre_es": "Novedades del 17 de diciembre",
     "titre_de": "Neu am 17. Dezember",
     "titre_ru": "Новое 17 декабря",
     "items": [
+      {
+        "plateforme": "android",
+        "texte": "Sonnerie du jour (Réglages) : chaque jour, à la première ouverture de l'app, le refrain d'un de vos favoris devient la sonnerie. L'ancienne sonnerie du jour est retirée.",
+        "en": "Ringtone of the day (Settings): every day, when you first open the app, the chorus of one of your favourites becomes the ringtone. The previous one is removed.",
+        "es": "Tono del día (Ajustes): cada día, al abrir la app por primera vez, el estribillo de uno de tus favoritos se convierte en el tono. El anterior se elimina.",
+        "de": "Klingelton des Tages (Einstellungen): Jeden Tag wird beim ersten Öffnen der App der Refrain eines Favoriten zum Klingelton. Der vorherige wird entfernt.",
+        "ru": "Рингтон дня (Настройки): каждый день при первом открытии приложения припев одного из избранных становится рингтоном. Предыдущий удаляется."
+      },
       {
         "plateforme": "android",
         "texte": "Définir comme sonnerie : dans le menu d'un morceau, choisissez l'extrait (20, 30 ou 40 s, à partir du moment voulu), écoutez-le, puis faites-en la sonnerie, le son de notification ou l'alarme du téléphone. La première fois, Android demande d'autoriser l'app à modifier les paramètres système.",

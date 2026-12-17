@@ -246,3 +246,67 @@ fun RingtoneDialog(source: Uri, title: String, durationMs: Long, onClose: () -> 
         dismissButton = { TextButton(enabled = !working, onClick = onClose) { Text(stringResource(R.string.rt_close)) } },
     )
 }
+
+/**
+ * Sonnerie du jour : chaque jour, à la première ouverture de l'app, le refrain d'un favori
+ * (30 s vers le premier tiers) devient la sonnerie. L'ancienne sonnerie du jour est retirée.
+ */
+object DailyRingtone {
+    private fun prefs(context: Context) = context.getSharedPreferences("daily_ringtone", Context.MODE_PRIVATE)
+    private var running = false
+
+    fun enabled(context: Context): Boolean = prefs(context).getBoolean("on", false)
+
+    fun setEnabled(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("on", on).remove("day").apply()
+    }
+
+    private fun today(): String = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+
+    /** `candidates` : (adresse, titre, durée en ms). Ne fait rien si c'est déjà fait aujourd'hui. */
+    fun maybeRun(context: Context, candidates: List<Triple<Uri, String, Long>>) {
+        val app = context.applicationContext
+        val p = prefs(app)
+        if (!p.getBoolean("on", false) || running || candidates.isEmpty() || !RingtoneMaker.canSet(app)) return
+        val day = today()
+        if (p.getString("day", null) == day) return
+        running = true
+        val last = p.getString("last", null)
+        val pick = candidates.filter { it.first.toString() != last && it.third > 15_000 }.ifEmpty { candidates }.random()
+        val length = minOf(30_000L, pick.third.coerceAtLeast(5_000L))
+        val start = if (pick.third > 90_000L) (pick.third * 0.3).toLong() else 0L
+        cut(app, pick.first, start, length) { file ->
+            if (file != null) {
+                val uri = RingtoneMaker.install(app, file, pick.second, RingtoneManager.TYPE_RINGTONE)
+                file.delete()
+                if (uri != null && RingtoneMaker.set(app, uri, RingtoneManager.TYPE_RINGTONE)) {
+                    p.getString("tone", null)?.let { old -> runCatching { app.contentResolver.delete(Uri.parse(old), null, null) } }
+                    p.edit().putString("day", day).putString("last", pick.first.toString()).putString("tone", uri.toString()).apply()
+                }
+            }
+            running = false
+        }
+    }
+
+    /** Découpe `length` ms à partir de `start` dans un fichier .m4a temporaire (null en cas d'échec). */
+    @androidx.annotation.OptIn(UnstableApi::class)
+    fun cut(context: Context, source: Uri, start: Long, length: Long, done: (File?) -> Unit) {
+        val out = File(context.cacheDir, "sonnerie-du-jour-${System.currentTimeMillis()}.m4a")
+        val item = MediaItem.Builder().setUri(source)
+            .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(start).setEndPositionMs(start + length).build())
+            .build()
+        runCatching {
+            Transformer.Builder(context)
+                .setAudioMimeType(MimeTypes.AUDIO_AAC)
+                .addListener(object : Transformer.Listener {
+                    override fun onCompleted(composition: Composition, result: ExportResult) { done(out) }
+                    override fun onError(composition: Composition, result: ExportResult, exception: ExportException) {
+                        out.delete()
+                        done(null)
+                    }
+                })
+                .build()
+                .start(EditedMediaItem.Builder(item).setRemoveVideo(true).build(), out.absolutePath)
+        }.onFailure { done(null) }
+    }
+}

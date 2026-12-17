@@ -439,4 +439,6 @@
     <string name="rt_failed">Impossible de créer la sonnerie pour ce fichier.</string>
     <string name="rt_permission">L’extrait est rangé dans les sonneries. Pour le définir automatiquement, autorisez l’app à modifier les paramètres système, puis touchez à nouveau « Définir ».</string>
     <string name="rt_allow">Autoriser</string>
+    <string name="rt_daily">Sonnerie du jour</string>
+    <string name="rt_daily_hint">Chaque jour, le refrain d’un de vos favoris devient la sonnerie (à la première ouverture de l’app).</string>
 </resources>

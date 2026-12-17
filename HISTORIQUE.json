@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-17T21:00:00Z",
+    "titre": "Sonnerie du jour",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Sonnerie du jour (Réglages) : chaque jour, à la première ouverture de l'app, le refrain d'un de vos favoris devient la sonnerie. L'ancienne sonnerie du jour est retirée."
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T20:00:00Z",
     "titre": "Définir un morceau comme sonnerie",
     "items": [

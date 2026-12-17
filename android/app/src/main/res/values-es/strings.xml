@@ -437,4 +437,6 @@
     <string name="rt_failed">No se pudo crear el tono para este archivo.</string>
     <string name="rt_permission">El fragmento se guardó con los tonos. Para aplicarlo automáticamente, permite que la app modifique los ajustes del sistema y vuelve a tocar «Aplicar».</string>
     <string name="rt_allow">Permitir</string>
+    <string name="rt_daily">Tono del día</string>
+    <string name="rt_daily_hint">Cada día, el estribillo de uno de tus favoritos se convierte en el tono (al abrir la app por primera vez).</string>
 </resources>

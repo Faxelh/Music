@@ -437,4 +437,6 @@
     <string name="rt_failed">Couldn’t create the ringtone for this file.</string>
     <string name="rt_permission">The excerpt is saved with the ringtones. To set it automatically, allow the app to modify system settings, then tap “Set” again.</string>
     <string name="rt_allow">Allow</string>
+    <string name="rt_daily">Ringtone of the day</string>
+    <string name="rt_daily_hint">Every day, the chorus of one of your favourites becomes the ringtone (when you first open the app).</string>
 </resources>

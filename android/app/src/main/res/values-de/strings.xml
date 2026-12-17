@@ -437,4 +437,6 @@
     <string name="rt_failed">Klingelton für diese Datei konnte nicht erstellt werden.</string>
     <string name="rt_permission">Der Ausschnitt liegt bei den Klingeltönen. Um ihn automatisch festzulegen, erlaube der App, Systemeinstellungen zu ändern, und tippe erneut auf „Festlegen“.</string>
     <string name="rt_allow">Erlauben</string>
+    <string name="rt_daily">Klingelton des Tages</string>
+    <string name="rt_daily_hint">Jeden Tag wird der Refrain eines deiner Favoriten zum Klingelton (beim ersten Öffnen der App).</string>
 </resources>

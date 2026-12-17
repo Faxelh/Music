@@ -46,6 +46,15 @@ class MainActivity : AppCompatActivity() {
         refreshPermission()
         // De retour dans Music : la bulle flottante n'a plus de raison d'être.
         com.faxel.music.playback.FloatingBubble.hide(this)
+        runDailyRingtone()
+    }
+
+    /** Sonnerie du jour : un favori (sinon un morceau au hasard), une fois par jour. */
+    private fun runDailyRingtone() {
+        val songs = com.faxel.music.data.MusicRepository.songs
+        val favorites = songs.filter { com.faxel.music.data.MusicRepository.isFavorite(it) }
+        val pool = favorites.ifEmpty { songs }.filter { it.duration > 15_000 }
+        com.faxel.music.ui.DailyRingtone.maybeRun(this, pool.map { Triple(it.uri, it.title, it.duration) })
     }
 
     override fun onStop() {
