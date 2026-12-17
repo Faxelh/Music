@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-17T10:05:00Z",
+    "titre": "Nouveautés du 17 décembre",
+    "titre_en": "What's new on 17 December",
+    "titre_es": "Novedades del 17 de diciembre",
+    "titre_de": "Neu am 17. Dezember",
+    "titre_ru": "Новое 17 декабря",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Fluidité : la recherche et les dossiers ne refiltrent plus toute la bibliothèque à chaque mise à jour de l'écran, seulement quand la recherche ou les morceaux changent.",
+        "en": "Smoothness: search and folders no longer refilter the whole library on every screen update, only when the search or the songs change.",
+        "es": "Fluidez: la búsqueda y las carpetas ya no vuelven a filtrar toda la biblioteca en cada actualización de pantalla, solo cuando cambian la búsqueda o las canciones.",
+        "de": "Flüssiger: Suche und Ordner filtern nicht mehr bei jeder Bildschirmaktualisierung die ganze Bibliothek, nur wenn sich Suche oder Titel ändern.",
+        "ru": "Плавность: поиск и папки больше не перефильтровывают всю библиотеку при каждом обновлении экрана — только при изменении запроса или треков."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T13:39:03Z",
     "titre": "Nouveautés du 16 décembre",
     "titre_en": "What's new on 16 December",

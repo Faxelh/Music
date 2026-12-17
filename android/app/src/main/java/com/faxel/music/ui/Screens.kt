@@ -326,7 +326,8 @@ fun RouteScreen(route: Route, nav: Navigator) {
             if (artist == null) GoBack(nav) else ArtistPage(artist.name, artist.songs, nav)
         }
         is Route.FolderDetail -> {
-            val songs = MusicRepository.songs.filter { it.folder == route.name }
+            val library = MusicRepository.songs
+            val songs = remember(library, route.name) { library.filter { it.folder == route.name } }
             CollectionPage(route.name, "", songs, nav)
         }
         is Route.PlaylistDetail -> PlaylistPage(route.id, nav)
@@ -641,11 +642,17 @@ private fun SongPickerDialog(exclude: Set<Long>, onDismiss: () -> Unit, onDone: 
 fun SearchScreen(nav: Navigator) {
     var query by rememberSaveable { mutableStateOf("") }
     val q = query.trim()
-    val songs = if (q.isEmpty()) emptyList() else MusicRepository.songs.filter {
-        it.title.contains(q, true) || it.artist.contains(q, true) || it.album.contains(q, true)
+    // Recalculé seulement quand la recherche ou la bibliothèque change.
+    val library = MusicRepository.songs
+    val albumList = MusicRepository.albums
+    val artistList = MusicRepository.artists
+    val songs = remember(q, library) {
+        if (q.isEmpty()) emptyList() else library.filter {
+            it.title.contains(q, true) || it.artist.contains(q, true) || it.album.contains(q, true)
+        }
     }
-    val albums = if (q.isEmpty()) emptyList() else MusicRepository.albums.filter { it.title.contains(q, true) }
-    val artists = if (q.isEmpty()) emptyList() else MusicRepository.artists.filter { it.name.contains(q, true) }
+    val albums = remember(q, albumList) { if (q.isEmpty()) emptyList() else albumList.filter { it.title.contains(q, true) } }
+    val artists = remember(q, artistList) { if (q.isEmpty()) emptyList() else artistList.filter { it.name.contains(q, true) } }
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             Column(Modifier.statusBarsPadding().padding(16.dp)) {

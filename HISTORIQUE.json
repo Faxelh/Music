@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-17T10:05:00Z",
+    "titre": "Performances : recherche et dossiers mémorisés",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Fluidité : la recherche et les dossiers ne refiltrent plus toute la bibliothèque à chaque mise à jour de l'écran, seulement quand la recherche ou les morceaux changent."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T13:39:03Z",
     "titre": "Fenêtre flottante sans boutons « 10 s »",
     "items": [
