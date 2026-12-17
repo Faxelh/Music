@@ -425,4 +425,18 @@
     <string name="lyrics_later">Plus tard (+0,5 s)</string>
     <string name="lyrics_shift_hint">Paroles avant la voix : « Plus tard ». Après la voix : « Plus tôt ».</string>
     <string name="lyrics_match">Correspond</string>
+    <string name="rt_title">Définir comme sonnerie</string>
+    <string name="rt_ringtone">Sonnerie</string>
+    <string name="rt_notification">Notification</string>
+    <string name="rt_alarm">Alarme</string>
+    <string name="rt_length">Durée de l’extrait</string>
+    <string name="rt_from">De %1$s à %2$s</string>
+    <string name="rt_listen">Écouter l’extrait</string>
+    <string name="rt_stop">Arrêter</string>
+    <string name="rt_set">Définir</string>
+    <string name="rt_close">Fermer</string>
+    <string name="rt_done">C’est fait : le son est défini sur le téléphone.</string>
+    <string name="rt_failed">Impossible de créer la sonnerie pour ce fichier.</string>
+    <string name="rt_permission">L’extrait est rangé dans les sonneries. Pour le définir automatiquement, autorisez l’app à modifier les paramètres système, puis touchez à nouveau « Définir ».</string>
+    <string name="rt_allow">Autoriser</string>
 </resources>

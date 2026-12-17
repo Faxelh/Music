@@ -1,12 +1,28 @@
 [
   {
-    "date": "2026-12-17T11:30:00Z",
+    "date": "2026-12-17T20:00:00Z",
     "titre": "Nouveautés du 17 décembre",
     "titre_en": "What's new on 17 December",
     "titre_es": "Novedades del 17 de diciembre",
     "titre_de": "Neu am 17. Dezember",
     "titre_ru": "Новое 17 декабря",
     "items": [
+      {
+        "plateforme": "android",
+        "texte": "Définir comme sonnerie : dans le menu d'un morceau, choisissez l'extrait (20, 30 ou 40 s, à partir du moment voulu), écoutez-le, puis faites-en la sonnerie, le son de notification ou l'alarme du téléphone. La première fois, Android demande d'autoriser l'app à modifier les paramètres système.",
+        "en": "Set as ringtone: from a song's menu, choose the excerpt (20, 30 or 40 s, from the moment you want), listen to it, then make it the phone's ringtone, notification sound or alarm. The first time, Android asks you to allow the app to modify system settings.",
+        "es": "Usar como tono: desde el menú de una canción, elige el fragmento (20, 30 o 40 s, desde el momento que quieras), escúchalo y conviértelo en el tono de llamada, de notificación o la alarma del teléfono. La primera vez, Android pide permitir que la app modifique los ajustes del sistema.",
+        "de": "Als Klingelton festlegen: Wähle im Menü eines Titels den Ausschnitt (20, 30 oder 40 s, ab der gewünschten Stelle), hör ihn an und mach ihn zum Klingelton, Benachrichtigungston oder Wecker. Beim ersten Mal fragt Android, ob die App Systemeinstellungen ändern darf.",
+        "ru": "Сделать рингтоном: в меню трека выберите отрывок (20, 30 или 40 с, с нужного места), прослушайте его и сделайте рингтоном, звуком уведомления или будильника. В первый раз Android попросит разрешить приложению изменять системные настройки."
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Définir comme sonnerie : dans le menu d'un morceau, choisissez un extrait de moins de 30 s (avec fondu au début et à la fin), écoutez-le, créez la sonnerie, puis Partager › Plus › « Utiliser comme sonnerie » (iOS 26 et plus).",
+        "en": "Set as ringtone: from a song's menu, choose an excerpt under 30 s (with a fade at the start and end), listen to it, create the ringtone, then Share › More › “Use as Ringtone” (iOS 26 and later).",
+        "es": "Usar como tono: desde el menú de una canción, elige un fragmento de menos de 30 s (con fundido al principio y al final), escúchalo, crea el tono y luego Compartir › Más › «Usar como tono» (iOS 26 o posterior).",
+        "de": "Als Klingelton festlegen: Wähle im Menü eines Titels einen Ausschnitt unter 30 s (mit Ein- und Ausblenden), hör ihn an, erstelle den Klingelton und dann Teilen › Mehr › „Als Klingelton verwenden“ (ab iOS 26).",
+        "ru": "Сделать рингтоном: в меню трека выберите отрывок короче 30 с (с плавным началом и концом), прослушайте, создайте рингтон, затем «Поделиться» › «Ещё» › «Использовать как рингтон» (iOS 26 и новее)."
+      },
       {
         "plateforme": "tous",
         "texte": "Paroles : la recherche automatique vérifie maintenant le titre, l'artiste et la durée. Avant, elle prenait le premier résultat synchronisé, parfois une autre chanson ou une autre version : d'où des paroles fausses.",

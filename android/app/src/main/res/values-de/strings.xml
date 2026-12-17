@@ -423,4 +423,18 @@
     <string name="lyrics_later">Später (+0,5 s)</string>
     <string name="lyrics_shift_hint">Text vor der Stimme: „Später“. Danach: „Früher“.</string>
     <string name="lyrics_match">Passt</string>
+    <string name="rt_title">Als Klingelton festlegen</string>
+    <string name="rt_ringtone">Klingelton</string>
+    <string name="rt_notification">Benachrichtigung</string>
+    <string name="rt_alarm">Wecker</string>
+    <string name="rt_length">Länge des Ausschnitts</string>
+    <string name="rt_from">Von %1$s bis %2$s</string>
+    <string name="rt_listen">Ausschnitt anhören</string>
+    <string name="rt_stop">Stopp</string>
+    <string name="rt_set">Festlegen</string>
+    <string name="rt_close">Schließen</string>
+    <string name="rt_done">Fertig: Der Ton ist auf dem Telefon eingestellt.</string>
+    <string name="rt_failed">Klingelton für diese Datei konnte nicht erstellt werden.</string>
+    <string name="rt_permission">Der Ausschnitt liegt bei den Klingeltönen. Um ihn automatisch festzulegen, erlaube der App, Systemeinstellungen zu ändern, und tippe erneut auf „Festlegen“.</string>
+    <string name="rt_allow">Erlauben</string>
 </resources>

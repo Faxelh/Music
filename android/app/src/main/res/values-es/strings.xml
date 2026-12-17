@@ -423,4 +423,18 @@
     <string name="lyrics_later">Después (+0,5 s)</string>
     <string name="lyrics_shift_hint">Letra antes que la voz: «Después». Después de la voz: «Antes».</string>
     <string name="lyrics_match">Coincide</string>
+    <string name="rt_title">Usar como tono</string>
+    <string name="rt_ringtone">Tono de llamada</string>
+    <string name="rt_notification">Notificación</string>
+    <string name="rt_alarm">Alarma</string>
+    <string name="rt_length">Duración del fragmento</string>
+    <string name="rt_from">De %1$s a %2$s</string>
+    <string name="rt_listen">Escuchar el fragmento</string>
+    <string name="rt_stop">Detener</string>
+    <string name="rt_set">Aplicar</string>
+    <string name="rt_close">Cerrar</string>
+    <string name="rt_done">Hecho: el sonido está configurado en el teléfono.</string>
+    <string name="rt_failed">No se pudo crear el tono para este archivo.</string>
+    <string name="rt_permission">El fragmento se guardó con los tonos. Para aplicarlo automáticamente, permite que la app modifique los ajustes del sistema y vuelve a tocar «Aplicar».</string>
+    <string name="rt_allow">Permitir</string>
 </resources>

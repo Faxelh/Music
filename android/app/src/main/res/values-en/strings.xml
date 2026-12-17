@@ -423,4 +423,18 @@
     <string name="lyrics_later">Later (+0.5 s)</string>
     <string name="lyrics_shift_hint">Lyrics before the voice: “Later”. After the voice: “Earlier”.</string>
     <string name="lyrics_match">Matches</string>
+    <string name="rt_title">Set as ringtone</string>
+    <string name="rt_ringtone">Ringtone</string>
+    <string name="rt_notification">Notification</string>
+    <string name="rt_alarm">Alarm</string>
+    <string name="rt_length">Excerpt length</string>
+    <string name="rt_from">From %1$s to %2$s</string>
+    <string name="rt_listen">Play the excerpt</string>
+    <string name="rt_stop">Stop</string>
+    <string name="rt_set">Set</string>
+    <string name="rt_close">Close</string>
+    <string name="rt_done">Done: the sound is set on the phone.</string>
+    <string name="rt_failed">Couldn’t create the ringtone for this file.</string>
+    <string name="rt_permission">The excerpt is saved with the ringtones. To set it automatically, allow the app to modify system settings, then tap “Set” again.</string>
+    <string name="rt_allow">Allow</string>
 </resources>

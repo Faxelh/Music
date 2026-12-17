@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Radio
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.AlertDialog
@@ -151,7 +152,9 @@ fun SongRow(
 fun SongMenuButton(song: Song, extraMenu: (@Composable (close: () -> Unit) -> Unit)? = null, tint: Color = Color.Gray) {
     var open by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
+    var ringtone by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    if (ringtone) RingtoneDialog(song.uri, song.title, song.duration) { ringtone = false }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(Icons.Rounded.MoreVert, null, tint = tint)
@@ -183,6 +186,11 @@ fun SongMenuButton(song: Song, extraMenu: (@Composable (close: () -> Unit) -> Un
                 text = { Text(stringResource(R.string.add_to_playlist)) },
                 leadingIcon = { Icon(Icons.Rounded.PlaylistAdd, null) },
                 onClick = { picking = true; open = false },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.rt_title)) },
+                leadingIcon = { Icon(Icons.Rounded.NotificationsActive, null) },
+                onClick = { ringtone = true; open = false },
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.share)) },

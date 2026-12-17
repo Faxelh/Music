@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-17T20:00:00Z",
+    "titre": "Définir un morceau comme sonnerie",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Définir comme sonnerie : dans le menu d'un morceau, choisissez l'extrait (20, 30 ou 40 s, à partir du moment voulu), écoutez-le, puis faites-en la sonnerie, le son de notification ou l'alarme du téléphone. La première fois, Android demande d'autoriser l'app à modifier les paramètres système."
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Définir comme sonnerie : dans le menu d'un morceau, choisissez un extrait de moins de 30 s (avec fondu au début et à la fin), écoutez-le, créez la sonnerie, puis Partager › Plus › « Utiliser comme sonnerie » (iOS 26 et plus)."
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T11:30:00Z",
     "titre": "Paroles : bonne chanson, bonne synchro, décalage réglable",
     "items": [

@@ -425,4 +425,18 @@
     <string name="lyrics_later">Позже (+0,5 с)</string>
     <string name="lyrics_shift_hint">Текст раньше голоса — «Позже». Позже голоса — «Раньше».</string>
     <string name="lyrics_match">Совпадает</string>
+    <string name="rt_title">Сделать рингтоном</string>
+    <string name="rt_ringtone">Рингтон</string>
+    <string name="rt_notification">Уведомление</string>
+    <string name="rt_alarm">Будильник</string>
+    <string name="rt_length">Длина отрывка</string>
+    <string name="rt_from">С %1$s до %2$s</string>
+    <string name="rt_listen">Прослушать отрывок</string>
+    <string name="rt_stop">Остановить</string>
+    <string name="rt_set">Установить</string>
+    <string name="rt_close">Закрыть</string>
+    <string name="rt_done">Готово: звук установлен на телефоне.</string>
+    <string name="rt_failed">Не удалось создать рингтон из этого файла.</string>
+    <string name="rt_permission">Отрывок сохранён в рингтонах. Чтобы установить его автоматически, разрешите приложению изменять системные настройки и снова нажмите «Установить».</string>
+    <string name="rt_allow">Разрешить</string>
 </resources>

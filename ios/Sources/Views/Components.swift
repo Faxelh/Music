@@ -317,6 +317,11 @@ struct SongMenu: View {
             } label: {
                 Label(L("Couper l'audio…"), systemImage: "scissors")
             }
+            Button {
+                sheets.ringtoneFor = song
+            } label: {
+                Label(L("Définir comme sonnerie"), systemImage: "bell.badge")
+            }
             if !inPlayer {
                 Button {
                     sheets.infoFor = song
@@ -350,6 +355,7 @@ final class SheetCenter: ObservableObject {
     @Published var deleting: Song?
     @Published var infoFor: Song?
     @Published var editFor: Song?
+    @Published var ringtoneFor: Song?
 }
 
 // MARK: - Tuiles
@@ -607,6 +613,12 @@ struct SharedSheets: ViewModifier {
                     .environmentObject(library)
                     .environmentObject(player)
                     .presentationDetents([.medium, .large])
+            }
+            .sheet(item: $sheets.ringtoneFor) { song in
+                RingtoneMakerView(title: song.title, duration: song.duration) { done in
+                    // Musique de l'iPhone : préparée d'abord en fichier lisible.
+                    LibraryStore.shared.prepare(song) { ok in done(ok || !song.isIpod ? song.url : nil) }
+                }
             }
             .sheet(item: $sheets.editFor) { song in
                 AudioEditorView(song: song)
