@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-19T15:00:00Z",
+    "date": "2026-12-19T23:40:00Z",
     "titre": "Nouveautés du 19 décembre",
     "titre_en": "What's new on 19 December",
     "titre_es": "Novedades del 19 de diciembre",
     "titre_de": "Neu am 19. Dezember",
     "titre_ru": "Новое 19 декабря",
     "items": [
+      {
+        "plateforme": "android",
+        "texte": "Google TV et Android TV : Music apparaît maintenant sur l'écran d'accueil de la télé, avec sa bannière, et s'ouvre avec la télécommande.",
+        "en": "Google TV and Android TV: Music now appears on the TV home screen, with its banner, and opens with the remote.",
+        "es": "Google TV y Android TV: Music ahora aparece en la pantalla de inicio de la tele, con su banner, y se abre con el mando.",
+        "de": "Google TV und Android TV: Music erscheint jetzt mit seinem Banner auf dem Startbildschirm des Fernsehers und öffnet sich mit der Fernbedienung.",
+        "ru": "Google TV и Android TV: Music теперь отображается на главном экране телевизора со своим баннером и открывается пультом."
+      },
       {
         "plateforme": "ios",
         "texte": "Fondu enchaîné façon DJ : le morceau suivant commence quand la musique s'arrête vraiment (le silence de fin est ignoré) et démarre directement sur la musique (silence du début sauté).",

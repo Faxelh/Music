@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-19T23:40:00Z",
+    "titre": "Visible sur Google TV / Android TV (bannière, lanceur TV)",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Google TV et Android TV : Music apparaît maintenant sur l'écran d'accueil de la télé, avec sa bannière, et s'ouvre avec la télécommande."
+      }
+    ]
+  },
+  {
     "date": "2026-12-19T15:00:00Z",
     "titre": "Fondu enchaîné façon DJ (iPhone), transitions douces (Android)",
     "items": [
