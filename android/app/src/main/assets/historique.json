@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-12-19T15:00:00Z",
+    "titre": "Nouveautés du 19 décembre",
+    "titre_en": "What's new on 19 December",
+    "titre_es": "Novedades del 19 de diciembre",
+    "titre_de": "Neu am 19. Dezember",
+    "titre_ru": "Новое 19 декабря",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fondu enchaîné façon DJ : le morceau suivant commence quand la musique s'arrête vraiment (le silence de fin est ignoré) et démarre directement sur la musique (silence du début sauté).",
+        "en": "DJ-style crossfade: the next song starts when the music really ends (trailing silence is ignored) and begins right on the music (leading silence skipped).",
+        "es": "Fundido encadenado estilo DJ: la siguiente canción empieza cuando la música termina de verdad (se ignora el silencio final) y arranca directamente en la música (se salta el silencio inicial).",
+        "de": "Überblenden wie ein DJ: Der nächste Titel beginnt, wenn die Musik wirklich endet (Stille am Ende wird ignoriert), und startet direkt mit der Musik (Stille am Anfang übersprungen).",
+        "ru": "Переход в стиле диджея: следующий трек начинается, когда музыка действительно закончилась (тишина в конце игнорируется), и стартует сразу с музыки (тишина в начале пропускается)."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Transitions douces entre les morceaux (Réglages) : le morceau se termine en fondu sur 4 secondes et le suivant démarre en fondu.",
+        "en": "Smooth transitions between songs (Settings): the song fades out over 4 seconds and the next one fades in.",
+        "es": "Transiciones suaves entre canciones (Ajustes): la canción termina con un fundido de 4 segundos y la siguiente empieza con fundido.",
+        "de": "Sanfte Übergänge zwischen Titeln (Einstellungen): Der Titel blendet über 4 Sekunden aus, der nächste blendet ein.",
+        "ru": "Плавные переходы между треками (Настройки): трек затухает за 4 секунды, а следующий плавно нарастает."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications (Réglages) : installez Cinevo depuis Music, avec l'adresse SideStore ou la page GitHub (APK Android et iPhone).",
+        "en": "Our apps (Settings): install Cinevo from Music, with the SideStore address or the GitHub page (Android APK and iPhone).",
+        "es": "Nuestras apps (Ajustes): instala Cinevo desde Music, con la dirección de SideStore o la página de GitHub (APK Android e iPhone).",
+        "de": "Unsere Apps (Einstellungen): Installiere Cinevo aus Music, mit der SideStore-Adresse oder der GitHub-Seite (Android-APK und iPhone).",
+        "ru": "Наши приложения (Настройки): установите Cinevo прямо из Music — по адресу SideStore или со страницы GitHub (APK для Android и iPhone)."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Évaluer l'application (Réglages) : une note sur 5 étoiles et un avis, envoyés par e-mail, publiés sur GitHub ou partagés. L'app n'est pas encore sur les stores : chaque avis aide directement.",
+        "en": "Rate the app (Settings): a 5-star rating and a review, sent by email, posted on GitHub or shared. The app isn't on the stores yet: every review helps directly.",
+        "es": "Valorar la app (Ajustes): una nota de 5 estrellas y una opinión, enviadas por correo, publicadas en GitHub o compartidas. La app aún no está en las tiendas: cada opinión ayuda directamente.",
+        "de": "App bewerten (Einstellungen): eine Bewertung mit 5 Sternen und ein Kommentar, per E-Mail, auf GitHub oder geteilt. Die App ist noch nicht in den Stores: Jede Bewertung hilft direkt.",
+        "ru": "Оценить приложение (Настройки): оценка до 5 звёзд и отзыв — по почте, на GitHub или через «Поделиться». Приложения пока нет в магазинах: каждый отзыв помогает напрямую."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Moins de chauffe : les animations et visualiseurs ne dépassent plus 30 images par seconde, ralentissent quand le téléphone chauffe ou est en mode Économie d'énergie, et s'arrêtent en arrière-plan. L'analyse du son pour le visualiseur s'arrête aussi quand l'écran est éteint.",
+        "en": "Less heat: animations and visualizers no longer exceed 30 frames per second, slow down when the phone is hot or in Low Power Mode, and stop in the background. Sound analysis for the visualizer also stops when the screen is off.",
+        "es": "Menos calor: las animaciones y visualizadores ya no superan 30 imágenes por segundo, se ralentizan si el teléfono se calienta o está en modo ahorro, y se detienen en segundo plano. El análisis del sonido del visualizador también se detiene con la pantalla apagada.",
+        "de": "Weniger Wärme: Animationen und Visualizer laufen höchstens mit 30 Bildern pro Sekunde, werden bei Hitze oder im Stromsparmodus langsamer und stoppen im Hintergrund. Die Tonanalyse für den Visualizer stoppt auch bei ausgeschaltetem Bildschirm.",
+        "ru": "Меньше нагрева: анимации и визуализаторы не превышают 30 кадров в секунду, замедляются при нагреве или в режиме энергосбережения и останавливаются в фоне. Анализ звука для визуализатора тоже останавливается при выключенном экране."
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T21:00:00Z",
     "titre": "Nouveautés du 17 décembre",
     "titre_en": "What's new on 17 December",

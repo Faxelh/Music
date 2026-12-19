@@ -439,4 +439,19 @@
     <string name="rt_allow">Allow</string>
     <string name="rt_daily">Ringtone of the day</string>
     <string name="rt_daily_hint">Every day, the chorus of one of your favourites becomes the ringtone (when you first open the app).</string>
+    <string name="apps_title">Our apps</string>
+    <string name="apps_download_android">Download on GitHub (Android and iPhone)</string>
+    <string name="apps_copy_ios">Copy the SideStore address (iPhone)</string>
+    <string name="apps_copied">Address copied</string>
+    <string name="apps_hint">Android: install the latest version’s APK. iPhone: in SideStore, Sources › + then paste the address.</string>
+    <string name="rate_title">Rate the app</string>
+    <string name="rate_subject">Review of %1$s (%2$d/5)</string>
+    <string name="rate_hint">What you like, what’s missing, a bug…</string>
+    <string name="rate_about">The app isn’t on the Play Store yet: your review directly helps improve it.</string>
+    <string name="rate_mail">Send by email</string>
+    <string name="rate_github">Post on GitHub</string>
+    <string name="rate_share">Share my review</string>
+    <string name="close">Close</string>
+    <string name="apps_pitch">Your videos and series offline: downloads, AI subtitles, dubbing and more.</string>
+    <string name="soft_transitions">Smooth transitions between songs</string>
 </resources>

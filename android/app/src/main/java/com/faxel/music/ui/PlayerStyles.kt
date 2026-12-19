@@ -135,6 +135,7 @@ fun randomStyle(current: String, ids: List<String>): String =
 @Composable
 fun rememberStyleClock(running: Boolean): Float {
     var time by remember { mutableFloatStateOf(0f) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(running) {
         if (!running) return@LaunchedEffect
         var last = 0L
@@ -143,6 +144,9 @@ fun rememberStyleClock(running: Boolean): Float {
                 if (last != 0L) time += (now - last) / 1_000_000_000f
                 last = now
             }
+            // 30 images par seconde au plus (moins si le téléphone chauffe) : l'écran à 120 Hz
+            // redessinait les fonds et visualiseurs 4 fois plus souvent que nécessaire.
+            kotlinx.coroutines.delay(Energy.frameDelayMs(context))
         }
     }
     return time

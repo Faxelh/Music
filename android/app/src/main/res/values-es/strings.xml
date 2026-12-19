@@ -439,4 +439,19 @@
     <string name="rt_allow">Permitir</string>
     <string name="rt_daily">Tono del día</string>
     <string name="rt_daily_hint">Cada día, el estribillo de uno de tus favoritos se convierte en el tono (al abrir la app por primera vez).</string>
+    <string name="apps_title">Nuestras apps</string>
+    <string name="apps_download_android">Descargar en GitHub (Android y iPhone)</string>
+    <string name="apps_copy_ios">Copiar la dirección de SideStore (iPhone)</string>
+    <string name="apps_copied">Dirección copiada</string>
+    <string name="apps_hint">Android: instala el APK de la última versión. iPhone: en SideStore, Fuentes › + y pega la dirección.</string>
+    <string name="rate_title">Valorar la app</string>
+    <string name="rate_subject">Opinión sobre %1$s (%2$d/5)</string>
+    <string name="rate_hint">Lo que te gusta, lo que falta, un fallo…</string>
+    <string name="rate_about">La app aún no está en Play Store: tu opinión ayuda directamente a mejorarla.</string>
+    <string name="rate_mail">Enviar por correo</string>
+    <string name="rate_github">Publicar en GitHub</string>
+    <string name="rate_share">Compartir mi opinión</string>
+    <string name="close">Cerrar</string>
+    <string name="apps_pitch">Tus vídeos y series sin conexión: descargas, subtítulos IA, doblaje y más.</string>
+    <string name="soft_transitions">Transiciones suaves entre canciones</string>
 </resources>

@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-19T15:00:00Z",
+    "titre": "Fondu enchaîné façon DJ (iPhone), transitions douces (Android)",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Fondu enchaîné façon DJ : le morceau suivant commence quand la musique s'arrête vraiment (le silence de fin est ignoré) et démarre directement sur la musique (silence du début sauté)."
+      },
+      {
+        "plateforme": "android",
+        "texte": "Transitions douces entre les morceaux (Réglages) : le morceau se termine en fondu sur 4 secondes et le suivant démarre en fondu."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19T13:00:00Z",
+    "titre": "Nos applications, évaluer l'app, moins de chauffe",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications (Réglages) : installez Cinevo depuis Music, avec l'adresse SideStore ou la page GitHub (APK Android et iPhone)."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Évaluer l'application (Réglages) : une note sur 5 étoiles et un avis, envoyés par e-mail, publiés sur GitHub ou partagés. L'app n'est pas encore sur les stores : chaque avis aide directement."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Moins de chauffe : les animations et visualiseurs ne dépassent plus 30 images par seconde, ralentissent quand le téléphone chauffe ou est en mode Économie d'énergie, et s'arrêtent en arrière-plan. L'analyse du son pour le visualiseur s'arrête aussi quand l'écran est éteint."
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T21:00:00Z",
     "titre": "Sonnerie du jour",
     "items": [

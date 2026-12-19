@@ -172,6 +172,10 @@ fun SettingsScreen() {
                 DailyRingtone.setEnabled(context, on)
                 if (on && !RingtoneMaker.canSet(context)) RingtoneMaker.askPermission(context)
             }
+            SwitchRow(stringResource(R.string.soft_transitions), Settings.softTransitions.value) {
+                Settings.softTransitions.value = it
+                if (!it) com.faxel.music.playback.PlaybackService.player?.volume = 1f
+            }
             SwitchRow(stringResource(R.string.skip_silence), Settings.skipSilence.value) {
                 Settings.skipSilence.value = it
                 com.faxel.music.playback.PlaybackService.player?.skipSilenceEnabled = it
@@ -281,6 +285,16 @@ fun SettingsScreen() {
         item { Group(stringResource(R.string.upd_section)) }
         item { SettingRow(stringResource(R.string.share_app), "") { shareApp(context, context.getString(R.string.share_app_text)) } }
         item { SettingRow(stringResource(R.string.send_feedback), "") { sendFeedback(context, "Music") } }
+        item {
+            var rating by remember { mutableStateOf(false) }
+            SettingRow(stringResource(R.string.rate_title), "") { rating = true }
+            if (rating) RateAppDialog { rating = false }
+        }
+        item {
+            var apps by remember { mutableStateOf(false) }
+            SettingRow(stringResource(R.string.apps_title), "Cinevo") { apps = true }
+            if (apps) OtherAppDialog { apps = false }
+        }
         item { com.faxel.music.update.ChangelogRow() }
         item { SettingRow(stringResource(R.string.settings_app_icon), "") { iconDialog = true } }
         item { com.faxel.music.update.AppNameRow() }

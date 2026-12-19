@@ -89,8 +89,29 @@ final class AudioEngine: NSObject, ObservableObject {
     }
     static let bandCount = 32
     /// Le lecteur plein écran est affiché : on calcule le spectre.
+    /// App en arrière-plan (analyse du spectre suspendue).
+    private var inBackground = false
+    private var backgroundObservers: [NSObjectProtocol] = []
+
+    /// Suit le passage en arrière-plan et le retour, pour couper et relancer l'analyse du spectre.
+    private func watchBackground() {
+        guard backgroundObservers.isEmpty else { return }
+        let center = NotificationCenter.default
+        backgroundObservers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.inBackground = true
+            self?.updateTap()
+        })
+        backgroundObservers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.inBackground = false
+            self?.updateTap()
+        })
+    }
+
     var spectrumWanted = false {
-        didSet { updateTap() }
+        didSet {
+            watchBackground()
+            updateTap()
+        }
     }
 
     var onMessage: ((String) -> Void)?
@@ -106,6 +127,26 @@ final class AudioEngine: NSObject, ObservableObject {
     private var crossSong: Song?
     private var crossActive = false
     private var crossTimer: Timer?
+    /// Fin réelle de la musique du morceau en cours (sans le silence final) et son fichier.
+    private var musicEnd: Double?
+    private var musicEndPath: String?
+    /// Silence sauté au début du morceau lancé par le fondu enchaîné.
+    private var crossStartFrame: AVAudioFramePosition = 0
+
+    /// Repère en arrière-plan où la musique du morceau se termine (pour le fondu enchaîné).
+    private func scanMusicEnd(_ song: Song) {
+        guard crossfade > 0, musicEndPath != song.url.path else { return }
+        musicEnd = nil
+        musicEndPath = song.url.path
+        let url = song.url
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let end = SilenceScan.musicEnd(of: url)
+            DispatchQueue.main.async {
+                guard let self, self.musicEndPath == url.path else { return }
+                self.musicEnd = end
+            }
+        }
+    }
     /// Gain appliqué au morceau en cours pour que tous sonnent au même niveau (0 = aucun).
     private var trackGainDb: Float = 0
     private var file: AVAudioFile?
@@ -588,12 +629,14 @@ final class AudioEngine: NSObject, ObservableObject {
         var time = requested
         // Le fondu enchaîné a déjà commencé ce morceau : on reprend exactement où il en est.
         if crossActive, play, requested == 0, let upcoming = crossSong, upcoming.id == current?.id {
-            time = crossElapsed() + 0.05
+            let skipped = crossFile.map { Double(crossStartFrame) / $0.processingFormat.sampleRate } ?? 0
+            time = skipped + crossElapsed() + 0.05
         }
         stopCrossfade()
         cancelFade()
         AudioLog.add("Chargement · lecture=\(play) · t=\(Int(time))s · n°\(index + 1)")
         guard let song = current else { return }
+        scanMusicEnd(song)
         if loopSongID != song.id {
             loopSongID = song.id
             if loopA != nil || loopB != nil {
@@ -1077,7 +1120,9 @@ final class AudioEngine: NSObject, ObservableObject {
     private func maybeStartCrossfade() {
         guard crossfade > 0, isPlaying, !crossActive, duration > 2, repeatMode != .one,
               loopA == nil, loopB == nil, !sleepAtEnd, let song = current else { return }
-        let remaining = duration - position()
+        // Fin réelle de la musique (silence final ignoré), repérée en arrière-plan au chargement.
+        let end = (musicEndPath == song.url.path ? musicEnd : nil) ?? duration
+        let remaining = end - position()
         guard remaining > 0.5, remaining <= crossfade else { return }
         var upcoming: Song?
         if index + 1 < queue.count {
@@ -1096,8 +1141,11 @@ final class AudioEngine: NSObject, ObservableObject {
         crossSong = next
         crossActive = true
         fadeNode.volume = 0
-        let frames = AVAudioFrameCount(min(opened.length, Int64(opened.processingFormat.sampleRate * 60)))
-        fadeNode.scheduleSegment(opened, startingFrame: 0, frameCount: frames, at: nil,
+        // Le morceau suivant démarre directement sur la musique (silence du début sauté).
+        let skip = SilenceScan.musicStart(of: opened)
+        crossStartFrame = skip
+        let frames = AVAudioFrameCount(min(opened.length - skip, Int64(opened.processingFormat.sampleRate * 60)))
+        fadeNode.scheduleSegment(opened, startingFrame: skip, frameCount: frames, at: nil,
                                  completionCallbackType: .dataPlayedBack) { _ in }
         startEngine()
         fadeNode.play()
@@ -1128,7 +1176,9 @@ final class AudioEngine: NSObject, ObservableObject {
     // MARK: - Spectre (visualiseur)
 
     private func updateTap() {
-        let wanted = spectrumWanted
+        // Écran éteint ou app en arrière-plan : aucun visualiseur n'est visible, l'analyse s'arrête
+        // (elle tournait pour rien et faisait chauffer le téléphone pendant l'écoute).
+        let wanted = spectrumWanted && !inBackground
         if wanted && !tapInstalled {
             let mixer = engine.mainMixerNode
             let format = mixer.outputFormat(forBus: 0)

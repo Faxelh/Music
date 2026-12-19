@@ -25,7 +25,7 @@ struct MusicExtraCover: View {
         let colors = artworkColors(song.id)
         let main = colors.first ?? .accentColor
         let pulse = animated && playing ? 1 + bass * 0.05 : 1
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !(animated && playing))) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !(animated && playing))) { context in
             let time = context.date.timeIntervalSinceReferenceDate
             Group {
                 switch style {
@@ -278,7 +278,7 @@ struct MusicExtraVisualizer: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !playing)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !playing)) { context in
             let time = context.date.timeIntervalSinceReferenceDate
             let list = values
             let bass = CGFloat(meter.bass)

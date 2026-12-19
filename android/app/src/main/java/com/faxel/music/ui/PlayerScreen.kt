@@ -233,8 +233,20 @@ private fun LiveSpectrum() {
             launcher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
-    DisposableEffect(granted, wanted, PlayerConnection.currentId) {
-        if (granted && wanted) AudioFx.startVisualizer()
+    // Capture du son pour le visualiseur : seulement quand l'écran du lecteur est visible.
+    // En arrière-plan (écran éteint, autre app), elle s'arrête : moins de chauffe et de batterie.
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var visible by remember { mutableStateOf(true) }
+    DisposableEffect(owner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) visible = false
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_START) visible = true
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    DisposableEffect(granted, wanted, visible, PlayerConnection.currentId) {
+        if (granted && wanted && visible) AudioFx.startVisualizer()
         onDispose { AudioFx.stopVisualizer() }
     }
 }

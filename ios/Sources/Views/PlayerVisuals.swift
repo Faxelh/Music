@@ -45,7 +45,7 @@ struct AuroraView: View {
     let animated: Bool
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animated)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !animated)) { context in
             let time = context.date.timeIntervalSinceReferenceDate
             let pulse = CGFloat(animated ? player.bass : 0)
             Canvas { canvas, size in
@@ -76,7 +76,7 @@ struct ArtworkBackdrop: View {
     var body: some View {
         GeometryReader { geometry in
             let side = max(geometry.size.width, geometry.size.height) * 1.6
-            TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !animated)) { context in
+            TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 20), paused: Energy.paused || !animated)) { context in
                 let angle = animated ? context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 360) * 4 : 0
                 ZStack {
                     LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -102,7 +102,7 @@ struct PhotoBackdrop: View {
     var body: some View {
         GeometryReader { geometry in
             if let image = image {
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animated)) { context in
+                TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !animated)) { context in
                     let time = context.date.timeIntervalSinceReferenceDate
                     let scale = animated ? 1.12 + 0.08 * sin(time / 9) : 1.05
                     let dx = animated ? 14 * cos(time / 11) : 0
@@ -130,7 +130,7 @@ struct RainbowBackdrop: View {
     var body: some View {
         GeometryReader { geometry in
             let side = max(geometry.size.width, geometry.size.height) * 1.5
-            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animated)) { context in
+            TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !animated)) { context in
                 let angle = animated ? context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 360) * 12 : 0
                 AngularGradient(colors: colors + [colors.first ?? .pink], center: .center)
                     .frame(width: side, height: side)
@@ -172,7 +172,7 @@ struct PlayerCover: View {
                     .scaleEffect(player.isPlaying ? 1 : 0.9)
                     .animation(.spring(response: 0.5, dampingFraction: 0.7), value: player.isPlaying)
             case .card:
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !appearance.animations)) { context in
+                TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !appearance.animations)) { context in
                     let time = context.date.timeIntervalSinceReferenceDate
                     let swayX = appearance.animations ? sin(time * 0.8) * 6 : 0
                     let swayY = appearance.animations ? cos(time * 0.6) * 6 : 0
@@ -246,7 +246,7 @@ struct CDView: View {
     let size: CGFloat
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !player.isPlaying)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 60), paused: Energy.paused || !player.isPlaying)) { context in
             let angle = liveTime(player, at: context.date) * 70
             ZStack {
                 Circle().fill(
@@ -284,7 +284,7 @@ struct CassetteView: View {
 
     var body: some View {
         let height = width * 0.64
-        TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !player.isPlaying)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 60), paused: Energy.paused || !player.isPlaying)) { context in
             let angle = liveTime(player, at: context.date) * 120
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -354,7 +354,7 @@ struct PolaroidView: View {
     let size: CGFloat
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !appearance.animations)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !appearance.animations)) { context in
             let sway = appearance.animations ? sin(animationTime(context.date) * 0.7) * 2.5 : 0
             VStack(spacing: 8) {
                 SongArtwork(song: song, size: size * 0.8, radius: 2)
@@ -386,7 +386,7 @@ struct NeonCover: View {
     let size: CGFloat
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !appearance.animations)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !appearance.animations)) { context in
             let angle = appearance.animations ? animationTime(context.date).truncatingRemainder(dividingBy: 360) * 90 : 0
             let glow = 0.5 + Double(meter.bass) * 0.5
             let ring = AngularGradient(colors: [appearance.accent, .cyan, .purple, .pink, appearance.accent], center: .center,
@@ -439,7 +439,7 @@ struct FloatingCover: View {
     let size: CGFloat
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !appearance.animations)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused || !appearance.animations)) { context in
             let bob = appearance.animations ? CGFloat(sin(animationTime(context.date) * 1.4)) * 8 : 0
             VStack(spacing: 6) {
                 SongArtwork(song: song, size: size * 0.72, radius: 14)
@@ -466,7 +466,7 @@ struct VinylView: View {
     let size: CGFloat
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !player.isPlaying)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 60), paused: Energy.paused || !player.isPlaying)) { context in
             let angle = liveTime(player, at: context.date) * 40
             ZStack {
                 Circle().fill(
@@ -750,7 +750,7 @@ struct ParticlesVisualizer: View {
     let color: Color
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 40, paused: !player.isPlaying || !appearance.animations)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 40), paused: Energy.paused || !player.isPlaying || !appearance.animations)) { context in
             let time = animationTime(context.date)
             let values = player.spectrum
             let bass = Double(player.bass)
@@ -783,7 +783,7 @@ struct PulseVisualizer: View {
     let color: Color
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 40, paused: !player.isPlaying || !appearance.animations)) { context in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 40), paused: Energy.paused || !player.isPlaying || !appearance.animations)) { context in
             let time = animationTime(context.date)
             let bass = Double(player.bass)
             Canvas { canvas, size in
@@ -825,7 +825,7 @@ struct AuroraVisualizer: View {
     let color: Color
 
     var body: some View {
-        TimelineView(.animation) { timeline in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { canvas, size in
                 let values = meter.spectrum
@@ -869,7 +869,7 @@ struct OrbitVisualizer: View {
     let color: Color
 
     var body: some View {
-        TimelineView(.animation) { timeline in
+        TimelineView(.animation(minimumInterval: Energy.interval(1.0 / 30), paused: Energy.paused)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { canvas, size in
                 let values = meter.spectrum

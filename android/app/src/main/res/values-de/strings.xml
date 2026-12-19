@@ -439,4 +439,19 @@
     <string name="rt_allow">Erlauben</string>
     <string name="rt_daily">Klingelton des Tages</string>
     <string name="rt_daily_hint">Jeden Tag wird der Refrain eines deiner Favoriten zum Klingelton (beim ersten Öffnen der App).</string>
+    <string name="apps_title">Unsere Apps</string>
+    <string name="apps_download_android">Auf GitHub laden (Android und iPhone)</string>
+    <string name="apps_copy_ios">SideStore-Adresse kopieren (iPhone)</string>
+    <string name="apps_copied">Adresse kopiert</string>
+    <string name="apps_hint">Android: APK der neuesten Version installieren. iPhone: In SideStore Quellen › + und Adresse einfügen.</string>
+    <string name="rate_title">App bewerten</string>
+    <string name="rate_subject">Bewertung von %1$s (%2$d/5)</string>
+    <string name="rate_hint">Was dir gefällt, was fehlt, ein Fehler…</string>
+    <string name="rate_about">Die App ist noch nicht im Play Store: Deine Meinung hilft direkt, sie zu verbessern.</string>
+    <string name="rate_mail">Per E-Mail senden</string>
+    <string name="rate_github">Auf GitHub veröffentlichen</string>
+    <string name="rate_share">Meine Bewertung teilen</string>
+    <string name="close">Schließen</string>
+    <string name="apps_pitch">Deine Videos und Serien offline: Downloads, KI-Untertitel, Synchronisation und mehr.</string>
+    <string name="soft_transitions">Sanfte Übergänge zwischen Titeln</string>
 </resources>

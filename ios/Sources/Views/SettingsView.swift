@@ -307,6 +307,16 @@ struct SettingsView: View {
                 SettingsLabel(title: L("Aide"), icon: "questionmark.circle.fill", color: .orange)
             }
             NavigationLink {
+                RateAppView()
+            } label: {
+                SettingsLabel(title: L("Évaluer l'application"), icon: "star.fill", color: .yellow)
+            }
+            NavigationLink {
+                OtherAppView()
+            } label: {
+                SettingsLabel(title: L("Nos applications"), icon: "square.grid.2x2.fill", color: .indigo)
+            }
+            NavigationLink {
                 MusicAboutView()
             } label: {
                 SettingsLabel(title: L("À propos"), icon: "info.circle.fill", color: .gray)

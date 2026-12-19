@@ -76,6 +76,8 @@ object Settings {
     val normalizeVolume = BoolPref("normalizeVolume", true)
     /** Coupe-silence : blancs du début et de la fin des morceaux sautés. */
     val skipSilence = BoolPref("skipSilence", true)
+    /** Transitions douces : le morceau finit en fondu et le suivant démarre en fondu (4 s). */
+    val softTransitions = BoolPref("softTransitions", false)
     /** Bulle flottante de Music au-dessus des autres apps pendant la lecture. */
     val floatingBubble = BoolPref("floatingBubble", false)
     val lyricsSize = FloatPref("lyricsSize", 26f)
@@ -90,7 +92,7 @@ object Settings {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         listOf(userName, accent, appFont, theme, coverStyle, background, backgroundPhoto, visualizer, autoCover, autoVisualizer, autoBackground, sortSongs).forEach { it.load(prefs) }
-        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, floatingBubble, hideCover).forEach { it.load(prefs) }
+        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, softTransitions, floatingBubble, hideCover).forEach { it.load(prefs) }
         lyricsSize.load(prefs)
         homeTitleSize.load(prefs)
         textScale.load(prefs)

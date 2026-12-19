@@ -18,6 +18,35 @@ import com.faxel.music.MainActivity
  */
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var fadeInUntil = 0L
+    private var endFading = false
+
+    /**
+     * Transitions douces : 4 s de fondu à la fin du morceau, puis 4 s de montée au début du suivant.
+     * Vérifié 4 fois par seconde, seulement pendant la lecture.
+     */
+    private val transitionTick = object : Runnable {
+        override fun run() {
+            val exo = player
+            if (exo != null && Settings.softTransitions.value && exo.isPlaying) {
+                val now = android.os.SystemClock.elapsedRealtime()
+                val duration = exo.duration
+                val remaining = if (duration > 0) duration - exo.currentPosition else Long.MAX_VALUE
+                when {
+                    now < fadeInUntil -> exo.volume = (1f - (fadeInUntil - now).toFloat() / FADE_MS).coerceIn(0f, 1f)
+                    fadeInUntil != 0L -> { exo.volume = 1f; fadeInUntil = 0L }
+                    remaining in 0..FADE_MS && exo.hasNextMediaItem() && exo.repeatMode != Player.REPEAT_MODE_ONE -> {
+                        exo.volume = (remaining.toFloat() / FADE_MS).coerceIn(0.05f, 1f)
+                        endFading = true
+                    }
+                    // Retour en arrière pendant le fondu de fin : le volume revient.
+                    endFading -> { exo.volume = 1f; endFading = false }
+                }
+            }
+            handler.postDelayed(this, 250)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -38,7 +67,22 @@ class PlaybackService : MediaSessionService() {
             override fun onAudioSessionIdChanged(audioSessionId: Int) {
                 AudioFx.attach(audioSessionId)
             }
+
+            override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
+                // Passage automatique au morceau suivant : il démarre en fondu.
+                if (!Settings.softTransitions.value) return
+                endFading = false
+                if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+                    fadeInUntil = android.os.SystemClock.elapsedRealtime() + FADE_MS
+                    exo.volume = 0f
+                } else {
+                    // Changement à la main : volume normal tout de suite.
+                    fadeInUntil = 0L
+                    exo.volume = 1f
+                }
+            }
         })
+        handler.post(transitionTick)
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -68,6 +112,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(transitionTick)
         session?.run {
             player.release()
             release()
@@ -79,6 +124,8 @@ class PlaybackService : MediaSessionService() {
     }
 
     companion object {
+        private const val FADE_MS = 4_000L
+
         /** Le lecteur (même processus) : utile pour l'égaliseur et le visualiseur. */
         var player: ExoPlayer? = null
             private set

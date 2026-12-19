@@ -441,4 +441,19 @@
     <string name="rt_allow">Autoriser</string>
     <string name="rt_daily">Sonnerie du jour</string>
     <string name="rt_daily_hint">Chaque jour, le refrain d’un de vos favoris devient la sonnerie (à la première ouverture de l’app).</string>
+    <string name="apps_title">Nos applications</string>
+    <string name="apps_download_android">Télécharger sur GitHub (Android et iPhone)</string>
+    <string name="apps_copy_ios">Copier l’adresse SideStore (iPhone)</string>
+    <string name="apps_copied">Adresse copiée</string>
+    <string name="apps_hint">Android : installez l’APK de la dernière version. iPhone : dans SideStore, Sources › + puis collez l’adresse.</string>
+    <string name="rate_title">Évaluer l’application</string>
+    <string name="rate_subject">Avis sur %1$s (%2$d/5)</string>
+    <string name="rate_hint">Ce que vous aimez, ce qui manque, un bug…</string>
+    <string name="rate_about">L’app n’est pas encore sur le Play Store : votre avis aide directement à l’améliorer.</string>
+    <string name="rate_mail">Envoyer par e-mail</string>
+    <string name="rate_github">Publier sur GitHub</string>
+    <string name="rate_share">Partager mon avis</string>
+    <string name="close">Fermer</string>
+    <string name="apps_pitch">Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.</string>
+    <string name="soft_transitions">Transitions douces entre les morceaux</string>
 </resources>

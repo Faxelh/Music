@@ -441,4 +441,19 @@
     <string name="rt_allow">Разрешить</string>
     <string name="rt_daily">Рингтон дня</string>
     <string name="rt_daily_hint">Каждый день припев одного из избранных треков становится рингтоном (при первом открытии приложения).</string>
+    <string name="apps_title">Наши приложения</string>
+    <string name="apps_download_android">Скачать на GitHub (Android и iPhone)</string>
+    <string name="apps_copy_ios">Скопировать адрес SideStore (iPhone)</string>
+    <string name="apps_copied">Адрес скопирован</string>
+    <string name="apps_hint">Android: установите APK последней версии. iPhone: в SideStore — Источники › + и вставьте адрес.</string>
+    <string name="rate_title">Оценить приложение</string>
+    <string name="rate_subject">Отзыв о %1$s (%2$d/5)</string>
+    <string name="rate_hint">Что нравится, чего не хватает, ошибка…</string>
+    <string name="rate_about">Приложения пока нет в Play Store: ваш отзыв напрямую помогает его улучшить.</string>
+    <string name="rate_mail">Отправить по почте</string>
+    <string name="rate_github">Опубликовать на GitHub</string>
+    <string name="rate_share">Поделиться отзывом</string>
+    <string name="close">Закрыть</string>
+    <string name="apps_pitch">Ваши видео и сериалы офлайн: загрузка, ИИ-субтитры, дубляж и многое другое.</string>
+    <string name="soft_transitions">Плавные переходы между треками</string>
 </resources>
