@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-20T01:32",
+    "date": "2026-12-20T10:13",
     "titre": "Nouveautés du 20 décembre",
     "titre_en": "What's new on 20 December",
     "titre_es": "Novedades del 20 de diciembre",
     "titre_de": "Neu am 20. Dezember",
     "titre_ru": "Новое 20 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : les applications sont rangées par ordre alphabétique.",
+        "en": "Our apps: apps are listed in alphabetical order.",
+        "es": "Nuestras apps: las aplicaciones se ordenan alfabéticamente.",
+        "de": "Unsere Apps: Die Apps sind alphabetisch sortiert.",
+        "ru": "Наши приложения: приложения упорядочены по алфавиту."
+      },
       {
         "plateforme": "tous",
         "texte": "Nos applications : FRemote a maintenant sa source SideStore (ajout en un toucher ou adresse à copier). Il s'installe et se met à jour tout seul, comme l'autre app.",

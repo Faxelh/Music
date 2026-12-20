@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-20T10:13",
+    "titre": "Ordre alphabétique des applications",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : les applications sont rangées par ordre alphabétique."
+      }
+    ]
+  },
+  {
     "date": "2026-12-20T01:32",
     "titre": "FRemote : source SideStore",
     "items": [

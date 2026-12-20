@@ -78,8 +78,8 @@ struct OtherAppView: View {
 
     private var sourceLink: String { FaxelApps.source(FaxelApps.otherRepo) }
 
-    var body: some View {
-        List {
+    @ViewBuilder
+    private var otherSections: some View {
             Section {
                 HStack(spacing: 14) {
                     Image(systemName: "play.rectangle.fill")
@@ -121,6 +121,10 @@ struct OtherAppView: View {
                 Text(L("Dans SideStore : Sources › + puis collez l'adresse. L'app se met ensuite à jour toute seule."))
             }
 
+    }
+
+    @ViewBuilder
+    private var remoteSection: some View {
             // FRemote : télécommande Google TV / Android TV, du même auteur.
             Section {
                 HStack(spacing: 14) {
@@ -159,6 +163,18 @@ struct OtherAppView: View {
                 }
             } footer: {
                 Text(L("Avec la source SideStore, FRemote s'installe et se met à jour tout seul. Au premier lancement, acceptez l'accès au réseau local."))
+            }
+    }
+
+    var body: some View {
+        List {
+            // Ordre alphabétique des applications.
+            if FaxelApps.other.localizedCaseInsensitiveCompare("FRemote") == .orderedAscending {
+                otherSections
+                remoteSection
+            } else {
+                remoteSection
+                otherSections
             }
         }
         .alert(L("Aucune version trouvée"), isPresented: Binding(get: { notFound != nil }, set: { if !$0 { notFound = nil } })) {

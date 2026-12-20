@@ -109,6 +109,7 @@ fun OtherAppDialog(onClose: () -> Unit) {
         title = { Text(stringResource(R.string.apps_title)) },
         text = {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val otherBlock: @Composable () -> Unit = {
                 Text(FaxelApps.OTHER, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.apps_pitch))
                 Button(onClick = { downloadLatest(FaxelApps.OTHER_REPO, FaxelApps.OTHER) }, enabled = searching == null, modifier = Modifier.fillMaxWidth()) {
@@ -125,8 +126,8 @@ fun OtherAppDialog(onClose: () -> Unit) {
                     Text(stringResource(if (copied) R.string.apps_copied else R.string.apps_copy_ios))
                 }
                 Text(stringResource(R.string.apps_hint), fontSize = 12.sp, color = Color.Gray)
-                // FRemote : télécommande Google TV / Android TV, du même auteur.
-                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                }
+                val remoteBlock: @Composable () -> Unit = {
                 Text("FRemote", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.fremote_pitch))
                 val launch = remember { context.packageManager.getLaunchIntentForPackage("com.faxel.fremote") }
@@ -154,6 +155,12 @@ fun OtherAppDialog(onClose: () -> Unit) {
                 TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.REMOTE_REPO)) }) {
                     Text(stringResource(R.string.fremote_page))
                 }
+                }
+                // Ordre alphabétique des applications.
+                val otherFirst = FaxelApps.OTHER.compareTo("FRemote", ignoreCase = true) < 0
+                if (otherFirst) otherBlock() else remoteBlock()
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                if (otherFirst) remoteBlock() else otherBlock()
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
