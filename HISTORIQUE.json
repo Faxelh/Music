@@ -1,6 +1,16 @@
 [
   {
-    "date": "2026-12-20T10:13",
+    "date": "2026-12-20T11:18:00Z",
+    "titre": "Historique : dates du jour lisibles",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Dates « 2026-12-20T10:23 » sans secondes ni Z : l’entrée du jour était ignorée. Dates corrigées et lecture tolérante sur iOS et Android."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20T10:13:00Z",
     "titre": "Ordre alphabétique des applications",
     "items": [
       {
@@ -10,7 +20,7 @@
     ]
   },
   {
-    "date": "2026-12-20T01:32",
+    "date": "2026-12-20T01:32:00Z",
     "titre": "FRemote : source SideStore",
     "items": [
       {
@@ -20,7 +30,7 @@
     ]
   },
   {
-    "date": "2026-12-20T01:02",
+    "date": "2026-12-20T01:02:00Z",
     "titre": "Nos applications : erreur 404 corrigée",
     "items": [
       {

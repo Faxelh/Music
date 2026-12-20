@@ -45,7 +45,16 @@ struct ChangeEntry: Decodable, Identifiable, Hashable {
     var id: String { date }
 
     var time: Date {
-        ISO8601DateFormatter().date(from: date) ?? .distantPast
+        if let parsed = ISO8601DateFormatter().date(from: date) { return parsed }
+        // Accepte aussi « 2026-12-20T10:23 » (sans secondes ni Z, heure UTC).
+        let fallback = DateFormatter()
+        fallback.locale = Locale(identifier: "en_US_POSIX")
+        fallback.timeZone = TimeZone(identifier: "UTC")
+        for pattern in ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd"] {
+            fallback.dateFormat = pattern
+            if let parsed = fallback.date(from: date.hasSuffix("Z") ? String(date.dropLast()) : date) { return parsed }
+        }
+        return .distantPast
     }
 
     /// Lignes qui concernent l'iPhone.

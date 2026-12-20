@@ -92,6 +92,16 @@ object Changelog {
             .getOrDefault(Locale.getDefault().language)
     }
 
+    /** Date de l'entrée ; accepte aussi « 2026-12-20T10:23 » (sans secondes ni Z, heure UTC). */
+    private fun parseDate(date: String, format: SimpleDateFormat): Long {
+        runCatching { format.parse(date)?.time }.getOrNull()?.let { return it }
+        for (pattern in listOf("yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd")) {
+            val other = SimpleDateFormat(pattern, Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+            runCatching { other.parse(date.removeSuffix("Z"))?.time }.getOrNull()?.let { return it }
+        }
+        return 0L
+    }
+
     private fun parse(text: String): List<ChangeEntry> {
         val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
         val list = mutableListOf<ChangeEntry>()
@@ -107,7 +117,7 @@ object Changelog {
                     if (platform != "ios") localized(item, "texte") else null
                 }.filter { it.isNotBlank() }
                 if (lines.isEmpty()) continue
-                val time = try { format.parse(date)?.time ?: 0L } catch (e: Exception) { 0L }
+                val time = parseDate(date, format)
                 list += ChangeEntry(date, localized(obj, "titre"), time, lines)
             }
         } catch (e: Exception) {

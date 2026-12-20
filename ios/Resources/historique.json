@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-20T10:13",
+    "date": "2026-12-20T11:18:00Z",
     "titre": "Nouveautés du 20 décembre",
     "titre_en": "What's new on 20 December",
     "titre_es": "Novedades del 20 de diciembre",
     "titre_de": "Neu am 20. Dezember",
     "titre_ru": "Новое 20 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Historique : les nouveautés du jour n’apparaissaient pas (date mal lue). Corrigé.",
+        "en": "History: today's changes were not showing (date misread). Fixed.",
+        "es": "Historial: las novedades del día no aparecían (fecha mal leída). Corregido.",
+        "de": "Verlauf: Die heutigen Neuerungen wurden nicht angezeigt (Datum falsch gelesen). Behoben.",
+        "ru": "История: сегодняшние изменения не отображались (дата читалась неверно). Исправлено."
+      },
       {
         "plateforme": "tous",
         "texte": "Nos applications : les applications sont rangées par ordre alphabétique.",
