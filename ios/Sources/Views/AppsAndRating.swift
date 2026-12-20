@@ -32,9 +32,9 @@ enum ReleaseFinder {
         guard let api = URL(string: "https://api.github.com/repos/\(repo)/releases?per_page=40") else { return nil }
         var request = URLRequest(url: api, timeoutInterval: 12)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
-              (response as? HTTPURLResponse)?.statusCode == 200,
-              let releases = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return nil }
+        guard let reply = try? await URLSession.shared.data(for: request),
+              (reply.1 as? HTTPURLResponse)?.statusCode == 200,
+              let releases = try? JSONSerialization.jsonObject(with: reply.0) as? [[String: Any]] else { return nil }
         for release in releases where (release["draft"] as? Bool) != true {
             for asset in release["assets"] as? [[String: Any]] ?? [] {
                 if let name = asset["name"] as? String, name.lowercased().hasSuffix(suffix),
