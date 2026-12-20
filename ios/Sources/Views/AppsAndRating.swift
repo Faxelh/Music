@@ -6,6 +6,7 @@ enum FaxelApps {
     static let me = "Music"
     static let meRepo = "Faxelh/Music"
     static let other = "Cinevo"
+    static let remoteRepo = "Faxelh/fremote"
     static let otherRepo = "Faxelh/Cinevo"
     /// Adresse des avis par e-mail.
     static let feedbackMail = "kwadioh@gmail.com"
@@ -23,10 +24,56 @@ enum FaxelApps {
     static var device: String { "\(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)" }
 }
 
+/// Trouve le dernier fichier publié (.ipa, .apk) dans les « Releases » GitHub d'un dépôt.
+/// Les builds publient des versions « ios-N » et « android-N » séparées, plus « ios-source » :
+/// l'adresse « releases/latest/download/… » tombe alors souvent sur une version sans ce fichier (erreur 404).
+enum ReleaseFinder {
+    static func latestAsset(repo: String, suffix: String) async -> URL? {
+        guard let api = URL(string: "https://api.github.com/repos/\(repo)/releases?per_page=40") else { return nil }
+        var request = URLRequest(url: api, timeoutInterval: 12)
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let releases = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return nil }
+        for release in releases where (release["draft"] as? Bool) != true {
+            for asset in release["assets"] as? [[String: Any]] ?? [] {
+                if let name = asset["name"] as? String, name.lowercased().hasSuffix(suffix),
+                   let link = asset["browser_download_url"] as? String, let url = URL(string: link) { return url }
+            }
+        }
+        return nil
+    }
+}
+
 /// « Nos applications » : installer l'autre app (SideStore, AltStore ou GitHub).
 struct OtherAppView: View {
     @Environment(\.openURL) private var openURL
     @State private var copied = false
+    @State private var searching: String?
+    @State private var notFound: String?
+
+    /// Ajoute une source à SideStore (ou AltStore si SideStore n'est pas installé).
+    private func addSource(_ link: String) {
+        let encoded = link.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? link
+        if let url = URL(string: "sidestore://source?url=" + encoded) {
+            openURL(url) { accepted in
+                if !accepted, let alt = URL(string: "altstore://source?url=" + encoded) { openURL(alt) }
+            }
+        }
+    }
+
+    /// Ouvre le dernier .ipa publié ; s'il n'y en a pas, la page des versions avec une explication.
+    private func downloadLatest(repo: String, name: String) {
+        guard searching == nil else { return }
+        searching = repo
+        Task {
+            let url = await ReleaseFinder.latestAsset(repo: repo, suffix: ".ipa")
+            await MainActor.run {
+                searching = nil
+                if let url { openURL(url) } else { notFound = name }
+            }
+        }
+    }
 
     private var sourceLink: String { FaxelApps.source(FaxelApps.otherRepo) }
 
@@ -48,12 +95,7 @@ struct OtherAppView: View {
             }
             Section {
                 Button {
-                    let encoded = sourceLink.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? sourceLink
-                    if let url = URL(string: "sidestore://source?url=" + encoded) {
-                        openURL(url) { accepted in
-                            if !accepted, let alt = URL(string: "altstore://source?url=" + encoded) { openURL(alt) }
-                        }
-                    }
+                    addSource(sourceLink)
                 } label: {
                     Label(L("Ajouter à SideStore"), systemImage: "plus.app.fill")
                 }
@@ -64,9 +106,15 @@ struct OtherAppView: View {
                     Label(copied ? L("Adresse copiée") : L("Copier l'adresse de la source"), systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
                 }
                 Button {
+                    downloadLatest(repo: FaxelApps.otherRepo, name: FaxelApps.other)
+                } label: {
+                    Label(searching == FaxelApps.otherRepo ? L("Recherche de la dernière version…") : L("Télécharger le dernier IPA"), systemImage: "arrow.down.circle")
+                }
+                .disabled(searching != nil)
+                Button {
                     openURL(FaxelApps.releases(FaxelApps.otherRepo))
                 } label: {
-                    Label(L("Télécharger sur GitHub (IPA et Android)"), systemImage: "arrow.down.circle")
+                    Label(L("Page GitHub (IPA et Android)"), systemImage: "safari")
                 }
             } footer: {
                 Text(L("Dans SideStore : Sources › + puis collez l'adresse. L'app se met ensuite à jour toute seule."))
@@ -87,18 +135,33 @@ struct OtherAppView: View {
                 }
                 .padding(.vertical, 6)
                 Button {
-                    if let url = URL(string: "https://github.com/Faxelh/fremote/releases/latest/download/FRemote.ipa") { openURL(url) }
+                    addSource(FaxelApps.source(FaxelApps.remoteRepo))
                 } label: {
-                    Label(L("Télécharger FRemote (iPhone)"), systemImage: "arrow.down.circle.fill")
+                    Label(L("Ajouter FRemote à SideStore"), systemImage: "plus.app.fill")
                 }
                 Button {
-                    if let url = URL(string: "https://github.com/Faxelh/fremote/releases") { openURL(url) }
+                    downloadLatest(repo: FaxelApps.remoteRepo, name: "FRemote")
+                } label: {
+                    Label(searching == FaxelApps.remoteRepo ? L("Recherche de la dernière version…") : L("Télécharger FRemote (iPhone)"), systemImage: "arrow.down.circle.fill")
+                }
+                .disabled(searching != nil)
+                Button {
+                    openURL(FaxelApps.releases(FaxelApps.remoteRepo))
                 } label: {
                     Label(L("Page GitHub de FRemote"), systemImage: "safari")
                 }
             } footer: {
                 Text(L("Après le téléchargement, ouvrez FRemote.ipa avec SideStore (Partager › SideStore) ou Sideloadly. Au premier lancement, acceptez l'accès au réseau local."))
             }
+        }
+        .alert(L("Aucune version trouvée"), isPresented: Binding(get: { notFound != nil }, set: { if !$0 { notFound = nil } })) {
+            Button(L("Ouvrir la page GitHub")) {
+                let repo = notFound == "FRemote" ? FaxelApps.remoteRepo : FaxelApps.otherRepo
+                openURL(FaxelApps.releases(repo))
+            }
+            Button(L("Fermer"), role: .cancel) {}
+        } message: {
+            Text(L("{app} n'a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.", ["app": notFound ?? ""]))
         }
         .navigationTitle(L("Nos applications"))
         .navigationBarTitleDisplayMode(.inline)

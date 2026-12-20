@@ -461,4 +461,8 @@
     <string name="fremote_download">Télécharger FRemote (APK)</string>
     <string name="fremote_update">Mettre à jour FRemote (APK)</string>
     <string name="fremote_page">Page GitHub de FRemote</string>
+    <string name="apps_not_found_title">Aucune version trouvée</string>
+    <string name="apps_not_found">%1$s n’a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.</string>
+    <string name="apps_open_github">Ouvrir la page GitHub</string>
+    <string name="apps_searching">Recherche de la dernière version…</string>
 </resources>

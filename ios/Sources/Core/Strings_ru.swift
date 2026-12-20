@@ -712,4 +712,11 @@ let RU: [String: String] = [
     "Télécharger FRemote (iPhone)": "Скачать FRemote (iPhone)",
     "Page GitHub de FRemote": "FRemote на GitHub",
     "Après le téléchargement, ouvrez FRemote.ipa avec SideStore (Partager › SideStore) ou Sideloadly. Au premier lancement, acceptez l'accès au réseau local.": "После загрузки откройте FRemote.ipa в SideStore («Поделиться» › SideStore) или Sideloadly. При первом запуске разрешите доступ к локальной сети.",
+    "Recherche de la dernière version…": "Поиск последней версии…",
+    "Télécharger le dernier IPA": "Скачать последний IPA",
+    "Page GitHub (IPA et Android)": "Страница GitHub (IPA и Android)",
+    "Ajouter FRemote à SideStore": "Добавить FRemote в SideStore",
+    "Aucune version trouvée": "Версия не найдена",
+    "Ouvrir la page GitHub": "Открыть страницу GitHub",
+    "{app} n'a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.": "У {app} ещё нет опубликованной версии, или его репозиторий GitHub закрыт (тогда GitHub отвечает «404»). Репозиторий должен быть публичным, а сборка — успешной.",
 ]

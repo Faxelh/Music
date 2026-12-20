@@ -461,4 +461,8 @@
     <string name="fremote_download">Скачать FRemote (APK)</string>
     <string name="fremote_update">Обновить FRemote (APK)</string>
     <string name="fremote_page">FRemote на GitHub</string>
+    <string name="apps_not_found_title">Версия не найдена</string>
+    <string name="apps_not_found">У %1$s ещё нет опубликованной версии, или его репозиторий GitHub закрыт (тогда GitHub отвечает «404»). Репозиторий должен быть публичным, а сборка — успешной.</string>
+    <string name="apps_open_github">Открыть страницу GitHub</string>
+    <string name="apps_searching">Поиск последней версии…</string>
 </resources>

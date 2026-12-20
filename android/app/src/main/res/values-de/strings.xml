@@ -459,4 +459,8 @@
     <string name="fremote_download">FRemote laden (APK)</string>
     <string name="fremote_update">FRemote aktualisieren (APK)</string>
     <string name="fremote_page">FRemote auf GitHub</string>
+    <string name="apps_not_found_title">Keine Version gefunden</string>
+    <string name="apps_not_found">%1$s hat noch keine veröffentlichte Version, oder sein GitHub-Repository ist privat (GitHub antwortet dann mit „404“). Das Repository muss öffentlich sein und ein Build muss erfolgreich gewesen sein.</string>
+    <string name="apps_open_github">GitHub-Seite öffnen</string>
+    <string name="apps_searching">Neueste Version wird gesucht…</string>
 </resources>

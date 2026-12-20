@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-20T01:02",
+    "titre": "Nos applications : erreur 404 corrigée",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Nos applications : le bouton « Télécharger » de l'autre app ouvrait une adresse GitHub erronée (erreur 404). Corrigé."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : FRemote et l'autre app se téléchargent maintenant depuis leur toute dernière version publiée, au lieu d'une adresse qui pouvait donner « 404 ». Sur iPhone, FRemote s'ajoute aussi directement à SideStore."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Si aucune version n'est trouvée, un message explique pourquoi (dépôt privé ou aucun build réussi) et propose la page GitHub."
+      }
+    ]
+  },
+  {
     "date": "2026-12-20T10:00:00Z",
     "titre": "FRemote installable depuis « Nos applications »",
     "items": [

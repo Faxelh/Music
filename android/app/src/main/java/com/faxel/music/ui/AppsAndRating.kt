@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import com.faxel.music.R
 
 /** Les deux applications : celle-ci et sa sœur, à installer depuis GitHub (APK) ou SideStore (iPhone). */
@@ -28,7 +29,8 @@ object FaxelApps {
     const val ME = "Music"
     const val ME_REPO = "Faxelh/Music"
     const val OTHER = "Cinevo"
-    const val Cinevo = "Faxelh/OTHER_REPO"
+    const val OTHER_REPO = "Faxelh/Cinevo"
+    const val REMOTE_REPO = "Faxelh/fremote"
     const val FEEDBACK_MAIL = "kwadioh@gmail.com"
 
     fun releases(repo: String) = "https://github.com/$repo/releases"
@@ -37,6 +39,31 @@ object FaxelApps {
     fun open(context: Context, link: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
+
+    /**
+     * Dernier fichier publié (.apk, .ipa) dans les « Releases » GitHub. Les builds publient « android-N »,
+     * « ios-N » et « ios-source » séparément : « releases/latest/download/… » tombe souvent sur une version
+     * sans ce fichier (erreur 404). À appeler hors du fil principal.
+     */
+    fun latestAsset(repo: String, suffix: String): String? = runCatching {
+        val conn = java.net.URL("https://api.github.com/repos/$repo/releases?per_page=40").openConnection() as java.net.HttpURLConnection
+        conn.connectTimeout = 10_000; conn.readTimeout = 12_000
+        conn.setRequestProperty("Accept", "application/vnd.github+json")
+        try {
+            if (conn.responseCode != 200) return@runCatching null
+            val releases = org.json.JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
+            for (i in 0 until releases.length()) {
+                val release = releases.getJSONObject(i)
+                if (release.optBoolean("draft")) continue
+                val assets = release.optJSONArray("assets") ?: continue
+                for (j in 0 until assets.length()) {
+                    val asset = assets.getJSONObject(j)
+                    if (asset.optString("name").lowercase().endsWith(suffix)) return@runCatching asset.optString("browser_download_url").ifBlank { null }
+                }
+            }
+            null
+        } finally { conn.disconnect() }
+    }.getOrNull()
 
     fun version(context: Context): String = runCatching {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
@@ -49,6 +76,33 @@ object FaxelApps {
 fun OtherAppDialog(onClose: () -> Unit) {
     val context = LocalContext.current
     var copied by remember { mutableStateOf(false) }
+    var searching by remember { mutableStateOf<String?>(null) }
+    var notFound by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    // Télécharge le dernier APK publié ; sinon explique pourquoi et propose la page GitHub.
+    fun downloadLatest(repo: String, name: String) {
+        if (searching != null) return
+        searching = repo
+        scope.launch {
+            val link = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { FaxelApps.latestAsset(repo, ".apk") }
+            searching = null
+            if (link != null) FaxelApps.open(context, link) else notFound = name
+        }
+    }
+    notFound?.let { name ->
+        AlertDialog(
+            onDismissRequest = { notFound = null },
+            title = { Text(stringResource(R.string.apps_not_found_title)) },
+            text = { Text(stringResource(R.string.apps_not_found, name)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    FaxelApps.open(context, FaxelApps.releases(if (name == "FRemote") FaxelApps.REMOTE_REPO else FaxelApps.OTHER_REPO))
+                    notFound = null
+                }) { Text(stringResource(R.string.apps_open_github)) }
+            },
+            dismissButton = { TextButton(onClick = { notFound = null }) { Text(stringResource(R.string.close)) } },
+        )
+    }
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(stringResource(R.string.apps_title)) },
@@ -56,12 +110,15 @@ fun OtherAppDialog(onClose: () -> Unit) {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(FaxelApps.OTHER, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.apps_pitch))
-                Button(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.Cinevo)) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.apps_download_android))
+                Button(onClick = { downloadLatest(FaxelApps.OTHER_REPO, FaxelApps.OTHER) }, enabled = searching == null, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (searching == FaxelApps.OTHER_REPO) R.string.apps_searching else R.string.apps_download_android))
+                }
+                TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.OTHER_REPO)) }) {
+                    Text(stringResource(R.string.apps_open_github))
                 }
                 OutlinedButton(onClick = {
                     val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(FaxelApps.Cinevo)))
+                    clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(FaxelApps.OTHER_REPO)))
                     copied = true
                 }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(if (copied) R.string.apps_copied else R.string.apps_copy_ios))
@@ -77,11 +134,15 @@ fun OtherAppDialog(onClose: () -> Unit) {
                         Text(stringResource(R.string.fremote_open))
                     }
                 }
-                OutlinedButton(onClick = { FaxelApps.open(context, "https://github.com/Faxelh/fremote/releases/latest/download/FRemote.apk") },
+                OutlinedButton(onClick = { downloadLatest(FaxelApps.REMOTE_REPO, "FRemote") }, enabled = searching == null,
                     modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(if (launch != null) R.string.fremote_update else R.string.fremote_download))
+                    Text(stringResource(when {
+                        searching == FaxelApps.REMOTE_REPO -> R.string.apps_searching
+                        launch != null -> R.string.fremote_update
+                        else -> R.string.fremote_download
+                    }))
                 }
-                TextButton(onClick = { FaxelApps.open(context, "https://github.com/Faxelh/fremote/releases") }) {
+                TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.REMOTE_REPO)) }) {
                     Text(stringResource(R.string.fremote_page))
                 }
             }

@@ -1,12 +1,36 @@
 [
   {
-    "date": "2026-12-20T10:00:00Z",
+    "date": "2026-12-20T01:02",
     "titre": "Nouveautés du 20 décembre",
     "titre_en": "What's new on 20 December",
     "titre_es": "Novedades del 20 de diciembre",
     "titre_de": "Neu am 20. Dezember",
     "titre_ru": "Новое 20 декабря",
     "items": [
+      {
+        "plateforme": "android",
+        "texte": "Nos applications : le bouton « Télécharger » de l'autre app ouvrait une adresse GitHub erronée (erreur 404). Corrigé.",
+        "en": "Our apps: the other app's Download button opened a wrong GitHub address (404 error). Fixed.",
+        "es": "Nuestras apps: el botón Descargar de la otra app abría una dirección de GitHub errónea (error 404). Corregido.",
+        "de": "Unsere Apps: Die Download-Taste der anderen App öffnete eine falsche GitHub-Adresse (Fehler 404). Behoben.",
+        "ru": "Наши приложения: кнопка «Скачать» другого приложения открывала неверный адрес GitHub (ошибка 404). Исправлено."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : FRemote et l'autre app se téléchargent maintenant depuis leur toute dernière version publiée, au lieu d'une adresse qui pouvait donner « 404 ». Sur iPhone, FRemote s'ajoute aussi directement à SideStore.",
+        "en": "Our apps: FRemote and the other app now download from their latest published release instead of an address that could return “404”. On iPhone, FRemote can also be added straight to SideStore.",
+        "es": "Nuestras apps: FRemote y la otra app se descargan ahora desde su última versión publicada, en lugar de una dirección que podía dar «404». En iPhone, FRemote también se añade directamente a SideStore.",
+        "de": "Unsere Apps: FRemote und die andere App werden jetzt aus ihrer neuesten veröffentlichten Version geladen statt über eine Adresse, die „404“ liefern konnte. Auf dem iPhone lässt sich FRemote auch direkt zu SideStore hinzufügen.",
+        "ru": "Наши приложения: FRemote и другое приложение теперь скачиваются из последней опубликованной версии, а не по адресу, который мог давать «404». На iPhone FRemote также добавляется прямо в SideStore."
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Si aucune version n'est trouvée, un message explique pourquoi (dépôt privé ou aucun build réussi) et propose la page GitHub.",
+        "en": "If no release is found, a message explains why (private repository or no successful build) and offers the GitHub page.",
+        "es": "Si no se encuentra ninguna versión, un mensaje explica el motivo (repositorio privado o ninguna compilación correcta) y ofrece la página de GitHub.",
+        "de": "Wird keine Version gefunden, erklärt eine Meldung den Grund (privates Repository oder kein erfolgreicher Build) und bietet die GitHub-Seite an.",
+        "ru": "Если версия не найдена, сообщение объясняет причину (закрытый репозиторий или нет успешной сборки) и предлагает страницу GitHub."
+      },
       {
         "plateforme": "tous",
         "texte": "FRemote dans « Nos applications » (Réglages) : installez la télécommande Google TV / Android TV depuis l'app (APK sur Android, IPA pour SideStore sur iPhone). Sur Android, un bouton « Ouvrir FRemote » apparaît quand elle est déjà installée.",
