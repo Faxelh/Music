@@ -720,4 +720,5 @@ let EN: [String: String] = [
     "Aucune version trouvée": "No release found",
     "Ouvrir la page GitHub": "Open the GitHub page",
     "{app} n'a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.": "{app} has no published release yet, or its GitHub repository is private (GitHub then answers “404”). The repository must be public and a build must have succeeded.",
+    "Avec la source SideStore, FRemote s'installe et se met à jour tout seul. Au premier lancement, acceptez l'accès au réseau local.": "With the SideStore source, FRemote installs and updates itself. On first launch, allow local network access.",
 ]

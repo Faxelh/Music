@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-20T01:32",
+    "titre": "FRemote : source SideStore",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : FRemote a maintenant sa source SideStore (ajout en un toucher ou adresse à copier). Il s'installe et se met à jour tout seul, comme l'autre app."
+      }
+    ]
+  },
+  {
     "date": "2026-12-20T01:02",
     "titre": "Nos applications : erreur 404 corrigée",
     "items": [

@@ -76,6 +76,7 @@ object FaxelApps {
 fun OtherAppDialog(onClose: () -> Unit) {
     val context = LocalContext.current
     var copied by remember { mutableStateOf(false) }
+    var remoteCopied by remember { mutableStateOf(false) }
     var searching by remember { mutableStateOf<String?>(null) }
     var notFound by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -141,6 +142,14 @@ fun OtherAppDialog(onClose: () -> Unit) {
                         launch != null -> R.string.fremote_update
                         else -> R.string.fremote_download
                     }))
+                }
+                // Source SideStore de FRemote pour l'iPhone (installation et mises à jour automatiques).
+                OutlinedButton(onClick = {
+                    val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(FaxelApps.REMOTE_REPO)))
+                    remoteCopied = true
+                }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (remoteCopied) R.string.apps_copied else R.string.apps_copy_ios))
                 }
                 TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.REMOTE_REPO)) }) {
                     Text(stringResource(R.string.fremote_page))

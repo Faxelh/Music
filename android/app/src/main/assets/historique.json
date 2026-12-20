@@ -1,12 +1,20 @@
 [
   {
-    "date": "2026-12-20T01:02",
+    "date": "2026-12-20T01:32",
     "titre": "Nouveautés du 20 décembre",
     "titre_en": "What's new on 20 December",
     "titre_es": "Novedades del 20 de diciembre",
     "titre_de": "Neu am 20. Dezember",
     "titre_ru": "Новое 20 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : FRemote a maintenant sa source SideStore (ajout en un toucher ou adresse à copier). Il s'installe et se met à jour tout seul, comme l'autre app.",
+        "en": "Our apps: FRemote now has its SideStore source (one-tap add or address to copy). It installs and updates itself, like the other app.",
+        "es": "Nuestras apps: FRemote tiene ahora su fuente de SideStore (añadir con un toque o dirección para copiar). Se instala y se actualiza solo, como la otra app.",
+        "de": "Unsere Apps: FRemote hat jetzt seine SideStore-Quelle (Hinzufügen mit einem Tippen oder Adresse zum Kopieren). Es installiert und aktualisiert sich selbst, wie die andere App.",
+        "ru": "Наши приложения: у FRemote теперь есть источник SideStore (добавление одним касанием или адрес для копирования). Он сам устанавливается и обновляется, как и другое приложение."
+      },
       {
         "plateforme": "android",
         "texte": "Nos applications : le bouton « Télécharger » de l'autre app ouvrait une adresse GitHub erronée (erreur 404). Corrigé.",

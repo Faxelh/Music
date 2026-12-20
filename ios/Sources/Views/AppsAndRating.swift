@@ -49,6 +49,7 @@ enum ReleaseFinder {
 struct OtherAppView: View {
     @Environment(\.openURL) private var openURL
     @State private var copied = false
+    @State private var remoteCopied = false
     @State private var searching: String?
     @State private var notFound: String?
 
@@ -140,6 +141,12 @@ struct OtherAppView: View {
                     Label(L("Ajouter FRemote à SideStore"), systemImage: "plus.app.fill")
                 }
                 Button {
+                    UIPasteboard.general.string = FaxelApps.source(FaxelApps.remoteRepo)
+                    remoteCopied = true
+                } label: {
+                    Label(remoteCopied ? L("Adresse copiée") : L("Copier l'adresse de la source"), systemImage: remoteCopied ? "checkmark.circle.fill" : "doc.on.doc")
+                }
+                Button {
                     downloadLatest(repo: FaxelApps.remoteRepo, name: "FRemote")
                 } label: {
                     Label(searching == FaxelApps.remoteRepo ? L("Recherche de la dernière version…") : L("Télécharger FRemote (iPhone)"), systemImage: "arrow.down.circle.fill")
@@ -151,7 +158,7 @@ struct OtherAppView: View {
                     Label(L("Page GitHub de FRemote"), systemImage: "safari")
                 }
             } footer: {
-                Text(L("Après le téléchargement, ouvrez FRemote.ipa avec SideStore (Partager › SideStore) ou Sideloadly. Au premier lancement, acceptez l'accès au réseau local."))
+                Text(L("Avec la source SideStore, FRemote s'installe et se met à jour tout seul. Au premier lancement, acceptez l'accès au réseau local."))
             }
         }
         .alert(L("Aucune version trouvée"), isPresented: Binding(get: { notFound != nil }, set: { if !$0 { notFound = nil } })) {
