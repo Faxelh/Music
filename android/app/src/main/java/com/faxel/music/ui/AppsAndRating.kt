@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Star
@@ -52,7 +53,7 @@ fun OtherAppDialog(onClose: () -> Unit) {
         onDismissRequest = onClose,
         title = { Text(stringResource(R.string.apps_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(FaxelApps.OTHER, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.apps_pitch))
                 Button(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.Cinevo)) }, modifier = Modifier.fillMaxWidth()) {
@@ -66,6 +67,23 @@ fun OtherAppDialog(onClose: () -> Unit) {
                     Text(stringResource(if (copied) R.string.apps_copied else R.string.apps_copy_ios))
                 }
                 Text(stringResource(R.string.apps_hint), fontSize = 12.sp, color = Color.Gray)
+                // FRemote : télécommande Google TV / Android TV, du même auteur.
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                Text("FRemote", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.fremote_pitch))
+                val launch = remember { context.packageManager.getLaunchIntentForPackage("com.faxel.fremote") }
+                if (launch != null) {
+                    Button(onClick = { runCatching { context.startActivity(launch) } }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.fremote_open))
+                    }
+                }
+                OutlinedButton(onClick = { FaxelApps.open(context, "https://github.com/Faxelh/fremote/releases/latest/download/FRemote.apk") },
+                    modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (launch != null) R.string.fremote_update else R.string.fremote_download))
+                }
+                TextButton(onClick = { FaxelApps.open(context, "https://github.com/Faxelh/fremote/releases") }) {
+                    Text(stringResource(R.string.fremote_page))
+                }
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },

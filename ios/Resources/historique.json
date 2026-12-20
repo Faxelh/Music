@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-20T10:00:00Z",
+    "titre": "Nouveautés du 20 décembre",
+    "titre_en": "What's new on 20 December",
+    "titre_es": "Novedades del 20 de diciembre",
+    "titre_de": "Neu am 20. Dezember",
+    "titre_ru": "Новое 20 декабря",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "FRemote dans « Nos applications » (Réglages) : installez la télécommande Google TV / Android TV depuis l'app (APK sur Android, IPA pour SideStore sur iPhone). Sur Android, un bouton « Ouvrir FRemote » apparaît quand elle est déjà installée.",
+        "en": "FRemote in “Our apps” (Settings): install the Google TV / Android TV remote from the app (APK on Android, IPA for SideStore on iPhone). On Android, an “Open FRemote” button appears when it's already installed.",
+        "es": "FRemote en «Nuestras apps» (Ajustes): instala el mando de Google TV / Android TV desde la app (APK en Android, IPA para SideStore en iPhone). En Android aparece «Abrir FRemote» si ya está instalada.",
+        "de": "FRemote unter „Unsere Apps“ (Einstellungen): Installiere die Fernbedienung für Google TV / Android TV direkt aus der App (APK auf Android, IPA für SideStore auf dem iPhone). Auf Android erscheint „FRemote öffnen“, wenn sie schon installiert ist.",
+        "ru": "FRemote в разделе «Наши приложения» (Настройки): установите пульт для Google TV / Android TV прямо из приложения (APK на Android, IPA для SideStore на iPhone). На Android, если FRemote уже установлен, появится кнопка «Открыть FRemote»."
+      }
+    ]
+  },
+  {
     "date": "2026-12-19T23:40:00Z",
     "titre": "Nouveautés du 19 décembre",
     "titre_en": "What's new on 19 December",

@@ -454,4 +454,9 @@
     <string name="close">Cerrar</string>
     <string name="apps_pitch">Tus vídeos y series sin conexión: descargas, subtítulos IA, doblaje y más.</string>
     <string name="soft_transitions">Transiciones suaves entre canciones</string>
+    <string name="fremote_pitch">Mando para Google TV y Android TV: cruceta, teclado, panel táctil, lanzador de apps y widget. Nada que instalar en la tele.</string>
+    <string name="fremote_open">Abrir FRemote</string>
+    <string name="fremote_download">Descargar FRemote (APK)</string>
+    <string name="fremote_update">Actualizar FRemote (APK)</string>
+    <string name="fremote_page">FRemote en GitHub</string>
 </resources>

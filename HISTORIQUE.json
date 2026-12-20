@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-20T10:00:00Z",
+    "titre": "FRemote installable depuis « Nos applications »",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "FRemote dans « Nos applications » (Réglages) : installez la télécommande Google TV / Android TV depuis l'app (APK sur Android, IPA pour SideStore sur iPhone). Sur Android, un bouton « Ouvrir FRemote » apparaît quand elle est déjà installée."
+      }
+    ]
+  },
+  {
     "date": "2026-12-19T23:40:00Z",
     "titre": "Visible sur Google TV / Android TV (bannière, lanceur TV)",
     "items": [

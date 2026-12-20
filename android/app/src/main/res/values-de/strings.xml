@@ -454,4 +454,9 @@
     <string name="close">Schließen</string>
     <string name="apps_pitch">Deine Videos und Serien offline: Downloads, KI-Untertitel, Synchronisation und mehr.</string>
     <string name="soft_transitions">Sanfte Übergänge zwischen Titeln</string>
+    <string name="fremote_pitch">Fernbedienung für Google TV und Android TV: Steuerkreuz, Tastatur, Touchpad, App-Starter und Widget. Nichts auf dem Fernseher zu installieren.</string>
+    <string name="fremote_open">FRemote öffnen</string>
+    <string name="fremote_download">FRemote laden (APK)</string>
+    <string name="fremote_update">FRemote aktualisieren (APK)</string>
+    <string name="fremote_page">FRemote auf GitHub</string>
 </resources>

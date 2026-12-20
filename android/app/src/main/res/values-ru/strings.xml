@@ -456,4 +456,9 @@
     <string name="close">Закрыть</string>
     <string name="apps_pitch">Ваши видео и сериалы офлайн: загрузка, ИИ-субтитры, дубляж и многое другое.</string>
     <string name="soft_transitions">Плавные переходы между треками</string>
+    <string name="fremote_pitch">Пульт для Google TV и Android TV: крестовина, клавиатура, тачпад, запуск приложений и виджет. На телевизор ничего ставить не нужно.</string>
+    <string name="fremote_open">Открыть FRemote</string>
+    <string name="fremote_download">Скачать FRemote (APK)</string>
+    <string name="fremote_update">Обновить FRemote (APK)</string>
+    <string name="fremote_page">FRemote на GitHub</string>
 </resources>

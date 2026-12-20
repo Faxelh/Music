@@ -454,4 +454,9 @@
     <string name="close">Close</string>
     <string name="apps_pitch">Your videos and series offline: downloads, AI subtitles, dubbing and more.</string>
     <string name="soft_transitions">Smooth transitions between songs</string>
+    <string name="fremote_pitch">Google TV and Android TV remote: D-pad, keyboard, touchpad, app launcher and widget. Nothing to install on the TV.</string>
+    <string name="fremote_open">Open FRemote</string>
+    <string name="fremote_download">Download FRemote (APK)</string>
+    <string name="fremote_update">Update FRemote (APK)</string>
+    <string name="fremote_page">FRemote on GitHub</string>
 </resources>

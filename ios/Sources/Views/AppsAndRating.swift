@@ -71,6 +71,34 @@ struct OtherAppView: View {
             } footer: {
                 Text(L("Dans SideStore : Sources › + puis collez l'adresse. L'app se met ensuite à jour toute seule."))
             }
+
+            // FRemote : télécommande Google TV / Android TV, du même auteur.
+            Section {
+                HStack(spacing: 14) {
+                    Image(systemName: "av.remote.fill")
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundColor(.white)
+                        .frame(width: 64, height: 64)
+                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(LinearGradient(colors: [Color.orange, Color.red], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("FRemote").font(.ui(size: 20, weight: .bold))
+                        Text(L("Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d'apps. Rien à installer sur la télé.")).font(.ui(size: 14)).foregroundColor(.secondary)
+                    }
+                }
+                .padding(.vertical, 6)
+                Button {
+                    if let url = URL(string: "https://github.com/Faxelh/fremote/releases/latest/download/FRemote.ipa") { openURL(url) }
+                } label: {
+                    Label(L("Télécharger FRemote (iPhone)"), systemImage: "arrow.down.circle.fill")
+                }
+                Button {
+                    if let url = URL(string: "https://github.com/Faxelh/fremote/releases") { openURL(url) }
+                } label: {
+                    Label(L("Page GitHub de FRemote"), systemImage: "safari")
+                }
+            } footer: {
+                Text(L("Après le téléchargement, ouvrez FRemote.ipa avec SideStore (Partager › SideStore) ou Sideloadly. Au premier lancement, acceptez l'accès au réseau local."))
+            }
         }
         .navigationTitle(L("Nos applications"))
         .navigationBarTitleDisplayMode(.inline)

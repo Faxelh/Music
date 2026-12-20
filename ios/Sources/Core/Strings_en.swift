@@ -709,4 +709,8 @@ let EN: [String: String] = [
     "Partager mon avis": "Share my review",
     "Évaluer l'application": "Rate the app",
     "Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.": "Your videos and series offline: downloads, AI subtitles, dubbing and more.",
+    "Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d'apps. Rien à installer sur la télé.": "Google TV and Android TV remote: D-pad, keyboard, touchpad, app launcher. Nothing to install on the TV.",
+    "Télécharger FRemote (iPhone)": "Download FRemote (iPhone)",
+    "Page GitHub de FRemote": "FRemote on GitHub",
+    "Après le téléchargement, ouvrez FRemote.ipa avec SideStore (Partager › SideStore) ou Sideloadly. Au premier lancement, acceptez l'accès au réseau local.": "After downloading, open FRemote.ipa with SideStore (Share › SideStore) or Sideloadly. On first launch, allow local network access.",
 ]

@@ -21,6 +21,11 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
+    <!-- Savoir si FRemote est installé (bouton « Ouvrir FRemote »). -->
+    <queries>
+        <package android:name="com.faxel.fremote" />
+    </queries>
+
     <application
         android:name=".MusicApplication"
         android:allowBackup="true"

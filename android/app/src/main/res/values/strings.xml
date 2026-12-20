@@ -456,4 +456,9 @@
     <string name="close">Fermer</string>
     <string name="apps_pitch">Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.</string>
     <string name="soft_transitions">Transitions douces entre les morceaux</string>
+    <string name="fremote_pitch">Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d’apps et widget. Rien à installer sur la télé.</string>
+    <string name="fremote_open">Ouvrir FRemote</string>
+    <string name="fremote_download">Télécharger FRemote (APK)</string>
+    <string name="fremote_update">Mettre à jour FRemote (APK)</string>
+    <string name="fremote_page">Page GitHub de FRemote</string>
 </resources>
