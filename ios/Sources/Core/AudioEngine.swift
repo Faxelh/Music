@@ -211,6 +211,11 @@ final class AudioEngine: NSObject, ObservableObject {
     private var original: [Song] = []
     private var ticker: Timer?
     private var recoveryFailures = 0
+    /// Un appel (WhatsApp, téléphone, FaceTime…) occupe le son : on ne relance pas le moteur en boucle.
+    private var interruptedNow = false
+    /// Relances récentes du moteur : au-delà de 3 en 10 s, on s'arrête proprement (sinon le bouton
+    /// lecture/pause clignote sans fin et la musique reste bloquée).
+    private var recoveryTimes: [Date] = []
     /// Le moteur doit être relancé proprement à la prochaine lecture (app passée en arrière-plan,
     /// interruption…) : iOS peut le laisser « en marche » sans plus produire de son.
     private var needsRestart = false
@@ -331,6 +336,8 @@ final class AudioEngine: NSObject, ObservableObject {
 
     func resume() {
         guard current != nil else { return }
+        // Lecture demandée : iOS n'envoie pas toujours « fin d'interruption » après un appel.
+        interruptedNow = false
         guard file != nil else {
             load(play: true, at: pausedTime)
             return
@@ -912,9 +919,12 @@ final class AudioEngine: NSObject, ObservableObject {
                    AVAudioSession.InterruptionReason(rawValue: reasonRaw) == .appWasSuspended {
                     return
                 }
+                self.interruptedNow = true
                 self.resumeAfterInterruption = self.isPlaying
                 if self.isPlaying { self.pause() }
             } else {
+                self.interruptedNow = false
+                self.recoveryTimes = []
                 let options = AVAudioSession.InterruptionOptions(
                     rawValue: info[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
                 // On ne relance que si la musique jouait avant l'appel (pas si vous l'aviez mise en pause).
@@ -959,6 +969,22 @@ final class AudioEngine: NSObject, ObservableObject {
         schedule(from: AVAudioFramePosition(time * file.processingFormat.sampleRate))
         pausedTime = time
         currentTime = time
+        if resume {
+            let now = Date()
+            recoveryTimes = recoveryTimes.filter { now.timeIntervalSince($0) < 10 } + [now]
+            // Appel en cours, ou relances en boucle : pause propre, à la bonne position.
+            if interruptedNow || recoveryTimes.count > 3 {
+                AudioLog.add(interruptedNow ? "Son occupé par un appel : pause" : "Relances en boucle évitées : pause")
+                if interruptedNow { resumeAfterInterruption = true }
+                recoveryTimes = []
+                isPlaying = false
+                needsRestart = true
+                stopClock()
+                updateNowPlaying()
+                saveState()
+                return
+            }
+        }
         guard resume else {
             updateNowPlaying()
             return

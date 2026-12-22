@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-22T07:15:00Z",
+    "titre": "Lecteur audio : fin du clignotement lecture/pause",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Relances du moteur audio limitées (3 en 10 s) et suspendues pendant un appel : plus de boucle lecture/pause."
+      }
+    ]
+  },
+  {
     "date": "2026-12-20T11:18:00Z",
     "titre": "Historique : dates du jour lisibles",
     "items": [
