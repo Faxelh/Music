@@ -1,110 +1,110 @@
+<p align="center"><img src="assets/music.png" width="108" alt="Icône de Music"></p>
+
 # Music 🎶
 
-**Music** est un lecteur de musique pour **iPhone et Android**, en français : bibliothèque, lecteur complet, égaliseur, paroles, playlists et mix automatiques. Un seul dépôt sert les deux plateformes.
+**Music** lit la musique qui est dans votre téléphone, sur **iPhone et Android** : une bibliothèque soignée, un lecteur complet et des mix qui se font tout seuls.
+
+Gratuit, sans publicité, sans compte à créer. En français, anglais, espagnol, allemand et russe.
+
+| Appareil | Fichier | Installation |
+|---|---|---|
+| 🍎 iPhone | `Music.ipa` | [Avec SideStore](#-iphone-ios-16-ou-plus) |
+| 🤖 Android et Google TV | `Music.apk` | [Directement sur le téléphone](#-android-8-ou-plus-téléphone-tablette-et-google-tv) |
+
+Tous les fichiers sont dans les [**Releases**](https://github.com/Faxelh/Music/releases).
 
 ## ✨ Fonctionnalités
 
-### 📚 Bibliothèque et playlists
-- Bibliothèque musicale, albums et artistes
-- Playlists, file d'attente et favoris
-- **Sélection multiple** : bouton « Sélectionner » ou appui long, puis « Tout sélectionner »
-- Actions groupées : exporter vers Fichiers ou un dossier, partager, ajouter à une playlist, à la file ou aux favoris, supprimer
+### 📚 Bibliothèque
+
+- Morceaux, albums, artistes, favoris et playlists
+- Sélection multiple pour partager, exporter, ranger ou supprimer d'un coup
+- Pochettes et artistes complétés d'après le nom du fichier
 
 ### 🧭 Découvrir
-- Mix automatiques : favoris, en boucle, nouveautés, à redécouvrir, jamais écoutés, express, grand format
-- Radios sans fin autour d'un titre, artiste du jour, album à réécouter
-- Parcours par décennies et par genres
-- **Statistiques d'écoute** : minutes de la semaine, nombre d'écoutes, jours d'affilée, artiste et titre n°1
+
+- Mix automatiques : favoris, en boucle, nouveautés, à redécouvrir, jamais écoutés
+- Radio sans fin autour d'un titre, parcours par genres et par décennies
+- Statistiques d'écoute : minutes de la semaine, jours d'affilée, artiste et titre préférés
 
 ### 🎧 Lecteur
-- Double-toucher la pochette pour ajouter aux favoris
-- **Vitesse et tonalité** réglables (de −6 à +6 demi-tons, idéal pour chanter)
-- **Boucle A–B** pour répéter un passage
-- Radio du morceau en cours et fiche d'informations (format, qualité, nombre d'écoutes…)
-- Minuteur « fin du morceau » avec baisse douce du son avant la pause
-- Fondu doux à la pause et à la reprise
-- Égaliseur et paroles
 
-### ⚙️ Réglages
-- Nom de l'application modifiable
-- Icône personnalisée sur l'écran d'accueil
-- Historique des nouveautés et liste des correctifs à chaque mise à jour
-- Journal du lecteur pour diagnostiquer un problème (iPhone)
+- Égaliseur, vitesse et tonalité, boucle A-B, fondu entre les morceaux
+- **Paroles synchronisées**, avec réglage du décalage, et mode karaoké
+- Pochettes et visualiseurs animés au choix
+- Minuteur, mode voiture, commandes sur l'écran verrouillé
+- Extrait d'un morceau en **sonnerie**
+
+### ⚙️ À votre goût
+
+- Thème, couleurs, police, taille du texte, nom et icône de l'application
+
+Certaines fonctions dépendent de l'appareil : l'historique des nouveautés, dans l'app, précise à chaque fois lequel est concerné.
 
 ## 📲 Installation
 
-Music n'est pas sur l'App Store ni sur le Play Store : on l'installe soi-même avec un fichier d'installation, à télécharger dans les [**Releases**](https://github.com/Faxelh/Music/releases) du dépôt.
+Music n'est ni sur l'App Store, ni sur le Play Store : on l'installe soi-même. Les mises à jour suivantes se proposent toutes seules dans l'application.
 
-### 🤖 Android
+### 🤖 Android (8 ou plus, téléphone, tablette et Google TV)
 
-1. Sur votre téléphone, ouvrez la page [**Releases**](https://github.com/Faxelh/Music/releases) et téléchargez le fichier **`.apk`** de la dernière version.
-2. Ouvrez le fichier téléchargé (depuis la notification ou l'app *Fichiers*).
-3. Si Android demande une autorisation, activez **« Autoriser depuis cette source »** pour votre navigateur ou votre gestionnaire de fichiers, puis revenez en arrière.
-4. Touchez **Installer**. Si Play Protect affiche un avertissement, choisissez **« Installer quand même »**.
-5. Ouvrez **Music** : c'est prêt.
+1. Sur le téléphone, ouvrez les [**Releases**](https://github.com/Faxelh/Music/releases) et téléchargez **`Music.apk`** depuis la version `android-…` la plus récente.
+2. Ouvrez le fichier. Si Android le demande, activez **Autoriser depuis cette source**, puis revenez en arrière.
+3. Touchez **Installer**. Si Play Protect affiche un avertissement, choisissez **Installer quand même** : l'app n'est pas sur le Play Store, Google ne la connaît donc pas.
 
-L'application est compatible téléphones et tablettes.
+### 🍎 iPhone (iOS 16 ou plus)
 
-### 🍎 iPhone
+**Le plus simple : SideStore**, qui installe Music, le met à jour et le renouvelle sans ordinateur. Dans SideStore, ouvrez **Sources**, touchez **+** et collez cette adresse :
 
-Il faut un ordinateur (Windows ou Mac) pour la première installation, avec **Sideloadly**.
+```
+https://github.com/Faxelh/Music/releases/download/ios-source/source.json
+```
 
-1. Téléchargez le fichier **`.ipa`** de la dernière version dans les [**Releases**](https://github.com/Faxelh/Music/releases).
-2. Installez [**Sideloadly**](https://sideloadly.io/) sur votre ordinateur.
-   *Sous Windows, installez aussi iTunes et iCloud depuis le site d'Apple (pas depuis le Microsoft Store).*
-3. Branchez votre iPhone avec un câble et touchez **Se fier** sur l'iPhone si la question s'affiche.
-4. Ouvrez Sideloadly, glissez le fichier `.ipa` dans la fenêtre et saisissez votre identifiant Apple.
-5. Cliquez sur **Start** et attendez la fin de l'installation.
-6. Sur l'iPhone, allez dans **Réglages › Général › VPN et gestion de l'appareil**, touchez votre identifiant Apple puis **Faire confiance**.
-7. Sur iOS 16 ou plus récent, activez aussi **Réglages › Confidentialité et sécurité › Mode développeur**, puis redémarrez l'iPhone.
-8. Ouvrez **Music**.
+Installez ensuite Music depuis **Browse**. Vous n'avez pas encore SideStore ? Suivez le [guide d'installation](docs/INSTALLATION-SIDESTORE.md) : il faut un PC Windows une seule fois.
 
-> ⚠️ Avec un identifiant Apple gratuit, l'app expire au bout de **7 jours** : il faut la réinstaller avec Sideloadly. Pour éviter cela, utilisez **SideStore** ou **AltStore**, qui renouvellent l'app automatiquement.
+<details>
+<summary>Autre méthode : Sideloadly, avec un ordinateur</summary>
 
-### ✅ Vérifier que ça marche
+1. Téléchargez **`Music.ipa`** depuis la version `ios-…` la plus récente des [Releases](https://github.com/Faxelh/Music/releases).
+2. Installez [Sideloadly](https://sideloadly.io/) sur l'ordinateur. Sous Windows, installez aussi iTunes et iCloud depuis le site d'Apple, pas depuis le Microsoft Store.
+3. Branchez l'iPhone et touchez **Se fier**.
+4. Glissez le fichier `.ipa` dans Sideloadly, saisissez votre identifiant Apple, puis cliquez sur **Start**.
+5. Sur l'iPhone : **Réglages › Général › VPN et gestion de l'appareil**, touchez votre identifiant, puis **Faire confiance**.
+6. Activez **Réglages › Confidentialité et sécurité › Mode développeur**, puis redémarrez l'iPhone.
 
-Allez dans **Réglages** de l'application : le numéro de version s'affiche (par exemple `2026.10.3`).
+</details>
 
-## 🔄 Mises à jour
-
-Après la première installation, l'application vérifie elle-même les nouvelles versions et vous propose de mettre à jour :
-
-- **Android** : l'APK se télécharge et s'installe depuis l'application.
-- **iPhone** : mise à jour via SideStore / AltStore, ou en réinstallant le nouvel IPA avec Sideloadly.
+> Avec un identifiant Apple gratuit, une app installée soi-même expire au bout de **7 jours**. SideStore la renouvelle tout seul ; avec Sideloadly, il faut la réinstaller.
 
 ## 🔢 Versions
 
-Numérotation automatique **Année.Mois.N** : `2026.10.3` correspond à la 3e mise à jour d'octobre 2026.
-Le détail de chaque version est dans [`HISTORIQUE.json`](HISTORIQUE.json).
+Les numéros suivent la forme **année.mois.numéro** : `26.12.188` est la mise à jour n° 188 de décembre 2026. Le numéro installé s'affiche dans **Réglages**.
+
+- Ce qui change pour vous : **Réglages › Historique des nouveautés**, dans l'application.
+- Le journal technique : [`HISTORIQUE.json`](HISTORIQUE.json).
 
 ## 📁 Structure du dépôt
 
 ```
-├── android/            Application Android
-├── ios/                Application iPhone
-├── assets/             Ressources
-├── .github/workflows/  Compilation automatique
-├── HISTORIQUE.json     Historique des nouveautés
-└── VERSION             Numéro de version
+├── ios/                Application iPhone (Swift, SwiftUI)
+├── android/            Application Android (Kotlin, Jetpack Compose)
+├── docs/               Guide SideStore
+├── assets/             Icônes
+├── .github/workflows/  Compilation et publication automatiques
+└── HISTORIQUE.json     Journal technique
 ```
 
+Chaque modification envoyée sur `main` est compilée par GitHub Actions, puis publiée dans les Releases. Aucun Mac n'est nécessaire.
+
+## 🚀 Mes autres projets
+
+| Projet | Description | Appareils |
+|---|---|---|
+| 🎬 [**Cinevo**](https://github.com/Faxelh/Cinevo) | Téléchargement de vidéos et de sons, lecteur avec sous-titres, navigateur intégré | iPhone · Android · Windows |
+| 📺 [**Fremote**](https://github.com/Faxelh/fremote) | Télécommande Google TV / Android TV, avec clavier et envoi de vidéos vers la télé | iPhone · Android |
+| 💻 [**Nyx Downloader**](https://github.com/Faxelh/Nyx-Downloader-3.0.0) | Téléchargement de vidéos et de sons, avec convertisseur MP3 et MP4 | Windows |
+
 ## 👤 Auteur
-Créé par **Faxel Kwadio** — [@Faxelh](https://github.com/Faxelh)
-Développeur autodidacte, je crée des applications utiles pour mon quotidien et celui des autres.
 
-## 🚀 Mes projets
-| Projet | Description |
-|---|---|
-| [**Cinevo**](https://github.com/Faxelh/Cinevo) | Application iPhone et Android : navigateur avec téléchargement intégré, lecteur vidéo/audio, bibliothèque |
+Créé par **Faxel Kwadio** ([@Faxelh](https://github.com/Faxelh)), développeur autodidacte : je crée des applications utiles pour mon quotidien et celui des autres.
 
-## 🛠️ Technologies
-![Swift](https://img.shields.io/badge/Swift-FA7343?style=flat&logo=swift&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat&logo=django&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
-
-## Deux historiques
-
-- `HISTORIQUE.json` (racine) : journal **technique**, tout ce qui a été touché, par le développeur.
-- `ios/Resources/historique.json` et `android/app/src/main/assets/historique.json` : historique **affiché dans l'app**, en langage clair, seulement ce que l'utilisateur voit changer.
+Un problème, une idée ? **Réglages › Évaluer l'application**, ou une [issue](https://github.com/Faxelh/Music/issues).
