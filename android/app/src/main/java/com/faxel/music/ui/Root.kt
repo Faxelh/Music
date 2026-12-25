@@ -218,6 +218,7 @@ fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
         }
     }
     com.faxel.music.update.UpdateCheck()
+    SeasonWishes(busy = playerOpen)
 }
 
 @Composable

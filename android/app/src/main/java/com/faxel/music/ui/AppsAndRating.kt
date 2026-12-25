@@ -6,31 +6,38 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.launch
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.faxel.music.R
 
-/** Les deux applications : celle-ci et sa sœur, à installer depuis GitHub (APK) ou SideStore (iPhone). */
+/** Les applications de Faxel, à installer depuis GitHub (APK) ou SideStore (iPhone). */
 object FaxelApps {
     const val ME = "Music"
     const val ME_REPO = "Faxelh/Music"
-    const val OTHER = "Cinevo"
-    const val OTHER_REPO = "Faxelh/Cinevo"
-    const val REMOTE_REPO = "Faxelh/fremote"
     const val FEEDBACK_MAIL = "kwadioh@gmail.com"
 
     fun releases(repo: String) = "https://github.com/$repo/releases"
@@ -40,14 +47,41 @@ object FaxelApps {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
+    /** Toutes les applications de Faxel, par ordre alphabétique. */
+    val catalog = listOf(
+        CatalogApp("Cinevo", "Faxelh/Cinevo", "com.faxel.app", R.drawable.app_cinevo, R.string.cinevo_pitch, "iPhone · Android · Windows"),
+        CatalogApp("Fremote", "Faxelh/fremote", "com.faxel.fremote", R.drawable.app_fremote, R.string.fremote_pitch, "iPhone · Android"),
+        CatalogApp("Music", "Faxelh/Music", "com.faxel.music", R.drawable.app_music, R.string.music_pitch, "iPhone · Android"),
+        CatalogApp("Nyx Downloader", "Faxelh/Nyx-Downloader-3.0.0", null, null, R.string.nyx_pitch, "Windows"),
+    )
+
+    /** Versions publiées, demandées à GitHub une fois par heure au plus. */
+    val published = mutableStateMapOf<String, Published>()
+    var loading by mutableStateOf(false)
+        private set
+    private var asked = 0L
+
+    /** À appeler hors du fil principal. */
+    fun refresh() {
+        if (loading || System.currentTimeMillis() - asked < 3_600_000L) return
+        loading = true
+        for (app in catalog) {
+            if (app.isMe) continue
+            latest(app.repo, if (app.pack != null) ".apk" else ".exe")?.let { published[app.repo] = it }
+        }
+        if (published.isNotEmpty()) asked = System.currentTimeMillis()
+        loading = false
+    }
+
     /**
-     * Dernier fichier publié (.apk, .ipa) dans les « Releases » GitHub. Les builds publient « android-N »,
+     * Dernier fichier publié (.apk, .exe) dans les « Releases » GitHub. Les builds publient « android-N »,
      * « ios-N » et « ios-source » séparément : « releases/latest/download/… » tombe souvent sur une version
-     * sans ce fichier (erreur 404). À appeler hors du fil principal.
+     * sans ce fichier (erreur 404).
      */
-    fun latestAsset(repo: String, suffix: String): String? = runCatching {
+    private fun latest(repo: String, suffix: String): Published? = runCatching {
         val conn = java.net.URL("https://api.github.com/repos/$repo/releases?per_page=40").openConnection() as java.net.HttpURLConnection
-        conn.connectTimeout = 10_000; conn.readTimeout = 12_000
+        conn.connectTimeout = 10_000
+        conn.readTimeout = 12_000
         conn.setRequestProperty("Accept", "application/vnd.github+json")
         try {
             if (conn.responseCode != 200) return@runCatching null
@@ -58,11 +92,16 @@ object FaxelApps {
                 val assets = release.optJSONArray("assets") ?: continue
                 for (j in 0 until assets.length()) {
                     val asset = assets.getJSONObject(j)
-                    if (asset.optString("name").lowercase().endsWith(suffix)) return@runCatching asset.optString("browser_download_url").ifBlank { null }
+                    val link = asset.optString("browser_download_url")
+                    if (link.isNotBlank() && asset.optString("name").lowercase().endsWith(suffix)) {
+                        return@runCatching Published(release.optString("name").trim().substringAfterLast(' '), link)
+                    }
                 }
             }
             null
-        } finally { conn.disconnect() }
+        } finally {
+            conn.disconnect()
+        }
     }.getOrNull()
 
     fun version(context: Context): String = runCatching {
@@ -71,100 +110,145 @@ object FaxelApps {
     }.getOrDefault("?")
 }
 
-/** « Nos applications » : installer l'autre app. */
+/** Une application de Faxel, telle qu'elle est présentée dans « Nos applications ». */
+class CatalogApp(val name: String, val repo: String, val pack: String?, val icon: Int?, val pitch: Int, val platforms: String) {
+    val isMe: Boolean get() = repo == FaxelApps.ME_REPO
+    val page: String get() = "https://github.com/$repo"
+
+    /** Version installée sur ce téléphone, ou null. */
+    fun installed(context: Context): String? = pack?.let {
+        runCatching { context.packageManager.getPackageInfo(it, 0).versionName }.getOrNull()
+    }
+}
+
+/** Dernière version publiée : son numéro (dernier mot du titre) et son fichier. */
+class Published(val version: String, val link: String)
+
+/** « Nos applications » : toutes les apps de Faxel, avec de quoi les ouvrir, les installer ou les mettre à jour. */
 @Composable
 fun OtherAppDialog(onClose: () -> Unit) {
     val context = LocalContext.current
-    var copied by remember { mutableStateOf(false) }
-    var remoteCopied by remember { mutableStateOf(false) }
-    var searching by remember { mutableStateOf<String?>(null) }
-    var notFound by remember { mutableStateOf<String?>(null) }
-    val scope = rememberCoroutineScope()
-    // Télécharge le dernier APK publié ; sinon explique pourquoi et propose la page GitHub.
-    fun downloadLatest(repo: String, name: String) {
-        if (searching != null) return
-        searching = repo
-        scope.launch {
-            val link = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { FaxelApps.latestAsset(repo, ".apk") }
-            searching = null
-            if (link != null) FaxelApps.open(context, link) else notFound = name
-        }
+    var notFound by remember { mutableStateOf<CatalogApp?>(null) }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { FaxelApps.refresh() }
     }
-    notFound?.let { name ->
+    notFound?.let { app ->
         AlertDialog(
             onDismissRequest = { notFound = null },
             title = { Text(stringResource(R.string.apps_not_found_title)) },
-            text = { Text(stringResource(R.string.apps_not_found, name)) },
+            text = { Text(stringResource(R.string.apps_not_found, app.name)) },
             confirmButton = {
                 TextButton(onClick = {
-                    FaxelApps.open(context, FaxelApps.releases(if (name == "FRemote") FaxelApps.REMOTE_REPO else FaxelApps.OTHER_REPO))
+                    FaxelApps.open(context, FaxelApps.releases(app.repo))
                     notFound = null
                 }) { Text(stringResource(R.string.apps_open_github)) }
             },
             dismissButton = { TextButton(onClick = { notFound = null }) { Text(stringResource(R.string.close)) } },
         )
     }
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(stringResource(R.string.apps_title)) },
-        text = {
-            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val otherBlock: @Composable () -> Unit = {
-                Text(FaxelApps.OTHER, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.apps_pitch))
-                Button(onClick = { downloadLatest(FaxelApps.OTHER_REPO, FaxelApps.OTHER) }, enabled = searching == null, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(if (searching == FaxelApps.OTHER_REPO) R.string.apps_searching else R.string.apps_download_android))
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = Bg) {
+            Column(Modifier.fillMaxSize()) {
+                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 8.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.apps_title), color = Ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, stringResource(R.string.close), tint = Ink) }
                 }
-                TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.OTHER_REPO)) }) {
-                    Text(stringResource(R.string.apps_open_github))
+                Column(
+                    Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FaxelApps.catalog.forEach { app -> AppCard(app) { notFound = app } }
+                    Text(stringResource(R.string.apps_hint), fontSize = 12.sp, color = Color.Gray)
+                    Spacer(Modifier.height(24.dp))
                 }
-                OutlinedButton(onClick = {
-                    val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(FaxelApps.OTHER_REPO)))
-                    copied = true
-                }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(if (copied) R.string.apps_copied else R.string.apps_copy_ios))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppCard(app: CatalogApp, onNotFound: () -> Unit) {
+    val context = LocalContext.current
+    val published = FaxelApps.published[app.repo]
+    val installed = remember(app.repo) { app.installed(context) }
+    var copied by remember { mutableStateOf(false) }
+    fun share(link: String) {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+        runCatching { context.startActivity(Intent.createChooser(send, app.name)) }
+    }
+    fun install() {
+        if (published != null) FaxelApps.open(context, published.link) else onNotFound()
+    }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Surface1).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (app.icon != null) {
+                Image(painterResource(app.icon), null, Modifier.size(62.dp).clip(RoundedCornerShape(15.dp)))
+            } else {
+                Box(
+                    Modifier.size(62.dp).clip(RoundedCornerShape(15.dp))
+                        .background(Brush.linearGradient(listOf(Color(0xFF5856D6), Color(0xFF111116)))),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Rounded.Download, null, tint = Color.White, modifier = Modifier.size(30.dp)) }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(app.name, color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(app.pitch), color = Color.Gray, fontSize = 14.sp, lineHeight = 19.sp)
+                Text(app.platforms, color = Color.Gray, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                val version = installed ?: published?.version
+                val state = when {
+                    app.isMe -> stringResource(R.string.apps_this)
+                    installed != null -> stringResource(R.string.apps_installed)
+                    else -> null
                 }
-                Text(stringResource(R.string.apps_hint), fontSize = 12.sp, color = Color.Gray)
+                if (version != null || state != null) {
+                    Text(
+                        listOfNotNull(state, version?.let { stringResource(R.string.apps_version, it) }).joinToString(" · "),
+                        color = if (state != null) accent else Color.Gray, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    )
                 }
-                val remoteBlock: @Composable () -> Unit = {
-                Text("FRemote", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.fremote_pitch))
-                val launch = remember { context.packageManager.getLaunchIntentForPackage("com.faxel.fremote") }
+            }
+        }
+        when {
+            app.isMe -> OutlinedButton(onClick = { share(app.page) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.apps_share)) }
+            app.pack != null -> {
+                val launch = remember(app.repo) { context.packageManager.getLaunchIntentForPackage(app.pack) }
                 if (launch != null) {
                     Button(onClick = { runCatching { context.startActivity(launch) } }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.fremote_open))
+                        Text(stringResource(R.string.apps_open, app.name))
                     }
                 }
-                OutlinedButton(onClick = { downloadLatest(FaxelApps.REMOTE_REPO, "FRemote") }, enabled = searching == null,
-                    modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(when {
-                        searching == FaxelApps.REMOTE_REPO -> R.string.apps_searching
-                        launch != null -> R.string.fremote_update
-                        else -> R.string.fremote_download
-                    }))
+                if (installed == null) {
+                    Button(onClick = { install() }, enabled = !FaxelApps.loading || published != null, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(if (FaxelApps.loading && published == null) R.string.apps_searching else R.string.apps_install))
+                    }
+                } else if (published != null && published.version != installed) {
+                    OutlinedButton(onClick = { install() }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.apps_update, published.version))
+                    }
                 }
-                // Source SideStore de FRemote pour l'iPhone (installation et mises à jour automatiques).
-                OutlinedButton(onClick = {
-                    val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(FaxelApps.REMOTE_REPO)))
-                    remoteCopied = true
-                }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(if (remoteCopied) R.string.apps_copied else R.string.apps_copy_ios))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(app.repo)) }) { Text("GitHub") }
+                    TextButton(onClick = {
+                        val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        clip.setPrimaryClip(ClipData.newPlainText("source", FaxelApps.source(app.repo)))
+                        copied = true
+                    }) { Text(stringResource(if (copied) R.string.apps_copied else R.string.apps_copy_ios)) }
                 }
-                TextButton(onClick = { FaxelApps.open(context, FaxelApps.releases(FaxelApps.REMOTE_REPO)) }) {
-                    Text(stringResource(R.string.fremote_page))
-                }
-                }
-                // Ordre alphabétique des applications.
-                val otherFirst = FaxelApps.OTHER.compareTo("FRemote", ignoreCase = true) < 0
-                if (otherFirst) otherBlock() else remoteBlock()
-                HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                if (otherFirst) remoteBlock() else otherBlock()
             }
-        },
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
-    )
+            else -> {
+                // Application pour PC : le téléphone peut seulement en envoyer le lien.
+                if (published != null) {
+                    Button(onClick = { share(published.link) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.apps_send_pc)) }
+                } else {
+                    Text(stringResource(R.string.apps_no_setup), color = Color.Gray, fontSize = 13.sp)
+                }
+                TextButton(onClick = { FaxelApps.open(context, app.page) }) { Text(stringResource(R.string.apps_open_github)) }
+            }
+        }
+    }
 }
 
 /** « Évaluer l'application » : note et avis, par e-mail, sur GitHub ou partagés. */

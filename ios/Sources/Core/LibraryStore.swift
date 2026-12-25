@@ -46,15 +46,31 @@ final class AppState: ObservableObject {
     }
 }
 
+/// Résultat gardé tant que ses entrées (`key`) ne changent pas : les listes ne sont plus
+/// recalculées à chaque redessin de l'écran.
+final class Memo<Key: Equatable, Value> {
+    private let lock = NSRecursiveLock()
+    private var stored: (key: Key, value: Value)?
+
+    func value(for key: Key, _ make: () -> Value) -> Value {
+        lock.lock()
+        defer { lock.unlock() }
+        if let stored, stored.key == key { return stored.value }
+        let value = make()
+        stored = (key, value)
+        return value
+    }
+}
+
 /// La bibliothèque : tous les sons du dossier de Music (3uTools, Fichiers,
 /// « Ouvrir avec »), leurs balises et pochettes, favoris, playlists, écoutes.
 final class LibraryStore: ObservableObject {
     static let shared = LibraryStore()
 
-    @Published private(set) var songs: [Song] = []
-    @Published private(set) var favorites: Set<String> = []
+    @Published private(set) var songs: [Song] = [] { didSet { songsRevision += 1 } }
+    @Published private(set) var favorites: Set<String> = [] { didSet { favoritesRevision += 1 } }
     @Published private(set) var playlists: [Playlist] = []
-    @Published private(set) var playCounts: [String: Int] = [:]
+    @Published private(set) var playCounts: [String: Int] = [:] { didSet { playsRevision += 1 } }
     @Published private(set) var lastPlayed: [String: Double] = [:]
     @Published private(set) var customArtwork: Set<String> = []
     @Published private(set) var hidden: Set<String> = []
@@ -66,6 +82,19 @@ final class LibraryStore: ObservableObject {
     private(set) var listenDays: [String: Double] = [:]
     /// Change à chaque nouvelle pochette (pour rafraîchir les images).
     @Published private(set) var artworkVersion = 0
+
+    /// Numéros qui changent avec la bibliothèque : les listes triées sont gardées tant qu'ils ne bougent pas.
+    private var songsRevision = 0
+    private var favoritesRevision = 0
+    private var playsRevision = 0
+    var revision: [Int] { [songsRevision, favoritesRevision, playsRevision] }
+    private let artistsMemo = Memo<String, [MusicGroup]>()
+    private let albumsMemo = Memo<String, [MusicGroup]>()
+    private let foldersMemo = Memo<Int, [String]>()
+    private let addedMemo = Memo<Int, [Song]>()
+    private let playedMemo = Memo<[Int], [Song]>()
+    private let favoritesMemo = Memo<[Int], [Song]>()
+    private var groupsKey: String { "\(songsRevision)-\(artworkVersion)-\(customArtwork.count)-\(Lang.code)" }
 
     private let queue = DispatchQueue(label: "music.library", qos: .userInitiated)
     private var colorCache: [String: [Color]] = [:]
@@ -562,7 +591,9 @@ final class LibraryStore: ObservableObject {
 
     // MARK: - Regroupements
 
-    var artists: [MusicGroup] {
+    var artists: [MusicGroup] { artistsMemo.value(for: groupsKey) { makeArtists() } }
+
+    private func makeArtists() -> [MusicGroup] {
         var groups: [String: [Song]] = [:]
         var names: [String: String] = [:]
         for song in songs {
@@ -584,7 +615,7 @@ final class LibraryStore: ObservableObject {
     }
 
     var albums: [MusicGroup] {
-        albums(of: songs)
+        albumsMemo.value(for: groupsKey) { albums(of: songs) }
     }
 
     func albums(of list: [Song]) -> [MusicGroup] {
@@ -616,11 +647,13 @@ final class LibraryStore: ObservableObject {
     }
 
     var folders: [String] {
-        Array(Set(songs.map { $0.folder })).sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        foldersMemo.value(for: songsRevision) {
+            Array(Set(songs.map { $0.folder })).sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        }
     }
 
     var recentlyAdded: [Song] {
-        songs.sorted { $0.added > $1.added }
+        addedMemo.value(for: songsRevision) { songs.sorted { $0.added > $1.added } }
     }
 
     var recentlyPlayed: [Song] {
@@ -628,11 +661,13 @@ final class LibraryStore: ObservableObject {
     }
 
     var mostPlayed: [Song] {
-        songs.filter { (playCounts[$0.id] ?? 0) > 0 }.sorted { (playCounts[$0.id] ?? 0) > (playCounts[$1.id] ?? 0) }
+        playedMemo.value(for: [songsRevision, playsRevision]) {
+            songs.filter { (playCounts[$0.id] ?? 0) > 0 }.sorted { (playCounts[$0.id] ?? 0) > (playCounts[$1.id] ?? 0) }
+        }
     }
 
     var favoriteSongs: [Song] {
-        songs.filter { favorites.contains($0.id) }
+        favoritesMemo.value(for: [songsRevision, favoritesRevision]) { songs.filter { favorites.contains($0.id) } }
     }
 
     func song(_ id: String) -> Song? {

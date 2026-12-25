@@ -35,7 +35,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: "com.faxel.music"
             CFBundleURLSchemes: [faxelmusic]
-        LSApplicationQueriesSchemes: [shareddocuments]
+        LSApplicationQueriesSchemes: [shareddocuments, faxel, faxelmusic]
         NSSpeechRecognitionUsageDescription: "Music écoute le morceau pour générer ses paroles automatiquement."
         NSLocalNetworkUsageDescription: "Music reçoit les musiques envoyées depuis votre ordinateur par Wi-Fi (Transfert Wi-Fi)."
         NSAppleMusicUsageDescription: "Music affiche et lit les morceaux déjà présents dans l'app Musique de votre iPhone."

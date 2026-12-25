@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage("floatingWindow") private var floatingWindow = true
     @ObservedObject private var analysis = AudioAnalysis.shared
     @AppStorage("homeTitleSize") private var homeTitleSize = 30.0
+    @AppStorage(Season.switchKey) private var seasonWishes = true
     @State private var autoQueue = AutoQueue.enabled
     @State private var backupFile: URL?
     @State private var backupMessage: String?
@@ -44,6 +45,7 @@ struct SettingsView: View {
                     if homeTitleSize != 30 {
                         Button(L("Rétablir la taille par défaut")) { homeTitleSize = 30 }
                     }
+                    Toggle(L("Vœux des fêtes"), isOn: $seasonWishes)
                 } header: {
                     Text(L("Accueil"))
                 }

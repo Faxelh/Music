@@ -255,6 +255,14 @@ struct SongListView: View {
     @State private var query = ""
     @StateObject private var selection = SelectionModel()
 
+    private struct ListKey: Equatable {
+        let kind: Kind
+        let sort: String
+        let query: String
+        let revision: [Int]
+    }
+    @State private var memo = Memo<ListKey, [Song]>()
+
     private var title: String {
         switch kind {
         case .all: return L("Morceaux")
@@ -264,7 +272,12 @@ struct SongListView: View {
         }
     }
 
+    /// Triée une fois, puis gardée : un favori ou un changement de morceau ne relance plus le tri.
     private var songs: [Song] {
+        memo.value(for: ListKey(kind: kind, sort: sort, query: query, revision: library.revision)) { makeSongs() }
+    }
+
+    private func makeSongs() -> [Song] {
         var list: [Song]
         switch kind {
         case .all: list = library.songs

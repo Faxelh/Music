@@ -149,7 +149,9 @@ final class Appearance: ObservableObject {
     var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         let base: String
-        if hour < 5 || hour >= 18 {
+        if let season = Season.current {
+            base = season.hello
+        } else if hour < 5 || hour >= 18 {
             base = L("Bonsoir")
         } else if hour < 12 {
             base = L("Bonjour")

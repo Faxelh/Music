@@ -16,6 +16,7 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     header
+                    SeasonBanner()
                     if library.songs.isEmpty {
                         if library.loaded {
                             AddMusicCard(importing: $importing)

@@ -88,14 +88,19 @@ import java.util.Calendar
 fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
     val songs = MusicRepository.songs
     val hour = remember { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) }
+    val season = SeasonCenter.current(androidx.compose.ui.platform.LocalContext.current)
     val greeting = stringResource(
-        when (hour) {
-            in 5..11 -> R.string.good_morning
-            in 12..17 -> R.string.good_afternoon
+        when {
+            season != null -> season.hello
+            hour in 5..11 -> R.string.good_morning
+            hour in 12..17 -> R.string.good_afternoon
             else -> R.string.good_evening
         },
     )
     val name = Settings.userName.value
+    val albums = remember(MusicRepository.albums) {
+        MusicRepository.albums.sortedByDescending { album -> album.songs.maxOfOrNull { it.dateAdded } ?: 0L }.take(12)
+    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             Row(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -115,6 +120,9 @@ fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
                     modifier = Modifier.size(44.dp).clip(CircleShape).background(Surface2),
                 ) { Icon(Icons.Rounded.Search, null, tint = Ink) }
             }
+        }
+        if (season != null && SeasonCenter.hidden != season.key) {
+            item { SeasonBanner(season, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
         }
         if (songs.isEmpty()) {
             item {
@@ -153,7 +161,6 @@ fun HomeScreen(nav: Navigator, onOpenPlayer: () -> Unit) {
             item { SectionTitle(stringResource(R.string.recent)) }
             item { SongCarousel(recent) }
         }
-        val albums = MusicRepository.albums.sortedByDescending { album -> album.songs.maxOf { it.dateAdded } }.take(12)
         if (albums.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.recent_albums)) }
             item {
@@ -443,7 +450,7 @@ private fun CollectionPage(title: String, subtitle: String, songs: List<Song>, n
 
 @Composable
 private fun ArtistPage(name: String, songs: List<Song>, nav: Navigator) {
-    val albums = MusicRepository.albums.filter { album -> album.songs.any { it.artist == name } }
+    val albums = remember(MusicRepository.albums, name) { MusicRepository.albums.filter { album -> album.songs.any { it.artist == name } } }
     SongSelectionHost(songs) {
     LazyColumn(Modifier.fillMaxSize()) {
         item { PageHeader(name, nav) { SelectToggle() } }
@@ -506,7 +513,7 @@ private fun ArtistsPage(nav: Navigator) {
 
 @Composable
 private fun FoldersPage(nav: Navigator) {
-    val folders = MusicRepository.songs.groupBy { it.folder }.toList().sortedBy { it.first.lowercase() }
+    val folders = remember(MusicRepository.songs) { MusicRepository.songs.groupBy { it.folder }.toList().sortedBy { it.first.lowercase() } }
     LazyColumn(Modifier.fillMaxSize()) {
         item { PageHeader(stringResource(R.string.folders), nav) }
         items(folders, key = { it.first }) { (name, songs) ->
@@ -606,8 +613,10 @@ private fun PlaylistPage(id: String, nav: Navigator) {
 private fun SongPickerDialog(exclude: Set<Long>, onDismiss: () -> Unit, onDone: (List<Song>) -> Unit) {
     var query by remember { mutableStateOf("") }
     var picked by remember { mutableStateOf<List<Song>>(emptyList()) }
-    val candidates = MusicRepository.songs.filter { it.id !in exclude }.filter {
-        query.isBlank() || it.title.contains(query, true) || it.artist.contains(query, true)
+    val candidates = remember(MusicRepository.songs, exclude, query) {
+        MusicRepository.songs.filter { it.id !in exclude }.filter {
+            query.isBlank() || it.title.contains(query, true) || it.artist.contains(query, true)
+        }
     }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,

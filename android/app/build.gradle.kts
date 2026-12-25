@@ -25,7 +25,16 @@ android {
             storePassword = "musicfaxel"
             keyAlias = "music"
             keyPassword = "musicfaxel"
+            // Les trois formats de signature, pour être acceptée par plus de téléphones.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     buildTypes {

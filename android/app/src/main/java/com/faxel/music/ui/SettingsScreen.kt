@@ -270,6 +270,7 @@ fun SettingsScreen() {
                 Slider(Settings.homeTitleSize.value, { Settings.homeTitleSize.value = it }, valueRange = 10f..40f)
             }
         }
+        item { SwitchRow(stringResource(R.string.season_setting), SeasonCenter.enabled) { SeasonCenter.change(context, it) } }
 
         item { Group(stringResource(R.string.backup_group)) }
         item { BackupRows() }

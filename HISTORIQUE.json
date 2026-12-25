@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-25T10:01:15Z",
+    "titre": "Vœux des fêtes et Nos applications",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Season (vœux), CatalogApp (Nos applications), Memo pour les listes de LibraryStore, remember sur Android, signatures v1 à v3."
+      }
+    ]
+  },
+  {
     "date": "2026-12-22T07:15:00Z",
     "titre": "Lecteur audio : fin du clignotement lecture/pause",
     "items": [

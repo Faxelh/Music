@@ -1,18 +1,33 @@
 import SwiftUI
 import UIKit
 
-/// Les deux applications : celle-ci et sa sœur, à installer depuis SideStore ou GitHub.
+/// Les applications de Faxel, à installer depuis SideStore ou GitHub.
 enum FaxelApps {
     static let me = "Music"
     static let meRepo = "Faxelh/Music"
-    static let other = "Cinevo"
-    static let remoteRepo = "Faxelh/fremote"
-    static let otherRepo = "Faxelh/Cinevo"
+
+    /// Toutes les applications de Faxel, par ordre alphabétique.
+    static let catalog: [CatalogApp] = [
+        CatalogApp(name: "Cinevo", repo: "Faxelh/Cinevo", image: "AppCinevo",
+                   pitch: "Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.",
+                   platforms: [.iphone, .android, .windows], scheme: "faxel"),
+        CatalogApp(name: "Fremote", repo: "Faxelh/fremote", image: "AppFremote",
+                   pitch: "Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d'apps. Rien à installer sur la télé.",
+                   platforms: [.iphone, .android]),
+        CatalogApp(name: "Music", repo: "Faxelh/Music", image: "AppMusic",
+                   pitch: "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.",
+                   platforms: [.iphone, .android], scheme: "faxelmusic"),
+        CatalogApp(name: "Nyx Downloader", repo: "Faxelh/Nyx-Downloader-3.0.0", image: nil,
+                   pitch: "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.",
+                   platforms: [.windows]),
+    ]
     /// Adresse des avis par e-mail.
     static let feedbackMail = "kwadioh@gmail.com"
 
     static func source(_ repo: String) -> String { "https://github.com/\(repo)/releases/download/ios-source/source.json" }
     static func releases(_ repo: String) -> URL { URL(string: "https://github.com/\(repo)/releases")! }
+
+    static var shortVersion: String? { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String }
 
     static var version: String {
         let info = Bundle.main.infoDictionary
@@ -45,13 +60,75 @@ enum ReleaseFinder {
     }
 }
 
-/// « Nos applications » : installer l'autre app (SideStore, AltStore ou GitHub).
+/// Une application de Faxel, telle qu'elle est présentée dans « Nos applications ».
+struct CatalogApp: Identifiable {
+    enum Platform: String {
+        case iphone = "iPhone", android = "Android", windows = "Windows"
+
+        var symbol: String {
+            switch self {
+            case .iphone: return "iphone"
+            case .android: return "candybarphone"
+            case .windows: return "desktopcomputer"
+            }
+        }
+    }
+
+    let name: String
+    let repo: String
+    /// Vraie icône de l'app (dans les ressources), sinon un pictogramme.
+    let image: String?
+    let pitch: String
+    let platforms: [Platform]
+    /// Adresse qui ouvre l'app si elle est installée.
+    var scheme: String?
+
+    var id: String { repo }
+    var isMe: Bool { repo == FaxelApps.meRepo }
+    var page: URL { URL(string: "https://github.com/\(repo)")! }
+    var installed: Bool {
+        guard let scheme, let url = URL(string: scheme + "://") else { return false }
+        return UIApplication.shared.canOpenURL(url)
+    }
+}
+
+/// Versions publiées, demandées à GitHub une fois par heure au plus.
+final class CatalogStore: ObservableObject {
+    static let shared = CatalogStore()
+
+    @Published private(set) var versions: [String: String] = [:]
+    @Published private(set) var setups: [String: URL] = [:]
+    private var asked = Date.distantPast
+
+    func refresh() async {
+        guard Date().timeIntervalSince(asked) > 3600 else { return }
+        asked = Date()
+        for app in FaxelApps.catalog {
+            if app.platforms.contains(.iphone) {
+                if let version = await Self.iphoneVersion(app.repo) { await MainActor.run { versions[app.repo] = version } }
+            } else if let setup = await ReleaseFinder.latestAsset(repo: app.repo, suffix: ".exe") {
+                await MainActor.run { setups[app.repo] = setup }
+            }
+        }
+    }
+
+    private static func iphoneVersion(_ repo: String) async -> String? {
+        guard let url = URL(string: FaxelApps.source(repo)),
+              let reply = try? await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 12)),
+              let source = try? JSONSerialization.jsonObject(with: reply.0) as? [String: Any],
+              let app = (source["apps"] as? [[String: Any]])?.first,
+              let newest = (app["versions"] as? [[String: Any]])?.first else { return nil }
+        return newest["version"] as? String
+    }
+}
+
+/// « Nos applications » : toutes les apps de Faxel, avec de quoi les ouvrir ou les installer.
 struct OtherAppView: View {
     @Environment(\.openURL) private var openURL
-    @State private var copied = false
-    @State private var remoteCopied = false
+    @ObservedObject private var store = CatalogStore.shared
+    @State private var copied: String?
     @State private var searching: String?
-    @State private var notFound: String?
+    @State private var notFound: CatalogApp?
 
     /// Ajoute une source à SideStore (ou AltStore si SideStore n'est pas installé).
     private func addSource(_ link: String) {
@@ -64,127 +141,151 @@ struct OtherAppView: View {
     }
 
     /// Ouvre le dernier .ipa publié ; s'il n'y en a pas, la page des versions avec une explication.
-    private func downloadLatest(repo: String, name: String) {
+    private func downloadLatest(_ app: CatalogApp) {
         guard searching == nil else { return }
-        searching = repo
+        searching = app.repo
         Task {
-            let url = await ReleaseFinder.latestAsset(repo: repo, suffix: ".ipa")
+            let url = await ReleaseFinder.latestAsset(repo: app.repo, suffix: ".ipa")
             await MainActor.run {
                 searching = nil
-                if let url { openURL(url) } else { notFound = name }
+                if let url { openURL(url) } else { notFound = app }
             }
         }
     }
 
-    private var sourceLink: String { FaxelApps.source(FaxelApps.otherRepo) }
+    private func icon(_ app: CatalogApp) -> some View {
+        Group {
+            if let image = app.image {
+                Image(image).resizable().scaledToFit()
+            } else {
+                Image(systemName: "arrow.down.to.line")
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(LinearGradient(colors: [Color.indigo, Color.black], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
+        }
+        .frame(width: 64, height: 64)
+        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+    }
 
-    @ViewBuilder
-    private var otherSections: some View {
-            Section {
-                HStack(spacing: 14) {
-                    Image(systemName: "play.rectangle.fill")
-                        .font(.system(size: 30, weight: .semibold))
-                        .foregroundColor(.white)
-                        .frame(width: 64, height: 64)
-                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(LinearGradient(colors: [Color.cyan, Color.blue], startPoint: .topLeading, endPoint: .bottomTrailing)))
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(FaxelApps.other).font(.ui(size: 20, weight: .bold))
-                        Text(L("Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.")).font(.ui(size: 14)).foregroundColor(.secondary)
+    private func header(_ app: CatalogApp) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            icon(app)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 8) {
+                    Text(app.name).font(.ui(size: 20, weight: .bold))
+                    if app.isMe {
+                        Text(L("Cette application"))
+                            .font(.ui(size: 11, weight: .bold))
+                            .foregroundColor(.accentColor)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.accentColor.opacity(0.15)))
                     }
                 }
-                .padding(.vertical, 6)
+                Text(L(app.pitch)).font(.ui(size: 14)).foregroundColor(.secondary)
+                HStack(spacing: 10) {
+                    ForEach(app.platforms, id: \.rawValue) { platform in
+                        Label(platform.rawValue, systemImage: platform.symbol)
+                            .labelStyle(PlatformLabel())
+                    }
+                }
+                .font(.ui(size: 12, weight: .semibold))
+                .foregroundColor(.secondary)
+                if let version = app.isMe ? FaxelApps.shortVersion : store.versions[app.repo] {
+                    Text(L("Version {version}", ["version": version])).font(.ui(size: 12)).foregroundColor(.secondary)
+                }
             }
-            Section {
-                Button {
-                    addSource(sourceLink)
-                } label: {
-                    Label(L("Ajouter à SideStore"), systemImage: "plus.app.fill")
-                }
-                Button {
-                    UIPasteboard.general.string = sourceLink
-                    copied = true
-                } label: {
-                    Label(copied ? L("Adresse copiée") : L("Copier l'adresse de la source"), systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
-                }
-                Button {
-                    downloadLatest(repo: FaxelApps.otherRepo, name: FaxelApps.other)
-                } label: {
-                    Label(searching == FaxelApps.otherRepo ? L("Recherche de la dernière version…") : L("Télécharger le dernier IPA"), systemImage: "arrow.down.circle")
-                }
-                .disabled(searching != nil)
-                Button {
-                    openURL(FaxelApps.releases(FaxelApps.otherRepo))
-                } label: {
-                    Label(L("Page GitHub (IPA et Android)"), systemImage: "safari")
-                }
-            } footer: {
-                Text(L("Dans SideStore : Sources › + puis collez l'adresse. L'app se met ensuite à jour toute seule."))
-            }
+        }
+        .padding(.vertical, 6)
+    }
 
+    private struct PlatformLabel: LabelStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            HStack(spacing: 4) {
+                configuration.icon
+                configuration.title
+            }
+        }
     }
 
     @ViewBuilder
-    private var remoteSection: some View {
-            // FRemote : télécommande Google TV / Android TV, du même auteur.
-            Section {
-                HStack(spacing: 14) {
-                    Image(systemName: "av.remote.fill")
-                        .font(.system(size: 30, weight: .semibold))
-                        .foregroundColor(.white)
-                        .frame(width: 64, height: 64)
-                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(LinearGradient(colors: [Color.orange, Color.red], startPoint: .topLeading, endPoint: .bottomTrailing)))
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("FRemote").font(.ui(size: 20, weight: .bold))
-                        Text(L("Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d'apps. Rien à installer sur la télé.")).font(.ui(size: 14)).foregroundColor(.secondary)
-                    }
-                }
-                .padding(.vertical, 6)
-                Button {
-                    addSource(FaxelApps.source(FaxelApps.remoteRepo))
-                } label: {
-                    Label(L("Ajouter FRemote à SideStore"), systemImage: "plus.app.fill")
-                }
-                Button {
-                    UIPasteboard.general.string = FaxelApps.source(FaxelApps.remoteRepo)
-                    remoteCopied = true
-                } label: {
-                    Label(remoteCopied ? L("Adresse copiée") : L("Copier l'adresse de la source"), systemImage: remoteCopied ? "checkmark.circle.fill" : "doc.on.doc")
-                }
-                Button {
-                    downloadLatest(repo: FaxelApps.remoteRepo, name: "FRemote")
-                } label: {
-                    Label(searching == FaxelApps.remoteRepo ? L("Recherche de la dernière version…") : L("Télécharger FRemote (iPhone)"), systemImage: "arrow.down.circle.fill")
-                }
-                .disabled(searching != nil)
-                Button {
-                    openURL(FaxelApps.releases(FaxelApps.remoteRepo))
-                } label: {
-                    Label(L("Page GitHub de FRemote"), systemImage: "safari")
-                }
-            } footer: {
-                Text(L("Avec la source SideStore, FRemote s'installe et se met à jour tout seul. Au premier lancement, acceptez l'accès au réseau local."))
+    private func actions(_ app: CatalogApp) -> some View {
+        if app.isMe {
+            ShareLink(item: app.page) {
+                Label(L("Partager le lien"), systemImage: "square.and.arrow.up")
             }
+        } else if app.platforms.contains(.iphone) {
+            if app.installed, let scheme = app.scheme, let url = URL(string: scheme + "://") {
+                Button { openURL(url) } label: {
+                    Label(L("Ouvrir {app}", ["app": app.name]), systemImage: "arrow.up.forward.app.fill")
+                }
+            }
+            Button { addSource(FaxelApps.source(app.repo)) } label: {
+                Label(L("Ajouter à SideStore"), systemImage: "plus.app.fill")
+            }
+            Menu {
+                Button {
+                    UIPasteboard.general.string = FaxelApps.source(app.repo)
+                    copied = app.repo
+                } label: {
+                    Label(L("Copier l'adresse de la source"), systemImage: "doc.on.doc")
+                }
+                Button { downloadLatest(app) } label: {
+                    Label(L("Télécharger le dernier IPA"), systemImage: "arrow.down.circle")
+                }
+                Button { openURL(FaxelApps.releases(app.repo)) } label: {
+                    Label(L("Page GitHub (IPA et Android)"), systemImage: "safari")
+                }
+                ShareLink(item: app.page) {
+                    Label(L("Partager le lien"), systemImage: "square.and.arrow.up")
+                }
+            } label: {
+                if searching == app.repo {
+                    Label(L("Recherche de la dernière version…"), systemImage: "hourglass")
+                } else if copied == app.repo {
+                    Label(L("Adresse copiée"), systemImage: "checkmark.circle.fill")
+                } else {
+                    Label(L("Autres options"), systemImage: "ellipsis.circle")
+                }
+            }
+        } else {
+            // Application pour PC : l'iPhone peut seulement en envoyer le lien.
+            if let setup = store.setups[app.repo] {
+                ShareLink(item: setup) {
+                    Label(L("Envoyer l'installateur vers mon PC"), systemImage: "square.and.arrow.up")
+                }
+            } else {
+                Text(L("L'installateur Windows n'est pas encore publié.")).font(.ui(size: 14)).foregroundColor(.secondary)
+            }
+            Button { openURL(app.page) } label: {
+                Label(L("Ouvrir la page GitHub"), systemImage: "safari")
+            }
+        }
     }
 
     var body: some View {
         List {
-            // Ordre alphabétique des applications.
-            if FaxelApps.other.localizedCaseInsensitiveCompare("FRemote") == .orderedAscending {
-                otherSections
-                remoteSection
-            } else {
-                remoteSection
-                otherSections
+            ForEach(FaxelApps.catalog) { app in
+                Section {
+                    header(app)
+                    actions(app)
+                }
+            }
+            Section {
+            } footer: {
+                Text(L("Dans SideStore : Sources › + puis collez l'adresse. L'app se met ensuite à jour toute seule."))
             }
         }
+        .task { await store.refresh() }
         .alert(L("Aucune version trouvée"), isPresented: Binding(get: { notFound != nil }, set: { if !$0 { notFound = nil } })) {
             Button(L("Ouvrir la page GitHub")) {
-                let repo = notFound == "FRemote" ? FaxelApps.remoteRepo : FaxelApps.otherRepo
-                openURL(FaxelApps.releases(repo))
+                if let app = notFound { openURL(FaxelApps.releases(app.repo)) }
             }
             Button(L("Fermer"), role: .cancel) {}
         } message: {
-            Text(L("{app} n'a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.", ["app": notFound ?? ""]))
+            Text(L("{app} n'a pas encore de version publiée, ou son dépôt GitHub est privé (GitHub répond alors « 404 »). Le dépôt doit être public et un build doit avoir réussi.", ["app": notFound?.name ?? ""]))
         }
         .navigationTitle(L("Nos applications"))
         .navigationBarTitleDisplayMode(.inline)

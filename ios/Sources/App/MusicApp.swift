@@ -122,6 +122,7 @@ struct RootView: View {
                     .zIndex(3)
             }
         }
+        .seasonWishes(busy: app.playerOpen)
         .sharedSheets()
     }
 }
