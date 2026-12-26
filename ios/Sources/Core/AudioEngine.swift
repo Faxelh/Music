@@ -331,7 +331,7 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func toggle() {
-        if isPlaying && engine.isRunning { pause() } else { resume() }
+        if isPlaying && engine.isRunning { pause(release: true) } else { resume() }
     }
 
     func resume() {
@@ -347,6 +347,7 @@ final class AudioEngine: NSObject, ObservableObject {
         AudioLog.add("Lecture demandée · t=\(Int(pausedTime))s · moteur=\(engine.isRunning) · relance=\(needsRestart) · app=\(appStateName())")
         guard activateSession() else {
             // iOS refuse parfois la première demande (app réveillée par l'écran verrouillé) : on réessaie.
+            stayAwake(3)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
                 guard let self = self, !self.isPlaying, self.activateSession() else { return }
                 self.startPlayback()
@@ -408,7 +409,14 @@ final class AudioEngine: NSObject, ObservableObject {
         }
     }
 
-    func pause() {
+    /// `release` : pause demandée par la personne (bouton de l'app, écran verrouillé, Centre de contrôle,
+    /// écouteurs). Le son est alors rendu à iOS ; pas quand un jeu ou un extrait prend la suite dans l'app.
+    func pause(release: Bool = false) {
+        guard isPlaying || engine.isRunning else {
+            // Déjà en pause : on redit l'état à iOS, au cas où le Centre de contrôle montrerait autre chose.
+            updateNowPlaying()
+            return
+        }
         stopCrossfade()
         pausedTime = position()
         AudioLog.add("Pause · t=\(Int(pausedTime))s")
@@ -419,14 +427,39 @@ final class AudioEngine: NSObject, ObservableObject {
         updateNowPlaying()
         saveState()
         if UIApplication.shared.applicationState == .active && engine.isRunning {
-            fade(to: 0, duration: 0.2) { [weak self] in
-                guard let self = self, !self.isPlaying else { return }
-                self.node.pause()
-            }
+            fade(to: 0, duration: 0.2) { [weak self] in self?.settle(release: release) }
         } else {
+            stayAwake(2)
             cancelFade()
-            node.pause()
+            settle(release: release)
         }
+    }
+
+    /// Plus rien ne joue : le moteur s'arrête pour de bon. Tant qu'il tournait à vide, iOS croyait que la
+    /// musique jouait encore : le Centre de contrôle affichait « pause », et le bouton n'y répondait plus.
+    private func settle(release: Bool) {
+        guard !isPlaying else { return }
+        node.pause()
+        engine.pause()
+        engine.mainMixerNode.outputVolume = 1
+        let session = AVAudioSession.sharedInstance()
+        if release, session.category == .playback {
+            do { try session.setActive(false) } catch { AudioLog.add("Son non rendu à iOS : \((error as NSError).code)") }
+        }
+        updateNowPlaying()
+    }
+
+    /// Quelques secondes pour finir (pause, reprise) quand l'app est en arrière-plan : sinon iOS la fige au milieu.
+    private func stayAwake(_ seconds: Double) {
+        guard UIApplication.shared.applicationState != .active else { return }
+        var task = UIBackgroundTaskIdentifier.invalid
+        let end = {
+            guard task != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(task)
+            task = .invalid
+        }
+        task = UIApplication.shared.beginBackgroundTask(withName: "Music audio") { end() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { end() }
     }
 
     private func cancelFade() {
@@ -836,7 +869,7 @@ final class AudioEngine: NSObject, ObservableObject {
             schedule(from: 0)
             pausedTime = 0
             currentTime = 0
-            updateNowPlaying()
+            settle(release: true)
             saveState()
         }
     }
@@ -941,7 +974,7 @@ final class AudioEngine: NSObject, ObservableObject {
               AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable else { return }
         DispatchQueue.main.async {
             AudioLog.add("Écouteurs débranchés")
-            if self.isPlaying { self.pause() }
+            if self.isPlaying { self.pause(release: true) }
         }
     }
 
@@ -980,7 +1013,7 @@ final class AudioEngine: NSObject, ObservableObject {
                 isPlaying = false
                 needsRestart = true
                 stopClock()
-                updateNowPlaying()
+                settle(release: false)
                 saveState()
                 return
             }
@@ -1001,7 +1034,7 @@ final class AudioEngine: NSObject, ObservableObject {
                 recoveryFailures = 0
                 isPlaying = false
                 stopClock()
-                updateNowPlaying()
+                settle(release: false)
                 saveState()
             }
         }
@@ -1311,7 +1344,7 @@ final class AudioEngine: NSObject, ObservableObject {
             return .success
         }
         center.pauseCommand.addTarget { [weak self] _ in
-            self?.pause()
+            self?.pause(release: true)
             return .success
         }
         center.togglePlayPauseCommand.addTarget { [weak self] _ in

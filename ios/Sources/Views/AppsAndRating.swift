@@ -13,7 +13,7 @@ enum FaxelApps {
                    platforms: [.iphone, .android, .windows], scheme: "faxel"),
         CatalogApp(name: "Fremote", repo: "Faxelh/fremote", image: "AppFremote",
                    pitch: "Télécommande Google TV et Android TV : croix, clavier, pavé tactile, lanceur d'apps. Rien à installer sur la télé.",
-                   platforms: [.iphone, .android]),
+                   platforms: [.iphone, .android, .windows]),
         CatalogApp(name: "Music", repo: "Faxelh/Music", image: "AppMusic",
                    pitch: "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.",
                    platforms: [.iphone, .android], scheme: "faxelmusic"),

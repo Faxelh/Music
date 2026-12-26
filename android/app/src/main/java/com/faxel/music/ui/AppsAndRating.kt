@@ -50,7 +50,7 @@ object FaxelApps {
     /** Toutes les applications de Faxel, par ordre alphabétique. */
     val catalog = listOf(
         CatalogApp("Cinevo", "Faxelh/Cinevo", "com.faxel.app", R.drawable.app_cinevo, R.string.cinevo_pitch, "iPhone · Android · Windows"),
-        CatalogApp("Fremote", "Faxelh/fremote", "com.faxel.fremote", R.drawable.app_fremote, R.string.fremote_pitch, "iPhone · Android"),
+        CatalogApp("Fremote", "Faxelh/fremote", "com.faxel.fremote", R.drawable.app_fremote, R.string.fremote_pitch, "iPhone · Android · Windows"),
         CatalogApp("Music", "Faxelh/Music", "com.faxel.music", R.drawable.app_music, R.string.music_pitch, "iPhone · Android"),
         CatalogApp("Nyx Downloader", "Faxelh/Nyx-Downloader-3.0.0", null, null, R.string.nyx_pitch, "Windows"),
     )

@@ -81,6 +81,22 @@ final class Updater: ObservableObject {
         }
     }
 
+    /// SideStore (ou AltStore) télécharge et installe tout de suite la version disponible.
+    /// Sans version connue, on ouvre la source.
+    @MainActor
+    func installWithSideStore() {
+        guard let link = available?.ipaURL.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics),
+              let sidestore = URL(string: "sidestore://install?url=\(link)"),
+              let altstore = URL(string: "altstore://install?url=\(link)") else { return openInSideStore() }
+        sideStoreMissing = false
+        UIApplication.shared.open(sidestore) { ok in
+            guard !ok else { return }
+            UIApplication.shared.open(altstore) { ok2 in
+                Task { @MainActor in Updater.shared.sideStoreMissing = !ok2 }
+            }
+        }
+    }
+
     /// Ouvre SideStore (ou AltStore) sur la source de l'app : elle s'y met à jour toute seule ensuite.
     @MainActor
     func openInSideStore() {
@@ -198,7 +214,7 @@ struct UpdatesView: View {
                             Text("• " + line).font(.ui(.caption)).foregroundColor(.secondary)
                         }
                     }
-                    Button { updater.openInSideStore() } label: {
+                    Button { updater.installWithSideStore() } label: {
                         Label(L("Mettre à jour avec SideStore"), systemImage: "arrow.down.app")
                     }
                     if updater.downloading {

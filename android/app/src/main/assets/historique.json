@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-26T20:47:49Z",
+    "titre": "Mises à jour plus simples",
+    "titre_en": "Easier updates",
+    "titre_es": "Actualizaciones más fáciles",
+    "titre_de": "Einfachere Updates",
+    "titre_ru": "Обновления стали проще",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Mise à jour : « Mettre à jour avec SideStore » lance directement l'installation de la nouvelle version.",
+        "en": "Update: “Update with SideStore” now starts installing the new version directly.",
+        "es": "Actualización: «Actualizar con SideStore» inicia directamente la instalación de la nueva versión.",
+        "de": "Update: „Mit SideStore aktualisieren“ startet die Installation der neuen Version direkt.",
+        "ru": "Обновление: «Обновить через SideStore» сразу запускает установку новой версии.",
+        "date": "2026-12-26T20:47:49Z"
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Centre de contrôle : le bouton lecture / pause suit vraiment la musique.",
+        "en": "Control Center: the play / pause button now follows the music.",
+        "es": "Centro de control: el botón de reproducción / pausa sigue de verdad la música.",
+        "de": "Kontrollzentrum: Die Wiedergabe-/Pause-Taste folgt jetzt wirklich der Musik.",
+        "ru": "Пункт управления: кнопка пуск / пауза теперь точно следует за музыкой.",
+        "date": "2026-12-26T20:47:49Z"
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nos applications : Fremote existe aussi pour Windows.",
+        "en": "Our apps: Fremote is also available for Windows.",
+        "es": "Nuestras aplicaciones: Fremote también existe para Windows.",
+        "de": "Unsere Apps: Fremote gibt es auch für Windows.",
+        "ru": "Наши приложения: Fremote есть и для Windows.",
+        "date": "2026-12-26T20:47:49Z"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25T10:01:15Z",
     "titre": "Nouveautés du 25 décembre",
     "titre_en": "What's new on December 25",
