@@ -487,4 +487,6 @@
     <string name="cinevo_pitch">Your videos and series offline: downloads, AI subtitles, dubbing and more.</string>
     <string name="music_pitch">Your music offline: synced lyrics, equalizer, karaoke, ringtones and more.</string>
     <string name="nyx_pitch">Video and audio downloader for PC, with an MP3 and MP4 converter.</string>
+    <string name="lc_delete_copies">Delete copies (%1$d)</string>
+    <string name="lc_delete">Delete</string>
 </resources>

@@ -4,8 +4,14 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.mutableStateOf
 
+/** Chaque réglage s'inscrit ici tout seul et est relu au démarrage : aucun ne peut plus être oublié. */
+interface StoredPref { fun load(p: SharedPreferences) }
+val storedPrefs = mutableListOf<StoredPref>()
+
 /** Un réglage gardé dans le téléphone, observé par l'interface. */
-class StringPref(private val key: String, default: String) {
+class StringPref(private val key: String, default: String) : StoredPref {
+    init { storedPrefs += this }
+
     private val state = mutableStateOf(default)
     var value: String
         get() = state.value
@@ -14,12 +20,14 @@ class StringPref(private val key: String, default: String) {
             Settings.prefs.edit().putString(key, v).apply()
         }
 
-    fun load(p: SharedPreferences) {
+    override fun load(p: SharedPreferences) {
         state.value = p.getString(key, state.value) ?: state.value
     }
 }
 
-class BoolPref(private val key: String, default: Boolean) {
+class BoolPref(private val key: String, default: Boolean) : StoredPref {
+    init { storedPrefs += this }
+
     private val state = mutableStateOf(default)
     var value: Boolean
         get() = state.value
@@ -28,12 +36,14 @@ class BoolPref(private val key: String, default: Boolean) {
             Settings.prefs.edit().putBoolean(key, v).apply()
         }
 
-    fun load(p: SharedPreferences) {
+    override fun load(p: SharedPreferences) {
         state.value = p.getBoolean(key, state.value)
     }
 }
 
-class FloatPref(private val key: String, default: Float) {
+class FloatPref(private val key: String, default: Float) : StoredPref {
+    init { storedPrefs += this }
+
     private val state = mutableStateOf(default)
     var value: Float
         get() = state.value
@@ -42,7 +52,7 @@ class FloatPref(private val key: String, default: Float) {
             Settings.prefs.edit().putFloat(key, v).apply()
         }
 
-    fun load(p: SharedPreferences) {
+    override fun load(p: SharedPreferences) {
         state.value = p.getFloat(key, state.value)
     }
 }
@@ -91,11 +101,7 @@ object Settings {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-        listOf(userName, accent, appFont, theme, coverStyle, background, backgroundPhoto, visualizer, autoCover, autoVisualizer, autoBackground, sortSongs).forEach { it.load(prefs) }
-        listOf(animations, lyricsAuto, miniCollapsed, skipSilence, softTransitions, floatingBubble, hideCover).forEach { it.load(prefs) }
-        lyricsSize.load(prefs)
-        homeTitleSize.load(prefs)
-        textScale.load(prefs)
+        storedPrefs.forEach { it.load(prefs) }
     }
 }
 

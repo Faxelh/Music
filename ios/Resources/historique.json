@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-26T23:36:09Z",
+    "titre": "Réglages gardés",
+    "titre_en": "Settings kept",
+    "titre_es": "Ajustes conservados",
+    "titre_de": "Einstellungen bleiben erhalten",
+    "titre_ru": "Настройки сохраняются",
+    "items": [
+      {
+        "plateforme": "android",
+        "texte": "Corrigé : « Volume égalisé » était oublié à chaque fermeture de l'application.",
+        "en": "Fixed: “Normalize volume” was forgotten each time the app was closed.",
+        "es": "Corregido: «Volumen igualado» se olvidaba cada vez que se cerraba la aplicación.",
+        "de": "Behoben: „Lautstärke angleichen“ ging bei jedem Schließen der App verloren.",
+        "ru": "Исправлено: «Выравнивание громкости» сбрасывалось при каждом закрытии приложения."
+      }
+    ]
+  },
+  {
     "date": "2026-12-26T20:47:49Z",
     "titre": "Mises à jour plus simples",
     "titre_en": "Easier updates",

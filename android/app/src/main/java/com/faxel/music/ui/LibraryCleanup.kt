@@ -146,10 +146,10 @@ fun LibraryCleanupDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             if (extras.isNotEmpty()) {
-                TextButton(onClick = { confirm = true }) { Text("Supprimer ${extras.size} copie(s)", color = Color(0xFFFF5252)) }
+                TextButton(onClick = { confirm = true }) { Text(str(R.string.lc_delete_copies, extras.size), color = Color(0xFFFF5252)) }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Fermer") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.close)) } },
     )
 
     if (confirm) {
@@ -158,9 +158,9 @@ fun LibraryCleanupDialog(onDismiss: () -> Unit) {
             title = { Text(str(R.string.lc_confirm)) },
             text = { Text(str(R.string.lc_confirm_body)) },
             confirmButton = {
-                TextButton(onClick = { confirm = false; delete(extras) }) { Text("Supprimer", color = Color(0xFFFF5252)) }
+                TextButton(onClick = { confirm = false; delete(extras) }) { Text(str(R.string.lc_delete), color = Color(0xFFFF5252)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(str(R.string.cancel)) } },
         )
     }
 }

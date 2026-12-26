@@ -489,4 +489,6 @@
     <string name="cinevo_pitch">Vos vidéos et séries hors ligne : téléchargement, sous-titres IA, doublage et plus.</string>
     <string name="music_pitch">Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.</string>
     <string name="nyx_pitch">Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.</string>
+    <string name="lc_delete_copies">Supprimer les copies (%1$d)</string>
+    <string name="lc_delete">Supprimer</string>
 </resources>
