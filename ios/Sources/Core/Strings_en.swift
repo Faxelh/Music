@@ -728,7 +728,6 @@ let EN: [String: String] = [
     "Que cette fête vous apporte de la joie, de la paix et de beaux moments avec ceux que vous aimez.": "May this holiday bring you joy, peace and lovely moments with those you love.",
     "Merci d'avoir passé cette année avec {app}. Profitez de la soirée, et à tout de suite en {year}.": "Thank you for spending this year with {app}. Enjoy the evening, and see you in {year}.",
     "Santé, joie et réussite, pour vous et pour vos proches. Merci de faire partie de l'aventure {app}.": "Health, joy and success to you and your loved ones. Thank you for being part of the {app} adventure.",
-    "Faxel, créateur de {app}": "Faxel, creator of {app}",
     "Merci !": "Thank you!",
     "Partager mes vœux": "Share my wishes",
     "Vœux des fêtes": "Holiday wishes",
@@ -741,4 +740,5 @@ let EN: [String: String] = [
     "L'installateur Windows n'est pas encore publié.": "The Windows installer has not been published yet.",
     "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.": "Video and audio downloader for PC, with an MP3 and MP4 converter.",
     "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.": "Your music offline: synced lyrics, equalizer, karaoke, ringtones and more.",
+    "{app} vous souhaite le meilleur": "{app} wishes you all the best",
 ]

@@ -51,7 +51,7 @@ struct Season: Equatable {
         }
     }
 
-    var signature: String { L("Faxel, créateur de {app}", ["app": FaxelApps.me]) }
+    var signature: String { L("{app} vous souhaite le meilleur", ["app": FaxelApps.me]) }
 
     var icon: String {
         switch kind {

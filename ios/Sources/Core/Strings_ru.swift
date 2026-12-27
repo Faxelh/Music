@@ -727,7 +727,6 @@ let RU: [String: String] = [
     "Que cette fête vous apporte de la joie, de la paix et de beaux moments avec ceux que vous aimez.": "Пусть этот праздник принесёт вам радость, мир и тёплые минуты с близкими.",
     "Merci d'avoir passé cette année avec {app}. Profitez de la soirée, et à tout de suite en {year}.": "Спасибо, что провели этот год с {app}. Приятного вечера и до встречи в {year} году.",
     "Santé, joie et réussite, pour vous et pour vos proches. Merci de faire partie de l'aventure {app}.": "Здоровья, радости и успехов вам и вашим близким. Спасибо, что вы с {app}.",
-    "Faxel, créateur de {app}": "Faxel, создатель {app}",
     "Merci !": "Спасибо!",
     "Partager mes vœux": "Поделиться поздравлением",
     "Vœux des fêtes": "Праздничные поздравления",
@@ -740,4 +739,5 @@ let RU: [String: String] = [
     "L'installateur Windows n'est pas encore publié.": "Установщик для Windows ещё не опубликован.",
     "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.": "Загрузчик видео и аудио для ПК с конвертером MP3 и MP4.",
     "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.": "Ваша музыка офлайн: синхронные тексты, эквалайзер, караоке, рингтоны и многое другое.",
+    "{app} vous souhaite le meilleur": "{app} желает вам всего наилучшего",
 ]

@@ -1,12 +1,21 @@
 [
   {
-    "date": "2026-12-27T17:46:27Z",
+    "date": "2026-12-27T20:39:35Z",
     "titre": "Nouveautés du 27 décembre",
     "titre_en": "What's new on December 27",
     "titre_es": "Novedades del 27 de diciembre",
     "titre_de": "Neu am 27. Dezember",
     "titre_ru": "Новое 27 декабря",
     "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Vœux des fêtes : c'est Music qui vous les souhaite.",
+        "en": "Holiday wishes now come from Music.",
+        "es": "Las felicitaciones te las desea Music.",
+        "de": "Die Festtagsgrüße kommen jetzt von Music.",
+        "ru": "Поздравления теперь от Music.",
+        "date": "2026-12-27T20:39:35Z"
+      },
       {
         "plateforme": "ios",
         "texte": "Artistes et Albums : champ de recherche ajouté, toujours visible en haut.",

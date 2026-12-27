@@ -472,7 +472,7 @@
     <string name="season_noel_text">Que cette fête vous apporte de la joie, de la paix et de beaux moments avec ceux que vous aimez.</string>
     <string name="season_reveillon_text">Merci d\'avoir passé cette année avec %1$s. Profitez de la soirée, et à tout de suite en %2$s.</string>
     <string name="season_nouvelan_text">Santé, joie et réussite, pour vous et pour vos proches. Merci de faire partie de l\'aventure %1$s.</string>
-    <string name="season_sign">Faxel, créateur de %1$s</string>
+    <string name="season_sign">%1$s vous souhaite le meilleur</string>
     <string name="season_thanks">Merci !</string>
     <string name="season_share">Partager mes vœux</string>
     <string name="season_setting">Vœux des fêtes</string>

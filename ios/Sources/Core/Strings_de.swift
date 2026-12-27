@@ -727,7 +727,6 @@ let DE: [String: String] = [
     "Que cette fête vous apporte de la joie, de la paix et de beaux moments avec ceux que vous aimez.": "Möge dieses Fest Ihnen Freude, Frieden und schöne Momente mit Ihren Lieben bringen.",
     "Merci d'avoir passé cette année avec {app}. Profitez de la soirée, et à tout de suite en {year}.": "Danke, dass Sie dieses Jahr mit {app} verbracht haben. Genießen Sie den Abend, bis gleich in {year}.",
     "Santé, joie et réussite, pour vous et pour vos proches. Merci de faire partie de l'aventure {app}.": "Gesundheit, Freude und Erfolg für Sie und Ihre Lieben. Danke, dass Sie Teil des Abenteuers {app} sind.",
-    "Faxel, créateur de {app}": "Faxel, Entwickler von {app}",
     "Merci !": "Danke!",
     "Partager mes vœux": "Meine Wünsche teilen",
     "Vœux des fêtes": "Festtagsgrüße",
@@ -740,4 +739,5 @@ let DE: [String: String] = [
     "L'installateur Windows n'est pas encore publié.": "Der Windows-Installer ist noch nicht veröffentlicht.",
     "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.": "Video- und Audio-Downloader für den PC, mit MP3- und MP4-Konverter.",
     "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.": "Ihre Musik offline: synchrone Songtexte, Equalizer, Karaoke, Klingeltöne und mehr.",
+    "{app} vous souhaite le meilleur": "{app} wünscht Ihnen alles Gute",
 ]
