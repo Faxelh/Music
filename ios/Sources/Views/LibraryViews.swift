@@ -285,11 +285,10 @@ struct SongListView: View {
         case .mostPlayed: list = Array(library.mostPlayed.prefix(100))
         case .folder(let name): list = library.songs.filter { $0.folder == name }
         }
-        let text = query.trimmingCharacters(in: .whitespaces).lowercased()
-        if !text.isEmpty {
+        let find = Find(query)
+        if !find.isEmpty {
             list = list.filter {
-                $0.title.lowercased().contains(text) || $0.displayArtist.lowercased().contains(text)
-                    || ($0.album?.lowercased().contains(text) ?? false)
+                find.hits($0.title, $0.displayArtist, $0.album)
             }
         }
         if kind == .mostPlayed { return list }
@@ -351,7 +350,7 @@ struct SongListView: View {
         }
         .listStyle(.plain)
         .navigationTitle(title)
-        .searchable(text: $query, prompt: L("Rechercher"))
+        .topSearch($query, L("Rechercher"))
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if selection.active { SelectionBar(selection: selection, all: list) }
         }
@@ -381,12 +380,14 @@ struct SongListView: View {
 
 struct ArtistsView: View {
     @EnvironmentObject var library: LibraryStore
+    @State private var query = ""
 
     var body: some View {
-        let artists = library.artists
+        let find = Find(query)
+        let artists = library.artists.filter { find.hits($0.name) }
         List {
             if artists.isEmpty {
-                EmptyState(icon: "music.mic", title: L("Aucun artiste"))
+                EmptyState(icon: "music.mic", title: query.isEmpty ? L("Aucun artiste") : L("Aucun résultat"))
                     .listRowSeparator(.hidden)
             }
             ForEach(artists) { artist in
@@ -403,19 +404,22 @@ struct ArtistsView: View {
             }
         }
         .listStyle(.plain)
+        .topSearch($query, L("Rechercher"))
         .navigationTitle(L("Artistes"))
     }
 }
 
 struct AlbumsView: View {
     @EnvironmentObject var library: LibraryStore
+    @State private var query = ""
 
     var body: some View {
-        let albums = library.albums
+        let find = Find(query)
+        let albums = library.albums.filter { find.hits($0.name, $0.subtitle) }
         ScrollView {
             if albums.isEmpty {
-                EmptyState(icon: "square.stack", title: L("Aucun album"),
-                           subtitle: L("Les albums viennent des informations des fichiers (balise album)."))
+                EmptyState(icon: "square.stack", title: query.isEmpty ? L("Aucun album") : L("Aucun résultat"),
+                           subtitle: !query.isEmpty ? "" : L("Les albums viennent des informations des fichiers (balise album)."))
             }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)],
                       alignment: .leading, spacing: 22) {
@@ -434,6 +438,7 @@ struct AlbumsView: View {
             }
             .padding(16)
         }
+        .topSearch($query, L("Rechercher"))
         .navigationTitle(L("Albums"))
     }
 }
@@ -739,10 +744,8 @@ struct SongPicker: View {
     @State private var query = ""
 
     var body: some View {
-        let text = query.trimmingCharacters(in: .whitespaces).lowercased()
-        let list = library.songs.filter {
-            text.isEmpty || $0.title.lowercased().contains(text) || $0.displayArtist.lowercased().contains(text)
-        }
+        let find = Find(query)
+        let list = library.songs.filter { find.hits($0.title, $0.displayArtist, $0.album) }
         NavigationStack {
             List(list) { song in
                 Button {
@@ -762,7 +765,7 @@ struct SongPicker: View {
                 }
             }
             .listStyle(.plain)
-            .searchable(text: $query, prompt: L("Rechercher"))
+            .topSearch($query, L("Rechercher"))
             .navigationTitle(L("Ajouter des morceaux"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

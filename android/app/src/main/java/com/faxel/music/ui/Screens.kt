@@ -614,8 +614,9 @@ private fun SongPickerDialog(exclude: Set<Long>, onDismiss: () -> Unit, onDone: 
     var query by remember { mutableStateOf("") }
     var picked by remember { mutableStateOf<List<Song>>(emptyList()) }
     val candidates = remember(MusicRepository.songs, exclude, query) {
+        val find = com.faxel.music.data.Find(query)
         MusicRepository.songs.filter { it.id !in exclude }.filter {
-            query.isBlank() || it.title.contains(query, true) || it.artist.contains(query, true)
+            find.hits(it.title, it.artist, it.album)
         }
     }
     androidx.compose.material3.AlertDialog(
@@ -651,17 +652,18 @@ private fun SongPickerDialog(exclude: Set<Long>, onDismiss: () -> Unit, onDone: 
 fun SearchScreen(nav: Navigator) {
     var query by rememberSaveable { mutableStateOf("") }
     val q = query.trim()
+    val find = remember(q) { com.faxel.music.data.Find(q) }
     // Recalculé seulement quand la recherche ou la bibliothèque change.
     val library = MusicRepository.songs
     val albumList = MusicRepository.albums
     val artistList = MusicRepository.artists
     val songs = remember(q, library) {
         if (q.isEmpty()) emptyList() else library.filter {
-            it.title.contains(q, true) || it.artist.contains(q, true) || it.album.contains(q, true)
+            find.hits(it.title, it.artist, it.album)
         }
     }
-    val albums = remember(q, albumList) { if (q.isEmpty()) emptyList() else albumList.filter { it.title.contains(q, true) } }
-    val artists = remember(q, artistList) { if (q.isEmpty()) emptyList() else artistList.filter { it.name.contains(q, true) } }
+    val albums = remember(q, albumList) { if (q.isEmpty()) emptyList() else albumList.filter { find.hits(it.title) } }
+    val artists = remember(q, artistList) { if (q.isEmpty()) emptyList() else artistList.filter { find.hits(it.name) } }
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             Column(Modifier.statusBarsPadding().padding(16.dp)) {

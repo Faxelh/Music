@@ -78,13 +78,13 @@ struct SearchView: View {
 
     @ViewBuilder
     private var results: some View {
+        let find = Find(query)
         let songs = library.songs.filter {
-            $0.title.lowercased().contains(text) || $0.displayArtist.lowercased().contains(text)
-                || ($0.album?.lowercased().contains(text) ?? false)
+            find.hits($0.title, $0.displayArtist, $0.album)
         }
-        let artists = library.artists.filter { $0.name.lowercased().contains(text) }
-        let albums = library.albums.filter { $0.name.lowercased().contains(text) || $0.subtitle.lowercased().contains(text) }
-        let playlists = library.playlists.filter { $0.name.lowercased().contains(text) }
+        let artists = library.artists.filter { find.hits($0.name) }
+        let albums = library.albums.filter { find.hits($0.name, $0.subtitle) }
+        let playlists = library.playlists.filter { find.hits($0.name) }
         if songs.isEmpty && artists.isEmpty && albums.isEmpty && playlists.isEmpty {
             EmptyState(icon: "magnifyingglass", title: L("Aucun résultat"),
                        subtitle: L("Rien pour « {query} ».", ["query": query]))

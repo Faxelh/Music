@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-27T17:46:27Z",
+    "titre": "Nouveautés du 27 décembre",
+    "titre_en": "What's new on December 27",
+    "titre_es": "Novedades del 27 de diciembre",
+    "titre_de": "Neu am 27. Dezember",
+    "titre_ru": "Новое 27 декабря",
+    "items": [
+      {
+        "plateforme": "ios",
+        "texte": "Artistes et Albums : champ de recherche ajouté, toujours visible en haut.",
+        "en": "Artists and Albums: search field added, always visible at the top.",
+        "es": "Artistas y Álbumes: campo de búsqueda añadido, siempre visible arriba.",
+        "de": "Künstler und Alben: Suchfeld hinzugefügt, immer oben sichtbar.",
+        "ru": "Исполнители и альбомы: добавлено поле поиска, всегда видно вверху.",
+        "date": "2026-12-27T17:46:27Z"
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Recherche plus souple : plusieurs mots dans n'importe quel ordre, avec ou sans accents (« beyonce halo »).",
+        "en": "More flexible search: several words in any order, with or without accents (“beyonce halo”).",
+        "es": "Búsqueda más flexible: varias palabras en cualquier orden, con o sin acentos («beyonce halo»).",
+        "de": "Flexiblere Suche: mehrere Wörter in beliebiger Reihenfolge, mit oder ohne Akzente („beyonce halo“).",
+        "ru": "Более гибкий поиск: несколько слов в любом порядке, с диакритикой и без («beyonce halo»).",
+        "date": "2026-12-27T17:46:27Z"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26T23:36:09Z",
     "titre": "Réglages gardés",
     "titre_en": "Settings kept",
