@@ -55,6 +55,16 @@ private struct DiscoverData {
         mix("never", L("Jamais écoutés"), L("Laissez-vous surprendre"), "questionmark.circle.fill",
             [Color(red: 0.55, green: 0.35, blue: 0.95), Color(red: 0.25, green: 0.2, blue: 0.6)],
             songs.filter { (counts[$0.id] ?? 0) == 0 }.shuffledStable(seed: day))
+        // Un titre connu, un titre jamais écouté, l'un après l'autre.
+        let loved = (library.favoriteSongs + library.mostPlayed.prefix(50)).reduce(into: [Song]()) { list, song in
+            if !list.contains(song) { list.append(song) }
+        }.shuffledStable(seed: day + "duo")
+        let fresh = songs.filter { (counts[$0.id] ?? 0) == 0 && !library.favorites.contains($0.id) }.shuffledStable(seed: day + "duo")
+        if loved.count >= 3, fresh.count >= 3 {
+            mix("duo", L("Un connu, un nouveau"), L("Vos préférés, entre deux découvertes"), "arrow.left.arrow.right",
+                [Color(red: 0.95, green: 0.35, blue: 0.55), Color(red: 0.2, green: 0.45, blue: 0.95)],
+                zip(loved, fresh).prefix(25).flatMap { [$0, $1] })
+        }
         mix("short", L("Express"), L("Des titres de moins de 3 minutes"), "hare.fill",
             [Color(red: 0.95, green: 0.75, blue: 0.1), Color(red: 0.95, green: 0.45, blue: 0.1)],
             songs.filter { $0.duration > 0 && $0.duration < 180 }, min: 5)
@@ -138,6 +148,7 @@ struct ForYouView: View {
                                    subtitle: L("Ajoutez de la musique : vos mix et vos statistiques apparaîtront ici."))
                     } else {
                         if !data.mixes.isEmpty { mixGrid(data.mixes) }
+                        timedMix
                         if !data.radios.isEmpty { radios(data.radios) }
                         if let artist = data.artistOfDay { artistCard(artist) }
                         MoodsSection()
@@ -172,6 +183,44 @@ struct ForYouView: View {
             .environmentObject(player)
             .environmentObject(app)
         }
+    }
+
+    // MARK: - Juste le temps
+
+    private var timedMix: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(L("Juste le temps"), detail: L("Une sélection qui dure pile votre trajet"))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(TimedMix.minutes, id: \.self) { minutes in
+                        Button { playFor(minutes) } label: {
+                            Text(minutes < 60 ? "\(minutes) min" : minutes % 60 == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(minutes % 60)")
+                                .font(.ui(size: 16, weight: .bold))
+                                .foregroundColor(.accentColor)
+                                .padding(.horizontal, 18)
+                                .frame(height: 44)
+                                .background(Capsule().fill(Color.accentColor.opacity(0.14)))
+                        }
+                        .buttonStyle(BounceButtonStyle())
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+        }
+    }
+
+    private func playFor(_ minutes: Int) {
+        let songs = library.songs
+        let liked = Set(songs.indices.filter { library.favorites.contains(songs[$0].id) })
+        let list = TimedMix.pick(songs.map { $0.duration }, target: Double(minutes) * 60, liked: liked).map { songs[$0] }
+        guard !list.isEmpty else {
+            app.show(L("Pas assez de morceaux pour cette durée."), .warn)
+            return
+        }
+        let total = list.reduce(0) { $0 + $1.duration }
+        play(list, shuffled: false)
+        let end = DateFormatter.localizedString(from: Date().addingTimeInterval(total), dateStyle: .none, timeStyle: .short)
+        app.show(L("{count} morceaux, fin vers {time}", ["count": "\(list.count)", "time": end]))
     }
 
     // MARK: - Jeux et outils
@@ -268,7 +317,7 @@ struct ForYouView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(mixes) { mix in
                     Button {
-                        play(mix.songs, shuffled: mix.id != "loop" && mix.id != "new")
+                        play(mix.songs, shuffled: !["loop", "new", "duo"].contains(mix.id))
                     } label: {
                         mixTile(mix)
                     }

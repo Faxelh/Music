@@ -569,7 +569,7 @@ struct PlaylistPicker: View {
                                     Text(playlist.name)
                                         .foregroundColor(.primary)
                                     Spacer()
-                                    Text("\(playlist.songIDs.count)")
+                                    Text("\(library.present(playlist.songIDs))")
                                         .foregroundColor(.secondary)
                                 }
                             }

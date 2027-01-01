@@ -98,6 +98,7 @@ final class LibraryStore: ObservableObject {
 
     private let queue = DispatchQueue(label: "music.library", qos: .userInitiated)
     private var colorCache: [String: [Color]] = [:]
+    private var presentCache: (version: Int, first: String?, ids: Set<String>)?
     private var lastScan = Date.distantPast
 
     // MARK: - Dossiers
@@ -172,8 +173,7 @@ final class LibraryStore: ObservableObject {
             songs = saved
             loaded = !saved.isEmpty
         }
-        if let data = try? Data(contentsOf: LibraryStore.userFile),
-           let user = try? JSONDecoder().decode(UserData.self, from: data) {
+        if let user = LibraryStore.readUser() {
             favorites = Set(user.favorites)
             playlists = user.playlists
             playCounts = user.playCounts
@@ -234,7 +234,8 @@ final class LibraryStore: ObservableObject {
                 }
                 self.scanning = false
                 self.loaded = true
-                if changed { self.cleanUserData() }
+                // Un morceau absent garde sa place dans les favoris et les playlists : son dossier est peut-être
+                // débranché, ou iCloud en retard. Seule une suppression faite ici l'oublie pour de bon.
                 completion?(added)
             }
         }
@@ -986,7 +987,7 @@ final class LibraryStore: ObservableObject {
         songs.removeAll { ids.contains($0.id) }
         colorCache = colorCache.filter { !ids.contains($0.key) }
         artworkVersion += 1
-        cleanUserData()
+        forgetUserData(ids)
         let snapshot = songs
         queue.async {
             if let data = try? JSONEncoder().encode(snapshot) {
@@ -996,16 +997,34 @@ final class LibraryStore: ObservableObject {
         return (removed.count, failed)
     }
 
-    /// Retire les références aux fichiers disparus.
-    private func cleanUserData() {
-        let ids = Set(songs.map { $0.id })
-        favorites = favorites.filter { ids.contains($0) }
+    /// Oublie les morceaux que l'utilisateur vient de supprimer.
+    private func forgetUserData(_ ids: Set<String>) {
+        favorites.subtract(ids)
         for index in playlists.indices {
-            playlists[index].songIDs.removeAll { !ids.contains($0) }
+            playlists[index].songIDs.removeAll { ids.contains($0) }
         }
-        playCounts = playCounts.filter { ids.contains($0.key) }
-        lastPlayed = lastPlayed.filter { ids.contains($0.key) }
+        playCounts = playCounts.filter { !ids.contains($0.key) }
+        lastPlayed = lastPlayed.filter { !ids.contains($0.key) }
         saveUser()
+    }
+
+    private static let userCopy = userFile.appendingPathExtension("copie")
+
+    /// Favoris, playlists et écoutes ; si le fichier est abîmé, sa copie prend le relais.
+    private static func readUser() -> UserData? {
+        for url in [userFile, userCopy] {
+            if let data = try? Data(contentsOf: url), let user = try? JSONDecoder().decode(UserData.self, from: data) { return user }
+        }
+        return nil
+    }
+
+    /// Nombre de morceaux présents (un dossier débranché n'est pas compté).
+    func present(_ ids: [String]) -> Int { ids.reduce(0) { $0 + (presentIDs.contains($1) ? 1 : 0) } }
+    private var presentIDs: Set<String> {
+        if let cached = presentCache, cached.version == songs.count, cached.first == songs.first?.id { return cached.ids }
+        let ids = Set(songs.map { $0.id })
+        presentCache = (songs.count, songs.first?.id, ids)
+        return ids
     }
 
     /// Remet en place une sauvegarde (voir MusicBackup).
@@ -1036,6 +1055,10 @@ final class LibraryStore: ObservableObject {
                             lastPlayed: lastPlayed, customArtwork: Array(customArtwork), listenDays: listenDays)
         queue.async {
             if let data = try? JSONEncoder().encode(user) {
+                // L'ancien fichier, encore bon, devient la copie.
+                if let old = try? Data(contentsOf: LibraryStore.userFile), (try? JSONDecoder().decode(UserData.self, from: old)) != nil {
+                    try? old.write(to: LibraryStore.userCopy, options: .atomic)
+                }
                 try? data.write(to: LibraryStore.userFile, options: .atomic)
             }
         }

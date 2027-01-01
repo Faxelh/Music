@@ -10,6 +10,7 @@ import com.faxel.music.playback.AudioFx
 class MusicApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        com.faxel.music.data.StartGuard.install(this)
         Settings.init(this)
         MusicRepository.init(this)
         AudioAnalysis.init(this)

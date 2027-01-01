@@ -491,4 +491,12 @@
     <string name="nyx_pitch">Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.</string>
     <string name="lc_delete_copies">Supprimer les copies (%1$d)</string>
     <string name="lc_delete">Supprimer</string>
+    <string name="start_title">Music a repris en douceur</string>
+    <string name="start_text">Music s\'était fermé deux fois de suite à l\'ouverture. Il repart de l\'Accueil. Vos morceaux, vos playlists et vos réglages sont intacts.</string>
+    <string name="start_copy">Copier le rapport</string>
+    <string name="mix_duo">Un connu, un nouveau</string>
+    <string name="timed_title">Juste le temps</string>
+    <string name="timed_text">Une sélection qui dure pile votre trajet</string>
+    <string name="timed_none">Pas assez de morceaux pour cette durée.</string>
+    <string name="timed_done">%1$d morceaux, fin vers %2$s</string>
 </resources>

@@ -1,5 +1,60 @@
 [
   {
+    "date": "2027-01-01T15:06:19Z",
+    "titre": "Nouveautés du 1er janvier",
+    "titre_en": "What's new on January 1",
+    "titre_es": "Novedades del 1 de enero",
+    "titre_de": "Neu am 1. Januar",
+    "titre_ru": "Новое 1 января",
+    "items": [
+      {
+        "plateforme": "tous",
+        "texte": "Nouveau : « Juste le temps », dans Découvrir. Choisissez 15, 30, 45 minutes, 1 heure ou plus : Music fait une sélection qui dure pile ce temps et vous dit à quelle heure elle finit",
+        "en": "New: \"Just in time\", in Discover. Pick 15, 30, 45 minutes, 1 hour or more: Music builds a selection of that exact length and tells you when it ends",
+        "es": "Nuevo: «El tiempo justo», en Descubrir. Elige 15, 30, 45 minutos, 1 hora o más: Music prepara una selección de esa duración y te dice a qué hora termina",
+        "de": "Neu: „Genau passend“ unter Entdecken. Wählen Sie 15, 30, 45 Minuten, 1 Stunde oder mehr: Music stellt eine passend lange Auswahl zusammen und nennt das Ende",
+        "ru": "Новое: «Точно по времени» в разделе «Обзор». Выберите 15, 30, 45 минут, час или больше: Music соберёт подборку нужной длины и скажет, когда она закончится",
+        "date": "2027-01-01T15:06:19Z"
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Nouveau mix « Un connu, un nouveau » : un de vos préférés, puis un titre jamais écouté, et ainsi de suite",
+        "en": "New mix \"One known, one new\": one of your favorites, then a song you never played, and so on",
+        "es": "Nueva mezcla «Una conocida, una nueva»: una de tus favoritas, luego una nunca escuchada, y así",
+        "de": "Neuer Mix „Bekannt und neu“: ein Lieblingstitel, dann ein nie gehörter, und so weiter",
+        "ru": "Новый микс «Знакомое и новое»: любимая песня, затем ни разу не прослушанная, и так далее",
+        "date": "2027-01-01T15:06:19Z"
+      },
+      {
+        "plateforme": "ios",
+        "texte": "Correction : les favoris et les playlists ne se vident plus quand un dossier lié ou iCloud est momentanément absent",
+        "en": "Fix: favorites and playlists are no longer emptied when a linked folder or iCloud is temporarily missing",
+        "es": "Corrección: los favoritos y las listas ya no se vacían cuando falta un momento una carpeta vinculada o iCloud",
+        "de": "Behoben: Favoriten und Playlists werden nicht mehr geleert, wenn ein verknüpfter Ordner oder iCloud kurz fehlt",
+        "ru": "Исправлено: избранное и плейлисты больше не очищаются, когда папка или iCloud временно недоступны",
+        "date": "2027-01-01T15:06:19Z"
+      },
+      {
+        "plateforme": "android",
+        "texte": "Correction : les favoris, les playlists et les écoutes suivent vos morceaux même quand Android les renumérote",
+        "en": "Fix: favorites, playlists and play counts follow your songs even when Android renumbers them",
+        "es": "Corrección: favoritos, listas y reproducciones siguen a tus canciones aunque Android las renumere",
+        "de": "Behoben: Favoriten, Playlists und Wiedergaben folgen Ihren Titeln, auch wenn Android sie neu nummeriert",
+        "ru": "Исправлено: избранное, плейлисты и счётчики следуют за песнями, даже если Android меняет их номера",
+        "date": "2027-01-01T15:06:19Z"
+      },
+      {
+        "plateforme": "tous",
+        "texte": "Plus stable : si Music se ferme deux fois de suite à l'ouverture, il repart de l'Accueil sans toucher à vos données",
+        "en": "More stable: if Music closes twice in a row while opening, it starts from Home without touching your data",
+        "es": "Más estable: si Music se cierra dos veces seguidas al abrirse, vuelve a Inicio sin tocar tus datos",
+        "de": "Stabiler: Schließt sich Music beim Öffnen zweimal hintereinander, startet es auf der Startseite, ohne Ihre Daten anzutasten",
+        "ru": "Стабильнее: если Music дважды закрылся при запуске, он откроется с Главной, не трогая ваши данные",
+        "date": "2027-01-01T15:06:19Z"
+      }
+    ]
+  },
+  {
     "date": "2026-12-27T20:39:35Z",
     "titre": "Nouveautés du 27 décembre",
     "titre_en": "What's new on December 27",

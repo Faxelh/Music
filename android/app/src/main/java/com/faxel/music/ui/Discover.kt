@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -104,6 +105,9 @@ fun DiscoverScreen(nav: Navigator) {
                 songs.filter { (counts[it.id] ?: 0) > 0 && it.id !in recentSet }.daily("again")),
             SmartMix("never", R.string.mix_never, Icons.Rounded.Help, listOf(Color(0xFF8C59F2), Color(0xFF403399)),
                 songs.filter { (counts[it.id] ?: 0) == 0 }.daily("never")),
+            SmartMix("duo", R.string.mix_duo, Icons.Rounded.SwapHoriz, listOf(Color(0xFFF2598C), Color(0xFF3373F2)),
+                (songs.filter { it.id in favorites } + MusicRepository.mostPlayed).distinctBy { it.id }.daily("duo")
+                    .zip(songs.filter { (counts[it.id] ?: 0) == 0 && it.id !in favorites }.daily("duo")).take(25).flatMap { listOf(it.first, it.second) }),
             SmartMix("short", R.string.mix_short, Icons.Rounded.Bolt, listOf(Color(0xFFF2BF1A), Color(0xFFF2731A)),
                 songs.filter { it.duration in 1 until 180_000 }),
             SmartMix("long", R.string.mix_long, Icons.Rounded.AccessTime, listOf(Color(0xFF4D5980), Color(0xFF26334D)),
@@ -157,6 +161,30 @@ fun DiscoverScreen(nav: Navigator) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         pair.forEach { mix -> MixTile(mix, Modifier.weight(1f)) }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+        item {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            Column(Modifier.padding(top = 10.dp)) {
+                SectionTitle(stringResource(R.string.timed_title))
+                Text(stringResource(R.string.timed_text), color = Color.Gray, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp))
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(com.faxel.music.data.TimedMix.minutes) { minutes ->
+                        Pill(
+                            if (minutes < 60) "$minutes min" else if (minutes % 60 == 0) "${minutes / 60} h" else "${minutes / 60} h ${minutes % 60}",
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.16f), MaterialTheme.colorScheme.primary,
+                        ) {
+                            val liked = songs.indices.filter { songs[it].id in favorites }.toSet()
+                            val list = com.faxel.music.data.TimedMix.pick(songs.map { it.duration }, minutes * 60_000L, liked).map { songs[it] }
+                            val text = if (list.isEmpty()) context.getString(R.string.timed_none) else {
+                                PlayerConnection.play(list)
+                                val end = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(Date(System.currentTimeMillis() + list.sumOf { it.duration }))
+                                context.getString(R.string.timed_done, list.size, end)
+                            }
+                            android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_LONG).show()
+                        }
                     }
                 }
             }
@@ -361,7 +389,7 @@ private fun MixTile(mix: SmartMix, modifier: Modifier) {
         Box(
             Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(18.dp))
                 .background(Brush.linearGradient(mix.colors))
-                .clickable { PlayerConnection.play(mix.songs, shuffled = mix.id != "loop" && mix.id != "new") },
+                .clickable { PlayerConnection.play(mix.songs, shuffled = mix.id !in listOf("loop", "new", "duo")) },
         ) {
             Icon(
                 mix.icon, null, tint = Color.White.copy(alpha = 0.18f),

@@ -19,7 +19,7 @@ struct LibraryView: View {
                     row(.artists, L("Artistes"), "music.mic", nil)
                     row(.albums, L("Albums"), "square.stack.fill", nil)
                     row(.songs, L("Morceaux"), "music.note", library.songs.count)
-                    row(.favorites, L("Favoris"), "heart.fill", library.favorites.count)
+                    row(.favorites, L("Favoris"), "heart.fill", library.present(Array(library.favorites)))
                     row(.mostPlayed, L("Les plus écoutés"), "chart.bar.fill", nil)
                     row(.folders, L("Dossiers"), "folder.fill", nil)
                 }

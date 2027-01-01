@@ -13,6 +13,7 @@ struct MusicApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        StartGuard.begin()
         Lang.apply(UserDefaults.standard.string(forKey: "language") ?? "system")
     }
 
@@ -56,6 +57,7 @@ struct MusicApp: App {
                     case .active:
                         library.scan()
                     case .background:
+                        StartGuard.calm()
                         player.saveForBackground()
                     default:
                         break
@@ -70,6 +72,11 @@ struct MusicApp: App {
                     }
                 }
                 .updatePrompt()
+                .modifier(StartNotice())
+                .task {
+                    try? await Task.sleep(nanoseconds: 15_000_000_000)
+                    if !Task.isCancelled { StartGuard.calm() }
+                }
         }
     }
 }

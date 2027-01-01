@@ -489,4 +489,12 @@
     <string name="nyx_pitch">Video- und Audio-Downloader für den PC, mit MP3- und MP4-Konverter.</string>
     <string name="lc_delete_copies">Kopien löschen (%1$d)</string>
     <string name="lc_delete">Löschen</string>
+    <string name="start_title">Music hat sich erholt</string>
+    <string name="start_text">Music hatte sich beim Öffnen zweimal hintereinander geschlossen. Es startet jetzt auf der Startseite. Ihre Titel, Playlists und Einstellungen sind unversehrt.</string>
+    <string name="start_copy">Bericht kopieren</string>
+    <string name="mix_duo">Bekannt und neu</string>
+    <string name="timed_title">Genau passend</string>
+    <string name="timed_text">Eine Auswahl, die genau Ihre Fahrt dauert</string>
+    <string name="timed_none">Nicht genug Titel für diese Dauer.</string>
+    <string name="timed_done">%1$d Titel, Ende gegen %2$s</string>
 </resources>

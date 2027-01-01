@@ -740,4 +740,13 @@ let ES: [String: String] = [
     "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.": "Descargador de vídeos y sonidos para PC, con conversor MP3 y MP4.",
     "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.": "Su música sin conexión: letras sincronizadas, ecualizador, karaoke, tonos y más.",
     "{app} vous souhaite le meilleur": "{app} te desea lo mejor",
+    "Music a repris en douceur": "Music se ha recuperado",
+    "Music s'était fermé deux fois de suite à l'ouverture. Il repart de l'Accueil. Vos morceaux, vos playlists et vos réglages sont intacts.": "Music se había cerrado dos veces seguidas al abrirse. Vuelve a empezar en Inicio. Tus canciones, listas y ajustes están intactos.",
+    "Copier le rapport": "Copiar el informe",
+    "Un connu, un nouveau": "Una conocida, una nueva",
+    "Vos préférés, entre deux découvertes": "Tus favoritas, entre descubrimientos",
+    "Juste le temps": "El tiempo justo",
+    "Une sélection qui dure pile votre trajet": "Una selección que dura justo tu trayecto",
+    "Pas assez de morceaux pour cette durée.": "No hay suficientes canciones para esa duración.",
+    "{count} morceaux, fin vers {time}": "{count} canciones, termina hacia las {time}",
 ]

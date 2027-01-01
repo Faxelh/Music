@@ -144,6 +144,7 @@ fun rememberPosition(): Pair<Long, Long> {
 
 @Composable
 fun MusicRoot(granted: Boolean, onAskPermission: () -> Unit) {
+    StartNotice()
     val nav = remember { Navigator() }
     var playerOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -313,4 +314,26 @@ private fun MiniPlayer(onOpen: () -> Unit) {
             trackColor = Ink.copy(alpha = 0.1f),
         )
     }
+}
+
+/** Après deux plantages de suite à l'ouverture (StartGuard). */
+@Composable
+private fun StartNotice() {
+    val guard = com.faxel.music.data.StartGuard
+    if (!guard.notice) return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val details = remember { guard.details() }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { guard.notice = false },
+        title = { androidx.compose.material3.Text(stringResource(R.string.start_title)) },
+        text = { androidx.compose.material3.Text(stringResource(R.string.start_text)) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { guard.notice = false }) { androidx.compose.material3.Text(stringResource(R.string.ok)) } },
+        dismissButton = {
+            if (details != null) androidx.compose.material3.TextButton(onClick = {
+                guard.notice = false
+                (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Music", details))
+            }) { androidx.compose.material3.Text(stringResource(R.string.start_copy)) }
+        },
+    )
 }

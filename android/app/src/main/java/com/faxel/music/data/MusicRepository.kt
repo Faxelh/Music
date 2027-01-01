@@ -60,11 +60,40 @@ object MusicRepository {
             }
             byId.clear()
             found.forEach { byId[it.id] = it }
+            if (found.isNotEmpty()) followMoves(found)
             songs = found
             albums = groupedAlbums
             artists = groupedArtists
             loaded = true
         }
+    }
+
+    /**
+     * Android renumérote parfois les morceaux (réinstallation, carte changée, index refait) : les favoris et les
+     * playlists, rangés par numéro, se vidaient. Le chemin de chaque morceau suivi est gardé pour le retrouver.
+     */
+    private fun followMoves(found: List<Song>) {
+        val followed = favorites + recent + playCounts.keys + playlists.flatMap { it.songIds }
+        if (followed.isEmpty()) return
+        val paths = HashMap<Long, String>()
+        runCatching {
+            val saved = JSONObject(prefs.getString("paths", "{}") ?: "{}")
+            saved.keys().forEach { key -> key.toLongOrNull()?.let { paths[it] = saved.getString(key) } }
+        }
+        val moved = SongMoves.find(followed, paths, found.associate { it.id to it.path })
+        if (moved.isNotEmpty()) {
+            fun now(id: Long) = moved[id] ?: id
+            favorites = favorites.map(::now).toSet()
+            recent = recent.map(::now).distinct()
+            playCounts = playCounts.entries.groupBy({ now(it.key) }, { it.value }).mapValues { it.value.sum() }
+            playlists = playlists.map { list -> list.copy(songIds = list.songIds.map(::now).distinct()) }
+            save()
+        }
+        val kept = JSONObject()
+        (favorites + recent + playCounts.keys + playlists.flatMap { it.songIds }).forEach { id ->
+            (byId[id]?.path ?: paths[id])?.takeIf { it.isNotEmpty() }?.let { kept.put(id.toString(), it) }
+        }
+        prefs.edit().putString("paths", kept.toString()).apply()
     }
 
     private fun query(): List<Song> {
@@ -153,7 +182,8 @@ object MusicRepository {
         val lists = ArrayList<Playlist>()
         runCatching {
             val array = JSONArray(p.getString("playlists", "[]"))
-            for (i in 0 until array.length()) {
+            // Une playlist illisible n'emporte pas les suivantes.
+            for (i in 0 until array.length()) runCatching {
                 val item = array.getJSONObject(i)
                 val ids = item.getJSONArray("songs")
                 lists += Playlist(item.getString("id"), item.getString("name"), (0 until ids.length()).map { ids.getLong(it) })

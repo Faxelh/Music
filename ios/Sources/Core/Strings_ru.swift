@@ -740,4 +740,13 @@ let RU: [String: String] = [
     "Téléchargeur de vidéos et de sons pour PC, avec convertisseur MP3 et MP4.": "Загрузчик видео и аудио для ПК с конвертером MP3 и MP4.",
     "Votre musique hors ligne : paroles synchronisées, égaliseur, karaoké, sonneries et plus.": "Ваша музыка офлайн: синхронные тексты, эквалайзер, караоке, рингтоны и многое другое.",
     "{app} vous souhaite le meilleur": "{app} желает вам всего наилучшего",
+    "Music a repris en douceur": "Music восстановился",
+    "Music s'était fermé deux fois de suite à l'ouverture. Il repart de l'Accueil. Vos morceaux, vos playlists et vos réglages sont intacts.": "Music дважды подряд закрылся при запуске. Теперь он открывается с Главной. Песни, плейлисты и настройки целы.",
+    "Copier le rapport": "Скопировать отчёт",
+    "Un connu, un nouveau": "Знакомое и новое",
+    "Vos préférés, entre deux découvertes": "Любимое вперемешку с новым",
+    "Juste le temps": "Точно по времени",
+    "Une sélection qui dure pile votre trajet": "Подборка ровно на вашу поездку",
+    "Pas assez de morceaux pour cette durée.": "Недостаточно песен для такой длительности.",
+    "{count} morceaux, fin vers {time}": "Песен: {count}, конец около {time}",
 ]
